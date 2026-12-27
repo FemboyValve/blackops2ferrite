@@ -1,0 +1,34 @@
+{
+  "name": "mp_raid_zone_capture",
+  "out_folder": "bo2perf",
+  "description": "Fixed zone-profiler capture of the multiplayer map mp_raid: solo (stable) and with 8 bot friends. Run with tools/bench/zone_scenario_bench.ps1.",
+  "project": "projects/BlackOps2CSharp/BlackOps2CSharp.femproj",
+  "zone_frames": 300,
+  "warmup_frames": 100,
+  "env": {
+    "T6_GAME_DIR": "H:\\SteamLibrary\\steamapps\\common\\Call of Duty Black Ops II",
+    "T6_PROFILE_AUTOJOIN": "1",
+    "T6_LISTEN_SERVER": "1",
+    "T6_MOVE_PROBE": "1",
+    "T6_MOVE_PROBE_SCRIPT": "hold 1800 0 0",
+    "T6_MENU_TRACE": "0"
+  },
+  "args": ["--dx12", "--width=1280", "--height=720", "--no-vsync", "--frames=200000"],
+  "sets": ["fps_max 0", "engine_no_focus_sleep 0", "r_render_thread 1", "bot_enemies 0"],
+  "variants": {
+    "solo": { "sets": ["bot_friends 0"] },
+    "bots8": { "sets": ["bot_friends 8"] }
+  },
+  "key_rows": [
+    { "zone": "world.record", "thread": "ferrite_worker", "kind": "zone" },
+    { "zone": "world.record", "thread": "ferrite_render", "kind": "zone" },
+    { "zone": "world.animated_visit", "thread": "ferrite_worker", "kind": "zone" },
+    { "zone": "world.animated_rebuild", "thread": "ferrite_worker", "kind": "zone" },
+    { "zone": "world.animated_finest_prepare", "thread": "ferrite_worker", "kind": "zone" },
+    { "zone": "world.dyn.add_dynamic_mesh_batch", "thread": "ferrite_worker", "kind": "agg" },
+    { "zone": "world.dyn.src.skinned.draws", "thread": "ferrite_worker", "kind": "counter" },
+    { "zone": "world.dyn.src.static_props.draws", "thread": "ferrite_worker", "kind": "counter" },
+    { "zone": "world.dyn.references_visited", "thread": "ferrite_worker", "kind": "counter" },
+    { "zone": "world.dyn.references_submitted", "thread": "ferrite_worker", "kind": "counter" }
+  ]
+}

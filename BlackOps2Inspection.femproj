@@ -1,0 +1,33 @@
+{
+  "FileVersion": 2,
+  "Description": "Developer static Zombies map inspection through the T6 provider. No gameplay pawn or server.",
+  "Modules": [
+    {"Name": "BlackOps2CSharp", "AllowUnsafeBlocks": true, "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": ["T6Content"]}
+  ],
+  "Plugins": [{"Name": "T6Content", "Enabled": true}],
+  "Content": {
+    "SchemaVersion": 1,
+    "ShaderCapture": {
+      "MaxOwnerMiB": 512,
+      "MaxGlobalMiB": 1024
+    }
+  },
+  "T6Rendering": {
+    "WorldPrograms": "Original"
+  },
+  "ExternalContentRoots": [{"Path": "main", "PathId": "GAME"}],
+  "TargetPlatforms": ["Windows"],
+  "TargetArchitectures": ["x64"],
+  "Runtime": {"EngineModule": "FerriteEngineRuntime"},
+  "ContentDirectories": ["Content/"],
+  "DefaultMap": "",
+  "Gameplay": {
+    "SchemaVersion": 1,
+    "GameInstanceClass": "T6.Game.T6MapInspectionGameInstance",
+    "DefaultGameMode": "/Script/Managed/BlackOps2CSharp/T6/Game/T6MapInspectionGameMode",
+    "DefaultMovableObject": null,
+    "PlayerController": null,
+    "DefaultInputMapping": null
+  },
+  "ProjectType": "CSharpSchematic"
+}

@@ -1,0 +1,277 @@
+{
+  "FileVersion": 2,
+  "EngineAssociation": "",
+  "Category": "Games",
+  "Description": "Black Ops II (T6) retail maps loaded and played through managed C# on Ferrite.",
+  "Modules": [
+    {"Name": "BlackOps2CSharp", "AllowUnsafeBlocks": true, "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": ["T6Content"]},
+    {"Name": "BlackOps2CSharpTests", "Type": "Program", "LoadingPhase": "Default"},
+    {"Name": "MovementMathTests", "Type": "Program", "LoadingPhase": "Default", "AdditionalDependencies": ["T6Content"]}
+  ],
+  "Plugins": [
+    {"Name": "T6Content", "Enabled": true},
+    {"Name": "T6Editor", "Enabled": true},
+    {"Name": "OnlineDemonware", "Enabled": true},
+    {"Name": "OnlineSteam", "Enabled": true, "Settings": {"AppIds": {"multiplayer": 202990, "zombies": 212910}, "ProductArgument": "product", "ProductAliases": {"mp": "multiplayer", "zm": "zombies"}}}
+  ],
+  "Online": {
+    "Profiles": {
+      "Ferrite": {
+        "Deprecated": true,
+        "Comment": "DEPRECATED. Ferrite-to-Ferrite play over the Steam lobby; kept for automated tests and tools only. Start it explicitly with --online-profile=Ferrite. The supported online mode is Retail.",
+        "Services": {
+          "Identity": "STEAM",
+          "Auth": "STEAM",
+          "Privileges": "STEAM",
+          "Moderation": "STEAM",
+          "Sessions": "STEAM",
+          "Matchmaking": "STEAM",
+          "Connections": "STEAM",
+          "Presence": "STEAM",
+          "Social": "STEAM"
+        },
+        "Fallback": "LOCAL"
+      },
+      "Retail": {
+        "Comment": "The default and supported online mode: play with retail players like the retail game. Sessions, Matchmaking, Connections and Storage use the retail service. Fallback NONE: a missing retail platform never turns into other traffic. DryRun stays true until the live join is verified: with DryRunAllowSearch the session search works, join and connect stay refused; the owner flips DryRun to false when the join works.",
+        "Services": {
+          "Identity": "STEAM",
+          "Auth": "STEAM",
+          "Privileges": "STEAM",
+          "Moderation": "STEAM",
+          "Presence": "STEAM",
+          "Social": "STEAM",
+          "Sessions": "DEMONWARE",
+          "Matchmaking": "DEMONWARE",
+          "Connections": "DEMONWARE",
+          "Storage": "DEMONWARE"
+        },
+        "Fallback": "NONE",
+        "PluginSettings": {
+          "OnlineDemonware": {"DryRun": true, "DryRunAllowSearch": true, "RequireInstalledGame": true}
+        }
+      }
+    },
+    "DefaultProfile": "Retail"
+  },
+  "Settings": {
+    "Content": {"DisabledPacks": ""}
+  },
+  "Content": {
+    "SchemaVersion": 1,
+    "ShaderCapture": {
+      "MaxOwnerMiB": 512,
+      "MaxGlobalMiB": 1024
+    }
+  },
+  "T6Rendering": {
+    "WorldPrograms": "Original"
+  },
+  "ExternalContentRoots": [
+    {"Path": "main", "PathId": "GAME"}
+  ],
+  "RuntimeDependencies": [
+    {"Name": "T6GloballogicPreparedContent", "Source": "main/standin/maps/mp/gametypes/_globallogic.gsc", "StagePath": "main/standin/maps/mp/gametypes/_globallogic.gsc", "Required": true},
+    {"Name": "T6ZombiesGloballogicPreparedContent", "Source": "main/standin/maps/mp/gametypes_zm/_globallogic.gsc", "StagePath": "main/standin/maps/mp/gametypes_zm/_globallogic.gsc", "Required": true},
+    {"Name": "T6ZombiesGloballogicReceipt", "Source": "main/standin/globallogic-zombies-content-receipt.json", "StagePath": "main/standin/globallogic-zombies-content-receipt.json", "Required": true}
+  ],
+  "TargetPlatforms": ["Windows", "macOS"],
+  "TargetArchitectures": ["x64", "arm64"],
+  "Runtime": {"EngineModule": "FerriteEngineRuntime"},
+  "ContentDirectories": ["Content/"],
+  "DefaultMap": "",
+  "Gameplay": {
+    "SchemaVersion": 1,
+    "GameInstanceClass": "T6.Game.T6ClientGameInstance",
+    "DefaultGameMode": "/Script/Managed/BlackOps2CSharp/T6/Game/WalkingGameMode",
+    "DefaultMovableObject": "/Script/Managed/BlackOps2CSharp/T6/Game/WalkingCharacter",
+    "PlayerController": null,
+    "DefaultInputMapping": "/Game/Input/IMC_Character"
+  },
+  "UserInterface": {
+    "SchemaVersion": 1,
+    "LoadingScreenWidget": ""
+  },
+  "Audio": {
+    "SchemaVersion": 2,
+    "MasterVolume": 1.0,
+    "MaxPhysicalVoices": 68,
+    "MaxVirtualVoices": 128,
+    "UnitsPerMeter": 39.3701,
+    "SpeedOfSound": 343.0,
+    "DopplerFactor": 1.0,
+    "RampSeconds": 0.015,
+    "LimiterThreshold": 0.95,
+    "DefaultBus": "fx",
+    "Hrtf": {
+      "Enabled": true
+    },
+    "Occlusion": {
+      "Enabled": true,
+      "Transmission": true,
+      "Async": true,
+      "Radius": 0.25,
+      "Samples": 8,
+      "Filter": { "Enabled": false, "MinHz": 1000.0 }
+    },
+    "VoiceFilter": { "Mode": "OnePole", "SmoothingMs": 5.333 },
+    "Limits": {
+      "MaxEffectsPerBus": 8,
+      "MaxEffectsTotal": 48,
+      "MaxSendsPerVoice": 4,
+      "MaxVoiceEffectChains": 0,
+      "EffectCpuBudgetPercent": 5.0,
+      "EffectMemoryMiB": 16.0
+    },
+    "Reverb": {
+      "Mode": "Off",
+      "Backend": "Builtin",
+      "SendNear": 0.15,
+      "SendFar": 0.65,
+      "SendDistance": 25.0,
+      "Presets": []
+    },
+    "EffectPresets": [
+      {
+        "Name": "t6_futz",
+        "Mix": 1.0,
+        "Effects": [
+          { "Name": "drive", "Kind": "Distortion", "Params": { "PreGainDb": 0.0, "Curve": "Quadratic", "Amount": 0.0, "PreClip": false, "PostClip": false, "PostGainDb": 0.0, "Mix": 1.0 } },
+          { "Name": "clip", "Kind": "Distortion", "Params": { "PreGainDb": 0.0, "Curve": "Quadratic", "Amount": 0.0, "PreClip": false, "PostClip": true, "PostGainDb": 0.0, "Mix": 1.0 } },
+          { "Name": "bandpass", "Kind": "Filter", "Params": { "Type": "Bandpass", "Hz": 1000.0, "Q": 0.70710678, "Slope": "12" } },
+          { "Name": "lowshelf", "Kind": "Filter", "Params": { "Type": "LowShelf", "Hz": 200.0, "Q": 0.70710678, "GainDb": 0.0, "Slope": "12" } },
+          { "Name": "squelch", "Kind": "Compressor", "Params": { "ThresholdDb": 0.0, "Ratio": 1.0, "KneeDb": 0.0, "MakeupDb": 0.0, "Detector": "Peak" } },
+          { "Name": "output", "Kind": "Utility", "Params": { "GainDb": 0.0 } }
+        ]
+      }
+    ],
+    "Buses": [
+      { "Name": "master", "Effects": [
+        { "Name": "dyn2", "Kind": "Compressor", "Bypass": true, "Params": { "ThresholdDb": 0.0, "Ratio": 1.0, "KneeDb": 0.0, "LookaheadMs": 0.0, "Detector": "Peak", "DcBlock": true } }
+      ] },
+      { "Name": "mix", "Parent": "master", "Effects": [
+        { "Name": "gfutz", "Preset": "t6_futz", "Bypass": true }
+      ] },
+      { "Name": "mix_eq", "Parent": "mix", "Effects": [
+        { "Name": "eq", "Kind": "ParametricEq", "Params": { "Band0Type": "Off", "Band1Type": "Off", "Band2Type": "Off", "Band3Type": "Off" } }
+      ] },
+      { "Name": "mix_comp", "Parent": "mix_eq", "Effects": [
+        { "Name": "dyn1", "Kind": "Compressor", "Bypass": true, "Params": { "ThresholdDb": 0.0, "Ratio": 1.0, "KneeDb": 0.0, "LookaheadMs": 0.0, "Detector": "Peak", "DcBlock": true } }
+      ] },
+      { "Name": "fx", "Parent": "mix_comp", "Effects": [
+        { "Name": "voiceduck", "Kind": "DynamicEq", "Sidechain": "voice", "Bypass": true, "Params": { "GainDb": 0.0, "FadeMs": 5.333 } }
+      ] },
+      { "Name": "reverb", "Parent": "fx", "Kind": "Aux", "SendTap": "PostPan", "Effects": [
+        { "Name": "radverb", "Kind": "Reverb", "Params": { "PreDelayMs": 0.0, "WetDb": 0.0, "Mix": 1.0 } }
+      ] },
+      { "Name": "hdrfx", "Parent": "mix_comp", "Effects": [
+        { "Name": "voiceduck", "Kind": "DynamicEq", "Sidechain": "voice", "Bypass": true, "Params": { "GainDb": 0.0, "FadeMs": 5.333 } }
+      ] },
+      { "Name": "hdrfx_post", "Parent": "mix_eq", "Effects": [
+        { "Name": "voiceduck", "Kind": "DynamicEq", "Sidechain": "voice", "Bypass": true, "Params": { "GainDb": 0.0, "FadeMs": 5.333 } }
+      ] },
+      { "Name": "voice", "Parent": "mix_eq" },
+      { "Name": "pfutz", "Parent": "voice", "Kind": "Aux", "SendTap": "PostPan", "Effects": [
+        { "Name": "futz", "Preset": "t6_futz" }
+      ] },
+      { "Name": "ui", "Parent": "master", "MasterTap": "PreEffects" },
+      { "Name": "music", "Parent": "master", "MasterTap": "PostEffects" },
+      { "Name": "movie", "Parent": "master", "MasterTap": "PostEffects" },
+      { "Name": "vcs", "Parent": "master", "MasterTap": "PostEffects" }
+    ],
+    "Snapshots": [
+      {
+        "Name": "underwater",
+        "Priority": 10,
+        "BlendSeconds": 0.15,
+        "MasterLowpassHz": 900.0,
+        "Buses": [
+          { "Bus": "mix", "GainDb": -3.0, "LowpassHz": 0.0, "Pitch": 1.0 }
+        ]
+      }
+    ],
+    "ScriptVoices": {
+      "MaxVoices": 96,
+      "StreamRingMs": 500,
+      "MaxStreamVoices": 16,
+      "DecodedCacheMegabytes": 512,
+      "Categories": [
+        { "Name": "effects", "MaxVoices": 96, "GainDb": 0.0 },
+        { "Name": "music", "MaxVoices": 96, "GainDb": 0.0 },
+        { "Name": "dialogue", "MaxVoices": 96, "GainDb": 0.0 },
+        { "Name": "ambient", "MaxVoices": 96, "GainDb": 0.0 },
+        { "Name": "ui", "MaxVoices": 96, "GainDb": 0.0 },
+        { "Name": "cinematic", "MaxVoices": 96, "GainDb": 0.0 }
+      ]
+    }
+  },
+  "AnimationLod": {
+    "SchemaVersion": 1,
+    "Enabled": true,
+    "Hysteresis": 0.1,
+    "IkFadeSeconds": 0.25,
+    "DedicatedServerLazyPose": true,
+    "ReplicaPresentationStepping": true,
+    "OffScreenMinTier": 2,
+    "DefaultBoundsRadius": 48.0,
+    "AgePriorityPerTick": 0.1,
+    "Tiers": [
+      { "MaxDistance": 600.0, "MinScreenSize": 0.18, "EvalIntervalTicks": 1, "BoneSet": "", "Ik": true, "FootPlacement": true, "Morphs": true, "PhysicalAnimation": true },
+      { "MaxDistance": 1400.0, "MinScreenSize": 0.08, "EvalIntervalTicks": 2, "BoneSet": "", "Ik": true, "FootPlacement": false, "Morphs": true, "PhysicalAnimation": true },
+      { "MaxDistance": 2600.0, "MinScreenSize": 0.03, "EvalIntervalTicks": 4, "BoneSet": "NoFingers", "Ik": false, "FootPlacement": false, "Morphs": false, "PhysicalAnimation": false },
+      { "EvalIntervalTicks": 8, "BoneSet": "FarBody", "Ik": false, "FootPlacement": false, "Morphs": false, "PhysicalAnimation": false }
+    ],
+    "BoneSets": [
+      { "Name": "NoFingers", "SkipBones": ["thumb", "index", "mid", "ring", "pinky"] },
+      { "Name": "FarBody", "SkipBones": ["thumb", "index", "mid", "ring", "pinky", "eyeball", "eyelid", "brow", "cheek", "lip", "jaw"] }
+    ],
+    "Importance": {
+      "PlayerOwned": 8.0,
+      "AimTarget": 4.0,
+      "Alerted": 2.0,
+      "RecentlyHit": 2.0,
+      "OnScreen": 1.0,
+      "NetRelevant": 1.0,
+      "PromotePerTier": 2.0
+    },
+    "Budget": {
+      "MaxEvaluationsPerTick": 64,
+      "MaxAnimatedComponents": 512
+    },
+    "Authority": {
+      "QueryFullDetail": true,
+      "RelevanceRadius": 800.0,
+      "HoldTicks": 30,
+      "QueryHoldTicks": 6
+    }
+  },
+  "Navigation": {
+    "SchemaVersion": 1,
+    "Bake": {
+      "CarveLayers": true,
+      "Agent": {
+        "Radius": 0.381,
+        "Height": 1.778,
+        "MaxClimb": 0.457,
+        "MaxSlope": 45.0
+      },
+      "LinkGeneration": {
+        "DropKind": 2,
+        "JumpKind": 1
+      }
+    },
+    "Snap": {
+      "Reach": 32.0,
+      "Above": 72.0,
+      "Below": 36.0,
+      "MaxDistanceFromMesh": 192.0
+    },
+    "Crowd": {
+      "MaxAgents": 64
+    },
+    "Carving": {
+      "MaxObstacles": 256
+    }
+  },
+  "ProjectType": "CSharpSchematic"
+}
