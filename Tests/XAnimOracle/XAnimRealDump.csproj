@@ -1,0 +1,36 @@
+<Project>
+  <!-- XAnimRealDump: writes real XAnimParts of the retail install for real_oracle.py (see RealDumpProgram.cs).
+       It compiles a PRIVATE MIRROR of the T6Content sources at HEAD plus the working tree's XAnim runtime files, so it
+       touches no shared project and needs no build mutex. Make the mirror first, from the repository root:
+         the HEAD tree of projects/BlackOps2CSharp/Plugins/T6Content/Source/T6Content, unpacked (git archive | tar, five path
+         components stripped) into projects/BlackOps2CSharp/Intermediate/XAnimRealMirror/T6Content; real_dump.sh does it.
+       then: dotnet build XAnimRealDump.csproj -c Release, and run
+         Binaries/XAnimRealDump/XAnimRealDump.exe <install> mp_raid Tests/XAnimOracle/Data/xanim_real_clips.json.gz -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>../../Intermediate/XAnimRealDump/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputPath>../../Binaries/XAnimRealDump/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>XAnimRealDump</AssemblyName>
+    <RootNamespace>T6Content</RootNamespace>
+    <NoWarn>$(NoWarn);CS0436</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="RealDumpProgram.cs" />
+    <Compile Include="../../Intermediate/XAnimRealMirror/T6Content/**/*.cs" Exclude="../../Intermediate/XAnimRealMirror/T6Content/Content/T6XAnim*.cs" />
+    <Compile Include="../../Plugins/T6Content/Source/T6Content/Content/T6XAnim*.cs" />
+    <Reference Include="Ferrite.Managed.Abstractions">
+      <!-- The engine's own build output: the mirrored sources are HEAD's, so they need HEAD's abstractions, not a staged copy. -->
+      <HintPath>../../../../managed/Ferrite.Managed.Abstractions/bin/Release/net11.0/Ferrite.Managed.Abstractions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

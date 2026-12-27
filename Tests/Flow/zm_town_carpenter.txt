@@ -1,0 +1,89 @@
+# Zombies Town Survival: the carpenter power-up (T6ExecutionPlan C.5 Z-05b, Status/Z-05b.md), on the authored _zm_powerups /
+# _zm_blockers GSC run unmodified, the zbarrier window boards on the engine's zbarrier owner (GZBarrier*.cs, client
+# T6ClientZBarriers.cs). Lobby STARTING ROUND 5 (2500 points).
+#   Town drops carpenter: zm_transit include_powerups includes "carpenter" outside zgrief. The drop cycle (this run:
+#   carpenter, insta_kill_ug, nuke, ...) skips it while func_should_drop_carpenter is false: get_num_window_destroyed() < 5
+#   (level.exterior_goals whose all_chunks_destroyed holds: every zbarrier piece "opening" or "open"). Town's zombies mostly
+#   rise from the ground (one window torn down over the whole power-up flow), and a scripted solo player at round 5 dies
+#   long before five are. So the flow tears the windows down with the NOT RETAIL diagnostic t6diag_zombie_open_all_zbarriers
+#   (T6_DIAG_ZOMBIE_POWERUP_PATHS=1, GZPowerupsPathDiagnostic.cs): it runs the shipped _zm_blockers::open_all_zbarriers (every
+#   piece of all 38 exterior goals "opening", the clips disabled and their paths connected). The drop that follows is the
+#   natural first one (the first point passes score_to_drop) and, carpenter being valid now, the cycle's index 0.
+#   powerup_grab "carpenter": level.use_new_carpenter_func (Town: start_carpenter_new): carpenter_powerup_active 1; the boards
+#   near the players (board_repair_distance_squared) are replaced one chunk at a time (replace_chunk: the zbarrier piece
+#   "closing", the client's repair logic), the far ones at once (repair_far_boards: "closed" + showzbarrierpiece); the clips
+#   come back with disconnectpaths; then "evt_carpenter_end" playsoundwithnotify / waittill "sound_done", 200 points to
+#   every player (player_add_points "carpenter_powerup"), "carpenter_finished", carpenter_powerup_active cleared.
+#   T6_DIAG_ZOMBIE_POWERUP_PATHS=1 BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_carpenter.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+until text 5 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+state
+until probe score 2500 1000
+until probe gsc:level.zombie_powerup_array[0] string_"carpenter" 1000
+until probe gscdefined:level.zombie_powerups[carpenter] yes 1000
+until probe gscdefined:level.use_new_carpenter_func yes 1000
+until probe gsc:level.exterior_goals array_size_38 1000
+until probe windowsdestroyed>=1 no 1000
+log the cycle starts with carpenter (skipped while fewer than 5 windows are destroyed); 38 windows, all boarded
+route 1068 -1215 24 20000
+face 1073.4 -1245 5
+frames 10
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe weapon rottweil72_zm 5000
+log bought the Olympia (zm_town_wallbuy): fight at the wall buy
+cmd cmd t6diag_zombie_open_all_zbarriers
+until probe windowsdestroyed>=38 yes 1000
+state probe:windows
+log NOT RETAIL: _zm_blockers::open_all_zbarriers tore every window down (38 destroyed: get_num_window_destroyed >= 5)
+fight nearestactor 60000 MOUSE1 -160 350 stop:powerupat!=none
+until probe gsc:level.active_powerups[0].powerup_name string_"carpenter" 1000
+until probe gsc:level.powerup_drop_count int_1 1000
+until probe gsc:level.zombie_vars[zombie_drop_item] int_0 1000
+log the first drop (score_total past 2500) is the carpenter: the cycle's index 0, valid with 5 or more windows destroyed
+state probe:powerupat
+fight powerupat 10000 MOUSE1 1 1 stop:powerupat=none
+until probe powerupat none 1000
+until probe gsc:level.carpenter_powerup_active int_1 1000
+state
+log the carpenter taken: start_carpenter_new runs (carpenter_powerup_active)
+fight nearestactor 10000 MOUSE1 -160 350 stop:scorestep=200
+state probe:windows
+fight nearestactor 10000 MOUSE1 -160 350 stop:scorestep=200
+state probe:windows
+fight nearestactor 10000 MOUSE1 -160 350 stop:scorestep=200
+state probe:windows
+until probe scorestep 200 100
+until probe gscdefined:level.carpenter_powerup_active no 100
+state
+state probe:windows
+until probe windowsdestroyed>=1 no 100
+until probe windows 0: 100
+log every board of every window repaired (no zbarrier piece opening or open), then 200 points and carpenter_powerup_active cleared
+quit

@@ -1,0 +1,20 @@
+# Task G2 D1: intermission and match end. The host's time limit runs out: the gametype ends the round (intermission: pm_type 6 in every snapshot), then
+# exitlevel (GScr_ExitLevel -> G_ExitLevelPrepare: ShutdownRequested "EXE_MATCHENDED" for an offline session) ends the server, SV_FinalMessage tells the
+# remote client, which returns to its front end (the lobby, once G4's party exists: HOOK = T6RemoteClientHost.Start's onSessionEnd, the reason
+# EXE_MATCHENDED is where the party return goes).
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 30000 --time-limit=1
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_matchend_mp.txt --connect=127.0.0.1:28961 --verbose
+until text SYSTEM LINK
+log connecting to {connect}
+cmd connect {connect}
+until state 10 240000
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+log remote player spawned; waiting for the end of the round
+until probe remote.intermission yes 300000
+log intermission seen by the remote client (pm_type 6)
+until probe remote.endreason EXE_MATCHENDED 300000
+log the session ended with EXE_MATCHENDED
+until state 0 60000
+log the client is back on the front end

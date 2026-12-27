@@ -1,0 +1,27 @@
+<Project>
+  <!-- The general XAnim tree runtime (Plugins/T6Content/Source/T6Content/Content/T6XAnim*.cs) against the retail client, standalone:
+       it compiles only the runtime files and the corpus readers, so it needs no shared project and no build mutex.
+       Run: dotnet run -c Release (this project); optional arguments are corpus switches and a Data directory, see TreeProgram.cs. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>../../Intermediate/XAnimTreeOracleTests/obj/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputPath>../../Binaries/XAnimTreeOracleTests/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>XAnimTreeOracleTests</AssemblyName>
+    <RootNamespace>XAnimTreeOracleTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Tree*.cs" />
+    <!-- T6XAnimZoneParts.cs is the zone-loader adapter: it belongs to the T6Content project, not to the standalone runtime. -->
+    <Compile Include="../../Plugins/T6Content/Source/T6Content/Content/T6XAnim*.cs" Exclude="../../Plugins/T6Content/Source/T6Content/Content/T6XAnimZoneParts.cs" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

@@ -1,0 +1,19 @@
+# NOT RETAIL: the startup product chooser and the product switch request a relaunch (Engine.RequestRelaunch). Run in the LIVE process, the
+# engine records the request instead of starting a new process (--relaunch-dry-run):
+#
+#   1. The chooser (no --product): T6_PRODUCT_CHOOSER_AUTOPICK=zombies picks the ZOMBIES row without input after two frames.
+#        set T6_PRODUCT_CHOOSER_AUTOPICK=zombies
+#        FerriteLauncher --project=projects\BlackOps2CSharp\BlackOps2CSharp.femproj --frames=300 --no-vsync --relaunch-dry-run
+#      Expect the log lines  "T6 product chooser: Zombies"  and  "[relaunch] dry run: ... --product=zombies"  (and no front end boot).
+#      With =multiplayer expect "--product=multiplayer"; with =quit the run ends with no relaunch line.
+#   2. The main menu switch (this script): the retail ZOMBIES button and its YES confirmation now request the relaunch.
+#        set T6_UI_SCRIPT=Tests\Flow\product_chooser.txt
+#        FerriteLauncher --project=... --product=multiplayer --frames=1200 --no-vsync --relaunch-dry-run
+#      Expect "[relaunch] dry run: ... --product=zombies" once, after YES, and no in-process mode transition ("T6 mode transition").
+#   3. The headless flow harness keeps its own --product=mp|zm (and multiplayer|zombies) and never relaunches (no engine).
+until text SYSTEM LINK
+click ZOMBIES
+until text YES
+click YES
+frames 120
+log product switch requested; check the engine log for the relaunch line

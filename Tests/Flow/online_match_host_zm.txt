@@ -1,0 +1,54 @@
+# O7 (Docs/T6OnlinePlan.md section 17): process A of a two-process public match on the engine's LOCAL online platform: sign in, Find Match (no lobby found: hosts),
+# wait for the second player, the lobby countdown ends, PartyHost_StartMatch sends "go" and starts the listen server with the game netchan on the platform, play,
+# then end the match (killserver) and return to the lobby. Product: zombies (a public ZM playlist entry (zm_transit survival on the first pick)).
+# Both processes (the main session runs them; the rig starts A first, B with --product=zombies, StaggerSec later, kills only what it started):
+#   powershell -File projects\BlackOps2CSharp\Tools\online_rig.ps1 -Script1 projects\BlackOps2CSharp\Tests\Flow\online_match_host_zm.txt -Script2 projects\BlackOps2CSharp\Tests\Flow\online_match_join_zm.txt -Frames 40000 -TimeoutSec 1200 -StaggerSec 5 -ExtraArgs '--product=zombies'
+# Requires `$env:T6_GAME_DIR = 'H:/SteamLibrary/steamapps/common/Call of Duty Black Ops II'` in the shell that runs the rig (both processes inherit it).
+# (process A = -Script1, user rigA; process B = -Script2, user rigB; one shared LOCAL namespace; the rig's temporary descriptor routes Online to LOCAL.)
+# Needs party_minplayers = 2 (its default). Expected log lines: "T6 party: Sent go to member", "online match: serving 1 remote member(s)", probes net.clients 1.
+until text SYSTEM LINK 240000
+log online_match_host_zm: front end is up
+frames 120
+until notext NOTICE 5000
+click ONLINE
+frames 120
+until text PUBLIC MATCH 60000
+cmd xstartprivateparty
+frames 120
+# Find Match: the search finds no lobby (B waits), so this process hosts (prober state 8 -> PartyHost_StartParty, public Match session).
+cmd xstartpartyhost
+until text Time remaining 120000
+log online_match_host_zm: hosting the public lobby, waiting for the second player
+dump
+# B finds this lobby and joins (O6): two members; the countdown (party_minplayers 2) runs and ends in PartyHost_StartMatch.
+until dvar party_playerCount 2 300000
+log online_match_host_zm: two members in the lobby
+dvars party_playerCount party_minplayers ui_mapname ui_gametype
+# StartMatch -> go to B -> Party_Sleep -> the sv map preload -> map -> the listen server boots (network on the platform) -> the local client enters.
+until state 10 600000
+log online_match_host_zm: in the match (connection state 10)
+until probe net.role host 10000
+until probe net.platform yes 10000
+# B connects as a REMOTE client over the platform datagram: handshake, gamestate (B loads the level), enter world.
+until probe net.clients 1 300000
+log online_match_host_zm: one remote client is connected
+# B must be IN the match (entered the world: stats uploaded, level loaded, snapshots acknowledged) before the play window starts, so the window proves it.
+until probe net.clients.active 1 600000
+log online_match_host_zm: the remote client is active in the match
+dvars mapname g_gametype sv_running
+state
+frames 900
+until probe net.clients.active 1 5000
+log online_match_host_zm: the match ran with the remote client
+# Match end (NOT RETAIL: killserver stands in for the time / score limit): SV_FinalMessage tells B, both return to the lobby.
+cmd killserver
+until state 0 120000
+log online_match_host_zm: back on the front end
+until text Time remaining 120000
+log online_match_host_zm: back in the lobby
+# both members are in the lobby again (the post-match return: Party_Awake on each side, the roster restored)
+until dvar party_playerCount 2 120000
+log online_match_host_zm: two members in the lobby after the match
+dump
+frames 120
+quit

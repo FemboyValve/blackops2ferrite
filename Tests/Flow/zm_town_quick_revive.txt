@@ -1,0 +1,101 @@
+# Zombies Town Survival: buying Quick Revive (T6ExecutionPlan C.5 Z-03a), all of it the authored zm_transit script closure.
+#   Points: the lobby's STARTING ROUND 5 (gametype setting startRound) makes _zm::init_levelvars give
+#   player_starting_points = round_number * 500 = 2500, enough for the bar door (750) and the machine without a fight (the
+#   pistol and knife economy of round 1 did not survive long enough headless to reach 1250).
+#   Door 253 as zm_town_door, then the bar's back stairs (zm_town_perk_collision's waypoints) to the machine upstairs
+#   (1812, 142, 118). _zm_perks::vending_trigger_think: solo (use_solo_revive, one player) prices specialty_quickrevive at
+#   500 (1500 co-op) and sets ZOMBIE_PERK_QUICKREVIVE_SOLO on the use trigger (usetriggerrequirelookat): the cursor hint
+#   draws "Hold F for Revive [Cost: 500]". Use: minus_to_player_score takes the 500 at once, evt_bottle_dispense and the
+#   machine's jingle (play_jingle_or_stinger), then vending_trigger_post_think -> perk_give_bottle_begin gives and switches
+#   to zombie_perk_bottle_revive (disable_player_move_states); on weapon_change_complete wait_give_perk -> give_perk:
+#   setperk specialty_quickrevive (the ps.perks bit), num_perks 1, the solo life (lives 1, level.solo_lives_given 1),
+#   set_perk_clientfield: toplayer clientfield perk_quick_revive = 1, whose code callback (setupclientfieldcodecallbacks in
+#   _zm_perks.csc) raises the LUI event the zombie HUD's perk area answers with the specialty_quickrevive_zombies icon
+#   ("perks" counts the visible specialty_*_zombies LUI elements); perk_give_bottle_end switches back to the pistol.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_quick_revive.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+until text 5 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+state
+until probe score 2500 1000
+log STARTING ROUND 5: player_starting_points = round_number * 500 (_zm::init_levelvars)
+until probe gsc:level.flag[OnTowDoorBar] int_0 1000
+route 1755 147 16 30000
+face 1796 147 -10
+move 1 0 20
+state
+until probe xbelow:1790 yes 1000
+log the closed bar door blocks the player
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe gsc:level.flag[OnTowDoorBar] int_1 5000
+frames 60
+state pf30_auto2282
+until probe score 1750 1000
+log bought the bar door (750)
+route 1850 147 16 20000
+until probe xbelow:1800 no 1000
+route 1824 187 16 30000
+goto 1955 285 24 10000
+goto 2172 336 24 10000
+goto 2333 385 24 10000
+goto 2431 252 24 10000
+goto 2431 60 24 10000
+goto 2335 46 24 10000
+goto 2297 124 24 10000
+goto 2153 107 24 10000
+goto 1924 132 24 10000
+face 1812 142.5 0
+move 1 0 20
+state
+until probe perks 0 1000
+until probe cursorhint 1 5000
+until drawtext Revive 5000
+until probe scoremark yes 1000
+hold f
+frames 2
+release f
+until probe weapon zombie_perk_bottle_revive 2000
+state
+until probe scorespent 500 1000
+until probe perks 0 1000
+log drinking the Revive bottle: 500 points already taken, no perk and no icon yet
+until probe perk:specialty_quickrevive yes 10000
+until probe scorespent 500 1000
+until probe perks 1 10000
+state probe:luimaterials:specialty
+state gsc:level.solo_lives_given
+state gsc:level.players[0].lives
+state gsc:level.players[0].num_perks
+state gsc:level.players[0].perks_active
+state gsc:level.players[0].is_drinking
+state gsc:level.quick_revive_trigger.cost
+state probe:weapon
+state
+log bought Quick Revive
+quit

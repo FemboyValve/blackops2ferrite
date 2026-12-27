@@ -1,0 +1,55 @@
+# ZM Public Match -> map / playlist selection (the Zombies twin of online_playlist_menu_mp.txt). The ZM front end's PUBLIC MATCH opens SelectMapZM
+# (ui_mp/t6/zombie/selectmapzombie.lua): it lists the SUPER categories of Engine.GetPlaylistSuperCategories whose `filter` equals
+# CoD.PlaylistCategoryFilter ("playermatch", set by ui/t6/mainlobby.lua when the Zombies lobby opens SelectMapZM) and whose loadName is a map of the maps table
+# (CoD.Zombie.MAP_ZM_TRANSIT = "zm_transit", basezombie.lua); the start location screen (selectstartloczombie.lua) then lists the categories (it also reads
+# category.ref, which t6zm's Engine.GetPlaylistCategories pushes). main/playlists_zm.info therefore names its super category zm_transit and gives the super
+# category and both categories `filter playermatch`.
+# Run (the main session builds first): BlackOps2CSharp flow <install> Tests/Flow/online_playlist_menu_zm.txt --product=zm --fake-online=hub:alice --trap-report
+# NOTE: the texts after the click (TOWN / FARM) are authored names from playlists_zm.info; the dumps show the exact strings, adjust the asserts from them.
+until text SYSTEM LINK 240000
+log online_playlist_menu_zm: front end is up
+frames 120
+until notext NOTICE 5000
+click ONLINE
+frames 120
+until text PUBLIC MATCH 60000
+log online_playlist_menu_zm: the online main menu is up
+# Baseline: the playlist texts must not be on the online main menu yet (otherwise the later assertions prove nothing).
+dump
+until notext SURVIVAL 3000
+click PUBLIC MATCH
+frames 120
+dump
+# SelectMapZM is a globe: the maps are signpost IMAGES (no button text; the map name and the player count are drawn when a map has focus), so the screen
+# is proved by its fixed texts and by the log line "Engine.GetPlaylistSuperCategories() -> 1 super categories (#0 loadName='zm_transit' filter='playermatch' ...)".
+# selectmapzombie.lua main/4 + the loop of main/0 accept a super category whose filter equals CoD.PlaylistCategoryFilter and whose loadName is a row of the maps table
+# (five UIExpression.TableLookup calls per accepted map: columns 16, 17, 18, 4 and 8).
+until text Search Preferences 20000
+log online_playlist_menu_zm: the map globe is up
+key ENTER
+frames 120
+dump
+# The start location screen lists the categories, which in Zombies ARE start locations (category.ref = the zm/gametypesTable.csv row: transit, town, farm);
+# their names come from that table (ZMUI_TOWN_CAPS ...), the playlists nested in each category (Survival, Story) show when a location is chosen.
+# The start locations are signpost images (no text until focused): choose the focused one and dump the next screen.
+key ENTER
+frames 120
+dump
+# The option list of the chosen start location shows its playlists as buttons (selectstartloczombie.lua main/14: addButton(Localize(playlist.name))); the focused
+# location is transit, which has Survival and TranZit (Engine.GetPlaylistGameType(controller, playlist.index) must answer zstandard / zclassic, the keys of
+# CoD.Zombie.GameTypeGroups, else the button setup indexes nil).
+until text SURVIVAL 20000
+log online_playlist_menu_zm: the playlist selection is showing
+key ENTER
+frames 120
+dump
+# Choosing Survival runs xstartparty (party_mapname / party_gametype from ui_mapname / ui_gametype, then the public search / host) and opens the ZM lobby:
+# "Party Leader: Ready | READY UP | LEADERBOARDS | MAP | Lock & load - it's time to play. | TRANSIT / SURVIVAL".
+until text READY UP 60000
+until text TRANSIT / SURVIVAL 5000
+log online_playlist_menu_zm: the ZM lobby shows the chosen start location and mode
+dump
+frames 30
+key ESCAPE
+frames 60
+quit

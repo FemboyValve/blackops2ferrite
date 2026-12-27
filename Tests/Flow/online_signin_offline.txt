@@ -1,0 +1,15 @@
+# O1 negative: the platform user is only SignedInOffline (the platform's offline mode), so the Steam client is not logged on and
+# retail's PLATFORM_STEAM_OFFLINE error popup shows (LiveSignIn.cs, as without any online seam). Both products:
+#   BlackOps2CSharp flow <install> Tests/Flow/online_signin_offline.txt --product=mp|zm --fake-online=hub:alice:offline --trap-report
+until text SYSTEM LINK
+log online_signin_offline: front end is up
+click ONLINE
+frames 30
+dump
+# the localized error text names Steam (GUESS, evidence C; the dump above shows the real text)
+until text STEAM 5000
+dump
+key ESCAPE
+frames 30
+until text SYSTEM LINK 5000
+log online_signin_offline: the offline error backed out to the main menu

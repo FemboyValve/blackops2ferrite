@@ -1,0 +1,56 @@
+# Zombies Town Survival: the predicting client collides with the centities the server collides with (gjk_query_cents, t6zm
+# 00492f90: T6ClientGjkEntities.cs). The player walks from spawn to the closed bar door (trigger *113; its clip is a
+# script_brushmodel), pushes east into it, and every snapshot's acknowledged command was predicted to the server's origin
+# (zero prediction-error corrections). Then the same against the Pack-a-Punch machine (vending_packapunch, a zombie_vending
+# script_model whose DObj collmap blocks the player; a short push, as it stands in the lava). Then the zombies down the solo player: game over and the front end.
+# Counterfactual: T6_FLOW_PREDICT_NO_CENTS=1 runs the prediction without the centity domain (the corrections steps FAIL).
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_predict_door.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 20
+route 1755 147 16 30000
+face 1796 147 -10
+until probe predreset yes 1000
+move 1 0 100
+pos
+state
+until probe xbelow:1790 yes 1000
+until probe predcompared>=90 yes 1000
+until probe predcorrections 0 1000
+log the closed bar door blocks the predicted player: zero prediction corrections
+goto 1714 4 24 15000
+goto 1642 -120 24 15000
+goto 1610 -318 24 15000
+goto 1527 -430 16 15000
+face 1527 -517 -50
+until probe predreset yes 1000
+move 1 0 40
+pos
+state
+until probe yabove:-480 yes 1000
+until probe predcompared>=35 yes 1000
+until probe predcorrections 0 1000
+log the Pack-a-Punch machine blocks the predicted player: zero prediction corrections
+until hudtext ZOMBIE_GAME_OVER 300000
+until state 0 600000
+until text TOWN / SURVIVAL 60000
+log back on the Zombies front end

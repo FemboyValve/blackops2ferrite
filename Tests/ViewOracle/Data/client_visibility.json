@@ -1,0 +1,296 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "hooks": [],
+  "patches": [],
+  "serverVmUntouched": true,
+  "cases": [
+    {
+      "address": 6262272,
+      "entity": 0,
+      "input": 0,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 0,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 0,
+      "input": 2,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 0,
+      "input": 2,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 0,
+      "input": 32,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 0,
+      "input": 32,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 0,
+      "input": 34,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 0,
+      "input": 34,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 0,
+      "input": 2882400223,
+      "output": 2882400255
+    },
+    {
+      "address": 5586784,
+      "entity": 0,
+      "input": 2882400223,
+      "output": 2882400223
+    },
+    {
+      "address": 6262272,
+      "entity": 0,
+      "input": 4294967295,
+      "output": 4294967295
+    },
+    {
+      "address": 5586784,
+      "entity": 0,
+      "input": 4294967295,
+      "output": 4294967263
+    },
+    {
+      "address": 6262272,
+      "entity": 7,
+      "input": 0,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 7,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 7,
+      "input": 2,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 7,
+      "input": 2,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 7,
+      "input": 32,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 7,
+      "input": 32,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 7,
+      "input": 34,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 7,
+      "input": 34,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 7,
+      "input": 2882400223,
+      "output": 2882400255
+    },
+    {
+      "address": 5586784,
+      "entity": 7,
+      "input": 2882400223,
+      "output": 2882400223
+    },
+    {
+      "address": 6262272,
+      "entity": 7,
+      "input": 4294967295,
+      "output": 4294967295
+    },
+    {
+      "address": 5586784,
+      "entity": 7,
+      "input": 4294967295,
+      "output": 4294967263
+    },
+    {
+      "address": 6262272,
+      "entity": 1023,
+      "input": 0,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 1023,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 1023,
+      "input": 2,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 1023,
+      "input": 2,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 1023,
+      "input": 32,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 1023,
+      "input": 32,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 1023,
+      "input": 34,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 1023,
+      "input": 34,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 1023,
+      "input": 2882400223,
+      "output": 2882400255
+    },
+    {
+      "address": 5586784,
+      "entity": 1023,
+      "input": 2882400223,
+      "output": 2882400223
+    },
+    {
+      "address": 6262272,
+      "entity": 1023,
+      "input": 4294967295,
+      "output": 4294967295
+    },
+    {
+      "address": 5586784,
+      "entity": 1023,
+      "input": 4294967295,
+      "output": 4294967263
+    },
+    {
+      "address": 6262272,
+      "entity": 1791,
+      "input": 0,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 1791,
+      "input": 0,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 1791,
+      "input": 2,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 1791,
+      "input": 2,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 1791,
+      "input": 32,
+      "output": 32
+    },
+    {
+      "address": 5586784,
+      "entity": 1791,
+      "input": 32,
+      "output": 0
+    },
+    {
+      "address": 6262272,
+      "entity": 1791,
+      "input": 34,
+      "output": 34
+    },
+    {
+      "address": 5586784,
+      "entity": 1791,
+      "input": 34,
+      "output": 2
+    },
+    {
+      "address": 6262272,
+      "entity": 1791,
+      "input": 2882400223,
+      "output": 2882400255
+    },
+    {
+      "address": 5586784,
+      "entity": 1791,
+      "input": 2882400223,
+      "output": 2882400223
+    },
+    {
+      "address": 6262272,
+      "entity": 1791,
+      "input": 4294967295,
+      "output": 4294967295
+    },
+    {
+      "address": 5586784,
+      "entity": 1791,
+      "input": 4294967295,
+      "output": 4294967263
+    }
+  ]
+}

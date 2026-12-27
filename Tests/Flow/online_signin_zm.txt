@@ -1,0 +1,22 @@
+# O1 (Docs/T6OnlinePlan.md section 8): the main menu's ONLINE sign-in on the engine's online services. Zombies front end (t6zm: xsigninlive 007e7980, entry 0067cb10).
+# Run (the main session builds first; --trap-report lists every LUI_CoD trap and the Live / party / stats C functions that ran):
+#   BlackOps2CSharp flow <install> Tests/Flow/online_signin_zm.txt --product=zm --fake-online=hub:alice --trap-report
+# NOT RETAIL: the fake online user is signed in with the Multiplayer privilege; the Live connection runs the port's states
+# 1 -> 8 -> 9 -> 10 (LuiCod/LiveOnline.cs). An unhandled native trap (HksTrapException) ends the flow with its t6mp address.
+until text SYSTEM LINK
+log online_signin_zm: front end is up
+# signed in at boot (the Live connection starts with the front end); the main menu must show no stats-reset notice (LiveStatsLocal.cs)
+frames 120
+dump
+until notext NOTICE 5000
+click ONLINE
+# the connection takes a few frames (privilege check, party channel, state 10)
+frames 120
+dump
+# GUESS (evidence C): signed in, the online main menu offers PUBLIC MATCH. The dump above shows the real texts when it differs.
+until text PUBLIC MATCH 20000
+dump
+key ESCAPE
+frames 30
+until text SYSTEM LINK 5000
+log online_signin_zm: backed out to the main menu

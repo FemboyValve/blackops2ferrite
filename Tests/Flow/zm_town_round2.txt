@@ -1,0 +1,82 @@
+# Zombies Town Survival: round 1 to round 2 on the authored round logic. The player buys the Olympia (zm_town_wallbuy's
+# route), walks back to the open street at the spawn and fights the natural zombies there (fight: aim at the nearest live
+# actor, fire within 350 units, back off inside 160) until the authored round_think ends
+# round 1 (level.round_number 2: getutc and bbpostdemostreamstatsforround on the round-end path). Without a reload the
+# shotgun runs dry, the zombies down the solo player and the authored end_game shows the game over; the host returns to the
+# Zombies front end.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_round2.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 200
+state
+until probe score 500 5000
+route 1068 -1215 24 20000
+face 1073.4 -1245 5
+frames 10
+state
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe score 0 5000
+until probe weapon rottweil72_zm 5000
+route 1544 -188 24 30000
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+fight nearestactor 5000 MOUSE1 -160 350
+state
+until probe gsc:level.round_number int_2 60000
+log round 2
+state
+until hudtext ZOMBIE_GAME_OVER 120000
+log game over
+until probe pm_type 6 30000
+until state 0 600000
+until text TOWN / SURVIVAL 60000
+log back on the Zombies front end

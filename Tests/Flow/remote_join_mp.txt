@@ -1,0 +1,33 @@
+# Task G2 C1: a CLIENT-ONLY process joins a server of another process (no listen server is booted here).
+# Two-process acceptance (the main session runs both; the server must have a second player, the headless server's scripted local client
+# or --bot / --fake-client):
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 20000
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_join_mp.txt --connect=127.0.0.1:28961 --verbose
+# `{connect}` is replaced by the --connect endpoint. Session mode: the MP front end as booted (no SYSTEM LINK lobby is entered; if the
+# server refuses the connect for its session mode the flow ends with the popup text in the log).
+until text SYSTEM LINK
+log connecting to {connect}
+cmd connect {connect}
+# CA_CHALLENGING -> CA_CONNECTED -> the gamestate -> the level load -> CA_PRIMED -> the first snapshot (CA_ACTIVE, connection state 10)
+until state 10 240000
+log remote client is active (first snapshot received)
+# the gametype's team and class menus, answered as a player does (a reliable "mr" client command over the netchan)
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+pos
+log remote player spawned
+# own origin must change: walk forward for 120 client frames
+move 1 0 120
+until probe remote.moved yes 30000
+pos
+log own origin moved
+# another player entity of the server's snapshot is visible
+until probe remote.otherplayers yes 60000
+state
+dvars mapname g_gametype
+log another player is visible
+# a clean disconnect: the reliable "disconnect" goes out, the session ends, the client is back on the front end
+cmd disconnect
+until state 0 60000
+log remote join done

@@ -1,0 +1,43 @@
+# Zombies Town Survival, solo, no Quick Revive: the player walks into the lava by the bus depot (lava_damage trigger at
+# 1472 -399). The authored burn hurts it; player_damage_override's fall_down links it to a script model (playerlinkto:
+# G_InitPlayerLinkAngles, then G_SetFixedLinkPlayer every ClientEndFrame) and it goes down with death_throe_zm; with no one
+# to revive it the authored end_game shows GAME OVER and the rounds survived (server hud elems), runs the intermission
+# (sessionState 3) and ends the match; the host returns to the Zombies front end.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_lava_gameover.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 100
+until probe score 500 5000
+goto 1472 -399 16 20000
+until probe weapon death_throe_zm 20000
+state
+until hudtext ZOMBIE_GAME_OVER 10000
+until hudtext ZOMBIE_SURVIVED_ROUND 10000
+hudelems
+log game over
+until probe pm_type 6 30000
+state
+log intermission
+until state 0 600000
+until menu 0x14 60000
+until text TOWN / SURVIVAL 60000
+log back in the Zombies system-link game lobby (PrivateLocalGameLobby, uiMenuCommand 0x14: Z-17)

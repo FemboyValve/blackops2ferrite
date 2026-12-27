@@ -1,0 +1,132 @@
+namespace T6.Content.FerriteUi;
+
+// ============================================================================
+// USB HID keyboard usage -> BO2 keynum, through retail MapKey (t6mp 008d99e0; the reference transcription is
+// BlackOps2 Game/Client/Executable/modules/win_main_pc/win_input_client.cpp): retail receives WM_KEYDOWN with a Windows
+// virtual key and lParam (scan code, extended bit 24) and maps
+//   scan code 0x29 (the key left of 1) -> 0x7e (the console key);
+//   virtual keys 1..0x91 -> s_vkToKey[vk][extended] (t6mp 00d65728), numeric keypad digits / VK_DECIMAL -> 0 while a
+//     text catcher (keyCatchers & 0x19) is active (Win_MapKeypadForText_desc, 008d99a0);
+//   anything left 0 -> MapVirtualKeyA(vk, MAPVK_VK_TO_CHAR), characters above 0x7f through s_highCharToKey
+//     (t6mp 00d6584c).
+// Ferrite reports physical keys (HID usages), so the first step is the fixed HID -> (virtual key, extended) mapping
+// Windows' US keyboard driver (kbdus) performs, and MapVirtualKeyA is kbdus' VK -> unshifted character table; with
+// another OS layout retail's character fallback would follow that layout (Ferrite's HID usages are layout
+// independent, so the port uses the US layout for the handful of punctuation keys that reach the fallback).
+// ============================================================================
+internal static class T6KeyMap
+{
+    // t6mp 00d65728: [virtual key][extended bit].
+    static readonly byte[,] VkToKey = new byte[0x92, 2]
+    {
+        {0x00,0x00}, {0xc8,0xc8}, {0xc9,0xc9}, {0x00,0x00}, {0xca,0xca}, {0xcb,0xcb}, {0xcc,0xcc}, {0x00,0x00},
+        {0x7f,0x7f}, {0x09,0x09}, {0x00,0x00}, {0x00,0x00}, {0xba,0x00}, {0x0d,0xbf}, {0x00,0x00}, {0x00,0x00},
+        {0xa0,0xa0}, {0x9f,0x9f}, {0x9e,0x9e}, {0x99,0x99}, {0x97,0x97}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x1b,0x1b}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0x20,0x20}, {0xb8,0xa4}, {0xbe,0xa3}, {0xbc,0xa6}, {0xb6,0xa5}, {0xb9,0x9c}, {0xb7,0x9a}, {0xbb,0x9d},
+        {0xbd,0x9b}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0xc0,0xa1}, {0xc1,0xa2}, {0x00,0x00},
+        {0x30,0x30}, {0x31,0x31}, {0x32,0x32}, {0x33,0x33}, {0x34,0x34}, {0x35,0x35}, {0x36,0x36}, {0x37,0x37},
+        {0x38,0x38}, {0x39,0x39}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0x00,0x00}, {0x61,0x41}, {0x62,0x42}, {0x63,0x43}, {0x64,0x44}, {0x65,0x45}, {0x66,0x46}, {0x67,0x47},
+        {0x68,0x48}, {0x69,0x49}, {0x6a,0x4a}, {0x6b,0x4b}, {0x6c,0x4c}, {0x6d,0x4d}, {0x6e,0x4e}, {0x6f,0x4f},
+        {0x70,0x50}, {0x71,0x51}, {0x72,0x52}, {0x73,0x53}, {0x74,0x54}, {0x75,0x55}, {0x76,0x56}, {0x77,0x57},
+        {0x78,0x58}, {0x79,0x59}, {0x7a,0x5a}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0xc0,0xc0}, {0xbc,0xbc}, {0xbd,0xbd}, {0xbe,0xbe}, {0xb9,0xb9}, {0xba,0xba}, {0xbb,0xbb}, {0xb6,0xb6},
+        {0xb7,0xb7}, {0xb8,0xb8}, {0xc6,0xc6}, {0xc4,0xc4}, {0x00,0x00}, {0xc3,0xc3}, {0xc1,0xc1}, {0xc2,0xc2},
+        {0xa7,0xa7}, {0xa8,0xa8}, {0xa9,0xa9}, {0xaa,0xaa}, {0xab,0xab}, {0xac,0xac}, {0xad,0xad}, {0xae,0xae},
+        {0xaf,0xaf}, {0xb0,0xb0}, {0xb1,0xb1}, {0xb2,0xb2}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00}, {0x00,0x00},
+        {0xc5,0xc5}, {0x00,0x00},
+    };
+
+    // t6mp 00d6584c: {character, key} for characters above 0x7f (terminated by 0 in retail).
+    static readonly (byte Char, byte Key)[] HighCharToKey =
+    [
+        (0xb5, 0x80), (0xbf, 0x81), (0xdf, 0x82), (0xe0, 0x83), (0xe1, 0x84), (0xe4, 0x85), (0xe5, 0x86), (0xe6, 0x87),
+        (0xe7, 0x88), (0xe8, 0x89), (0xe9, 0x8a), (0xec, 0x8b), (0xf1, 0x8c), (0xf2, 0x8d), (0xf3, 0x8e), (0xf6, 0x8f),
+        (0xf8, 0x90), (0xf9, 0x91), (0xfa, 0x92), (0xfc, 0x93),
+    ];
+
+    /// <summary>HID usage -> (Windows virtual key, extended-key bit) as kbdus reports it; (0, false) = no key.</summary>
+    static (int Vk, bool Extended) HidToVirtualKey(int usage) => usage switch
+    {
+        >= 4 and <= 29 => (0x41 + usage - 4, false),            // A..Z
+        >= 30 and <= 38 => (0x31 + usage - 30, false),          // 1..9
+        39 => (0x30, false),                                    // 0
+        40 => (0x0d, false),                                    // Enter
+        41 => (0x1b, false),                                    // Escape
+        42 => (0x08, false),                                    // Backspace
+        43 => (0x09, false),                                    // Tab
+        44 => (0x20, false),                                    // Space
+        45 => (0xbd, false), 46 => (0xbb, false),               // - =
+        47 => (0xdb, false), 48 => (0xdd, false),               // [ ]
+        49 => (0xdc, false), 50 => (0xdc, false),               // \ and the non-US # key
+        51 => (0xba, false), 52 => (0xde, false),               // ; '
+        53 => (0xc0, false),                                    // ` (scan code 0x29: the console key)
+        54 => (0xbc, false), 55 => (0xbe, false), 56 => (0xbf, false),   // , . /
+        57 => (0x14, false),                                    // Caps Lock
+        >= 58 and <= 69 => (0x70 + usage - 58, false),         // F1..F12
+        70 => (0x2c, true),                                     // Print Screen
+        71 => (0x91, false),                                    // Scroll Lock
+        72 => (0x13, false),                                    // Pause
+        73 => (0x2d, true), 74 => (0x24, true), 75 => (0x21, true),       // Insert Home PageUp
+        76 => (0x2e, true), 77 => (0x23, true), 78 => (0x22, true),       // Delete End PageDown
+        79 => (0x27, true), 80 => (0x25, true), 81 => (0x28, true), 82 => (0x26, true),   // arrows
+        83 => (0x90, true),                                     // Num Lock
+        84 => (0x6f, true), 85 => (0x6a, false), 86 => (0x6d, false), 87 => (0x6b, false),   // keypad / * - +
+        88 => (0x0d, true),                                     // keypad Enter
+        >= 89 and <= 97 => (0x61 + usage - 89, false),          // keypad 1..9 (Num Lock on)
+        98 => (0x60, false),                                    // keypad 0
+        99 => (0x6e, false),                                    // keypad .
+        100 => (0xe2, false),                                   // non-US \|
+        101 => (0x5d, true),                                    // Application
+        224 or 228 => (0x11, usage == 228),                     // Control (right is extended)
+        225 or 229 => (0x10, false),                            // Shift
+        226 or 230 => (0x12, usage == 230),                     // Alt (right is extended)
+        227 => (0x5b, true), 231 => (0x5c, true),               // Windows keys
+        _ => (0, false),
+    };
+
+    /// <summary>MapVirtualKeyA(vk, MAPVK_VK_TO_CHAR) for kbdus: the unshifted character (letters upper case).</summary>
+    static int VirtualKeyToChar(int vk) => vk switch
+    {
+        >= 0x30 and <= 0x39 or >= 0x41 and <= 0x5a => vk,
+        >= 0x60 and <= 0x69 => '0' + vk - 0x60,
+        0x6a => '*', 0x6b => '+', 0x6d => '-', 0x6e => '.', 0x6f => '/',
+        0x08 => 0x08, 0x09 => 0x09, 0x0d => 0x0d, 0x1b => 0x1b, 0x20 => 0x20,
+        0xba => ';', 0xbb => '=', 0xbc => ',', 0xbd => '-', 0xbe => '.', 0xbf => '/', 0xc0 => '`',
+        0xdb => '[', 0xdc => '\\', 0xdd => ']', 0xde => '\'', 0xe2 => '\\',
+        _ => 0,
+    };
+
+    /// <summary>
+    /// The BO2 keynum MapKey produces for the HID <paramref name="usage"/> (0 when none), with the client's current
+    /// key catchers (the keypad-for-text rule).
+    /// </summary>
+    public static int MapKey(int usage, uint keyCatchers)
+    {
+        if (usage == 53)
+            return 0x7e;   // scan code 0x29
+        var (vk, extended) = HidToVirtualKey(usage);
+        if (vk == 0)
+            return 0;
+        int ext = extended ? 1 : 0;
+        if (vk - 1 <= 0x90 && vk >= 1)
+        {
+            int key = VkToKey[vk, ext];
+            if ((keyCatchers & 0x19) != 0 && !extended && (vk - 0x60 is >= 0 and <= 9 || vk == 0x6e))
+                key = 0;
+            if (key != 0)
+                return key & 0xff;
+        }
+        int character = VirtualKeyToChar(vk) & 0xff;
+        if (character > 0x7f)
+        {
+            foreach (var (c, k) in HighCharToKey)
+                if (c == character)
+                    return k;
+        }
+        return character;
+    }
+}

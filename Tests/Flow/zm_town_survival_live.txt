@@ -1,0 +1,44 @@
+# Live (T6_UI_SCRIPT): MP front end -> ZOMBIES -> System Link TranZit TOWN / SURVIVAL -> START MATCH -> 6000 frames in game -> END GAME -> Zombies front end.
+until text SYSTEM LINK 180000
+click ZOMBIES
+until text YES 30000
+click YES
+until text SYSTEM LINK 180000
+frames 30
+click SYSTEM LINK
+until text CREATE GAME 15000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 15000
+click OK
+frames 30
+until text TOWN / SURVIVAL 15000
+dvars ui_mapname ui_zm_mapstartlocation ui_gametype ui_zm_gamemodegroup g_gametype
+log live start match
+click START MATCH
+until state 10 900000
+log live in game
+frames 6000
+dump
+log live 6000 frames in game
+dvars sv_running ui_mapname g_gametype
+key ESCAPE
+until text END GAME 15000
+click END GAME
+until text End Game? 15000
+click Yes
+until state 0 900000
+log live match left
+until text SYSTEM LINK 180000
+frames 120
+dump
+log live back on the Zombies front end

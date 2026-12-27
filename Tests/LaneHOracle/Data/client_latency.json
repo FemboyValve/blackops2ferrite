@@ -1,0 +1,349 @@
+{
+  "Source": "004b50d0",
+  "Caller": "008938a2",
+  "PacketBackupCount": 16,
+  "Cases": [
+    {
+      "Name": "inactive-retains",
+      "Slot": 0,
+      "State": 4,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 10,
+          "Acked": 20
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        999,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "Name": "no-entity-retains",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": false,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 10,
+          "Acked": 20
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        999,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "Name": "local-no-samples",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 0,
+      "Frames": [],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        0,
+        999,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "remote-no-samples",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        999,
+        999,
+        0,
+        0
+      ]
+    },
+    {
+      "Name": "ordinary-average",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 100,
+          "Acked": 141
+        },
+        {
+          "Sent": 200,
+          "Acked": 285
+        },
+        {
+          "Sent": 300,
+          "Acked": 359
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        61,
+        41,
+        85,
+        13
+      ]
+    },
+    {
+      "Name": "upper-cap",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 100,
+          "Acked": 1500
+        },
+        {
+          "Sent": 200,
+          "Acked": 1800
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        999,
+        999,
+        1600,
+        14
+      ]
+    },
+    {
+      "Name": "negative-not-clamped",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 500,
+          "Acked": 100
+        },
+        {
+          "Sent": 100,
+          "Acked": 150
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        -175,
+        -400,
+        50,
+        14
+      ]
+    },
+    {
+      "Name": "zero-acked-not-sample",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 100,
+          "Acked": 0
+        },
+        {
+          "Sent": 200,
+          "Acked": -1
+        },
+        {
+          "Sent": 300,
+          "Acked": 340
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        40,
+        40,
+        40,
+        15
+      ]
+    },
+    {
+      "Name": "unacked-first-frame-quirk",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 100,
+          "Acked": 150
+        },
+        {
+          "Sent": 0,
+          "Acked": -1
+        },
+        {
+          "Sent": 0,
+          "Acked": -1
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        50,
+        50,
+        50,
+        15
+      ]
+    },
+    {
+      "Name": "unacked-first-unsent-quirk",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 0,
+          "Acked": -1
+        },
+        {
+          "Sent": 200,
+          "Acked": -1
+        },
+        {
+          "Sent": 300,
+          "Acked": 340
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        40,
+        40,
+        40,
+        0
+      ]
+    },
+    {
+      "Name": "second-client-index-quirk",
+      "Slot": 1,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 0,
+          "Acked": -1
+        },
+        {
+          "Sent": 200,
+          "Acked": 240
+        },
+        {
+          "Sent": 0,
+          "Acked": -1
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        40,
+        40,
+        40,
+        15
+      ]
+    },
+    {
+      "Name": "sum-overflow",
+      "Slot": 0,
+      "State": 5,
+      "HasEntity": true,
+      "AddressType": 3,
+      "Frames": [
+        {
+          "Sent": 1,
+          "Acked": 1879048193
+        },
+        {
+          "Sent": 1,
+          "Acked": 1879048193
+        }
+      ],
+      "Before": [
+        71,
+        72,
+        73,
+        74
+      ],
+      "After": [
+        -268435456,
+        999,
+        1879048192,
+        14
+      ]
+    }
+  ]
+}

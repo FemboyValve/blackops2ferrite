@@ -1,0 +1,6 @@
+# The Steamworks redistributable libraries are part of this plugin's sources: the post-build step stages them next to
+# the plugin binary. Keep them tracked even though the repository ignores binaries by extension.
+!Thirdparty/steamworks-1.63/redistributable_bin/**/*.dll
+!Thirdparty/steamworks-1.63/redistributable_bin/**/*.lib
+!Thirdparty/steamworks-1.63/redistributable_bin/**/*.so
+!Thirdparty/steamworks-1.63/redistributable_bin/**/*.dylib

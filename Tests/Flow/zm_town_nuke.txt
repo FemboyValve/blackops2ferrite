@@ -1,0 +1,88 @@
+# Zombies Town Survival: the nuke power-up's effect (T6ExecutionPlan C.5 Z-05b, Status/Z-05b.md), on the authored _zm_powerups
+# GSC run unmodified. Lobby STARTING ROUND 5 (2500 points): the first point earned passes score_to_drop, so the first kill after it
+# drops the first valid entry of this run's cycle, the nuke (zm_town_powerups.txt has the cycle). No diagnostic is used.
+#   powerup_grab "nuke": level thread nuke_powerup(self, player.team); player.zombie_nuked = arraysort(getaiarray(zombie_team), origin).
+#   nuke_powerup: playfx(drop.fx "misc/fx_zombie_mini_nuke_hotness", origin); level thread nuke_flash(team); wait 0.5; then over
+#   its own arraysort(getaiarray) of zombies (skipping ignore_nuke / marked_for_death / nuke_damage_func / magic bullet shield,
+#   setting marked_for_death and nuked): per zombie wait randomfloatrange(0.1, 0.7), the first five flame_death_fx, head gib,
+#   "evt_nuked", dodamage(health + 666, origin); then player_add_points("nuke_powerup", 400) for every player.
+#   nuke_flash: playsound(toteam) "evt_nuke_flash", a fullscreen "white" hud elem fadeovertime 0.2 to alpha 0.8, wait 0.5,
+#   fadeovertime 1 to alpha 0, wait 1.1, destroy.
+#   The nuked zombies award no kill points: the player's score moves by exactly the nuke's 400 (scorespent -400).
+#   The +400 is awaited, not timed: nuke_powerup pays after its own loop over the list it takes 0.5 s after the grab (not
+#   zombie_nuked: a zombie risen in that 0.5 s is in it), and every entry costs its randomfloatrange(0.1, 0.7) wait before the
+#   isdefined check, so the pay can come waits after nukedall. The scoremark is the grab's; the score is +400 exactly, and
+#   still is 20 frames on (F-FLOWS2: G-B6c's retail seed split moved the server RNG, and with it these timings).
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_nuke.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+until text 5 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+state
+until probe score 2500 1000
+until probe gsc:level.zombie_powerup_array[2] string_"nuke" 1000
+route 1068 -1215 24 20000
+face 1073.4 -1245 5
+frames 10
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe weapon rottweil72_zm 5000
+log bought the Olympia (zm_town_wallbuy): fight at the wall buy
+fight nearestactor 60000 MOUSE1 -160 350 stop:powerupat!=none
+until probe gsc:level.active_powerups[0].powerup_name string_"nuke" 1000
+until probe gsc:level.powerup_drop_count int_1 1000
+log the first drop (score_total past 2500): the nuke
+until probe hudshader:white alpha_0 100
+log one white hud elem already exists (another HUD owner's, alpha 0); the flash takes a lower slot
+state probe:powerupat
+fight powerupat 10000 MOUSE1 1 1 stop:powerupat=none
+until probe powerupat none 1000
+until probe scoremark yes 100
+state
+state probe:nukedalive
+until probe hudshader:white alpha_204+alpha_0 1000
+log the nuke taken: the white flash fades in (nuke_flash, alpha 0.8)
+until probe nukedkilled 0 100
+frames 7
+until probe nukedkilled 0 100
+log 0.35 s after the grab no zombie is dead yet (nuke_powerup waits 0.5 s)
+until probe nukedkilled 1 1500
+state
+log the first nuked zombie dies after the 0.5 s wait and its randomfloatrange(0.1, 0.7)
+until probe hudshader:white alpha_0+alpha_0 2000
+log the flash fades out (fadeovertime 1 to alpha 0 after 0.5 s)
+until probe nukedall yes 15000
+state
+state probe:nukedalive
+until probe scorespent -400 10000
+frames 20
+until probe scorespent -400 100
+state
+log every zombie on the map at the grab is dead, one by one; the player got 400 (player_add_points nuke_powerup) and no kill points
+until probe hudshader:white alpha_0 3000
+log the flash hud elem destroyed (wait 1.1 after the fade out)
+quit

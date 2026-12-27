@@ -1,0 +1,150 @@
+# Zombies Town Survival: every perk machine blocks the player (T6ExecutionPlan C.5 Z-02). The player's GJK trace
+# (setup_gjkcc_input 00846b90, query flags 3) visits the server entity domain (gjk_query_gents 0046daf0): each machine's
+# script_model and its zm_collision_perks1 clip (_zm_perks::perk_machine_spawn_init) pass the DObj filter
+# (006dea00 / 00543ed0 / 0056bd40) and gjk_query_output::add (006c7700) builds create_gjk_geom's (005284b0) DObj collmap
+# arm (008e8460 -> create_xmodel_gjk_geom 00601780). The collmap probe (DIAGNOSTIC, T6ServerGame.DiagnosticCollmapGap)
+# measures the player's hull against exactly those geoms: "touching" after the walk-in is the machine stopping the
+# player, "inside" would be the player walking through it.
+#   Tombstone: solo Town Survival spawns it at first (zstandard_perks_town struct, entity 'vending_tombstone') and the
+#   authored zm_transit_standard_town::main -> zm_transit_utility::solo_tombstone_removal (getnumexpectedplayers() == 1)
+#   -> _zm_perks::perk_machine_removal("specialty_scavenger") deletes the machine, its clip, bump and trigger after
+#   initial_blackscreen_passed: its collmap is admitted while it stands, then the server and the client's snapshot drop
+#   it and its spot is open floor, as in retail solo.
+#   Double Tap: street, no door. Stamin-Up: street side north of the bar (its pathnode at (1751, 526)). Quick Revive:
+#   upstairs in the bar, after zm_town_door's points and purchase, over the bar's back stairs (pathnode waypoints: the
+#   route verb picks nodes at the player's height). "touching" is a gap of 0.64 units on every machine.
+#   Juggernog (upstairs past the barber door, 750) and Speed Cola (bank, 1000): the solo pistol economy does not reach
+#   those doors, so the player is put in front of them with the NOT RETAIL diagnostic teleport (GViewPosDiagnostic.cs,
+#   the game's own TeleportPlayer) and walks in at once (the authored out-of-playable-area monitor downs a player left in
+#   a closed zone; the checks are done before it does).
+#   set T6_DIAG_SETVIEWPOS=1
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_perk_collision.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 1
+state
+until probe sventity:vending_tombstone yes 1000
+until probe collmap:vending_tombstone clear 1000
+until probe clentat:1791.05:-1093.23 yes 2000
+log Tombstone stands at first, its collmap admitted to the player's GJK entity domain
+until probe sventity:vending_tombstone no 30000
+until probe collmap:vending_tombstone none 1000
+until probe clentat:1791.05:-1093.23 no 1000
+log solo_tombstone_removal: Tombstone gone from the server and from the client's snapshot
+frames 50
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+fight nearestactor 4000 MOUSE1 -200 500
+key R
+frames 60
+state
+until probe score>=750 yes 3000
+until probe gsc:level.flag[OnTowDoorBar] int_0 1000
+route 1755 147 16 30000
+face 1796 147 -10
+move 1 0 20
+state
+until probe xbelow:1790 yes 1000
+log the closed bar door blocks the player
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe gsc:level.flag[OnTowDoorBar] int_1 5000
+frames 60
+state pf30_auto2282
+log bought the bar door
+route 1850 147 16 20000
+until probe xbelow:1800 no 1000
+route 1751 526 16 30000
+face 1784.2 480 0
+move 1 0 40
+until probe collmap:vending_marathon touching 1000
+state probe:collmapgap:vending_marathon
+log Stamin-Up blocks the player
+route 1824 187 16 30000
+goto 1955 285 24 10000
+goto 2172 336 24 10000
+goto 2333 385 24 10000
+goto 2431 252 24 10000
+goto 2431 60 24 10000
+goto 2335 46 24 10000
+goto 2297 124 24 10000
+goto 2153 107 24 10000
+goto 1924 132 24 10000
+face 1812 142.5 0
+move 1 0 40
+until probe collmap:vending_revive touching 1000
+state probe:collmapgap:vending_revive
+log Quick Revive blocks the player
+route 2111.5 -1433 16 60000
+face 2111.5 -1373 -10
+move 1 0 40
+until probe collmap:vending_doubletap touching 1000
+state probe:collmapgap:vending_doubletap
+log Double Tap blocks the player
+route 1791 -1153 16 30000
+face 1791 -1093 -10
+move 1 0 40
+until probe yabove:-1085 yes 1000
+log the removed Tombstone's spot is open floor (solo)
+cmd cmd t6diag_setviewpos 976 -1560 130 0 0
+until pose 976 -1560 131 0 0 4 5000
+move 1 0 30
+until probe collmap:vending_jugg touching 1000
+state probe:collmapgap:vending_jugg
+log Juggernog blocks the player
+cmd cmd t6diag_setviewpos 798 152.8 -38 0 -90
+until pose 798 152.8 -37 0 270 4 5000
+move 1 0 20
+until probe collmap:vending_sleight touching 1000
+state probe:collmapgap:vending_sleight
+log Speed Cola blocks the player
+quit

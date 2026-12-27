@@ -1,0 +1,55 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "0.0.1",
+    "FriendlyName": "Online Demonware",
+    "Description": "The DEMONWARE online platform for the engine's online services: a port of the recompiled client's Demonware stack (lobby connection, remote tasks, matchmaking search, anticheat, socket router, DTLS, NAT, QoS). Skeleton only: every service answers NotSupported until the port chunks land. Not routed by any project yet.",
+    "Category": "Online",
+    "Modules": [{ "Name": "OnlineDemonware", "Type": "Runtime", "LoadingPhase": "PreDefault", "Scope": "Process" }],
+    "CanContainContent": false,
+    "EnabledByDefault": false,
+    "SettingsSchema": {
+        "Pages": [
+            {
+                "Id": "demonware",
+                "Title": "Demonware",
+                "Summary": "Settings of the DEMONWARE online platform.",
+                "Scope": "Project",
+                "Settings": [
+                    {
+                        "Id": "GameInstallPath",
+                        "Label": "Game install folder",
+                        "Summary": "Folder of the installed retail game (the one holding t6mp.exe and t6zm.exe). The platform reads its protocol key material from the executables' data sections at runtime; nothing of it is stored in the project. Empty = detect the Steam install.",
+                        "Keywords": ["demonware", "install", "executable"],
+                        "Type": "String",
+                        "Default": ""
+                    },
+                    {
+                        "Id": "DryRun",
+                        "Label": "Dry run",
+                        "Summary": "Sign in to the online service and stop: every step is logged and the account id is shown, but no session search, join or connection is started. Turn it off only when you intend to use the service.",
+                        "Keywords": ["demonware", "dry run", "sign in"],
+                        "Type": "Bool",
+                        "Default": true
+                    },
+                    {
+                        "Id": "DryRunAllowSearch",
+                        "Label": "Dry run: allow search",
+                        "Summary": "With Dry run on, also run the session search (read only) so results and pings can be seen. Joining and connecting stay refused. Has no effect when Dry run is off.",
+                        "Keywords": ["demonware", "dry run", "search", "matchmaking"],
+                        "Type": "Bool",
+                        "Default": false
+                    },
+                    {
+                        "Id": "RequireInstalledGame",
+                        "Label": "Require the installed game",
+                        "Summary": "Refuse to start the platform unless the installed retail executable validates (its key material can be located and passes the structural checks). A project that offers the retail setup as a choice turns it on for that setup so a missing or different game build stops it with a clear message.",
+                        "Keywords": ["demonware", "install", "validate", "executable"],
+                        "Type": "Bool",
+                        "Default": false
+                    }
+                ]
+            }
+        ]
+    }
+}

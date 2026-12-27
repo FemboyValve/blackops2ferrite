@@ -1,0 +1,1893 @@
+{
+  "clientSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "authority": {
+    "selection": "007e2450",
+    "zoom": "0043f390",
+    "draw": "0079cf40",
+    "surround": "0079cc10",
+    "scissor": "0079ce30"
+  },
+  "boundaries": "BG accessors, lowres/infrared/EMP predicates, display query, identity centered placement and draw command recording",
+  "selection": [
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": false,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 0
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 102
+    },
+    {
+      "lowResolution": true,
+      "low": 0,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 0,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": false,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": false,
+      "empMaterial": 103,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 0,
+      "result": 101
+    },
+    {
+      "lowResolution": true,
+      "low": 101,
+      "normal": 102,
+      "infrared": true,
+      "emp": true,
+      "empMaterial": 103,
+      "result": 103
+    }
+  ],
+  "zoom": [
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0.2,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0.2,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0.2,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0.7,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0.7,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0.7,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0.705,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0.705,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0.705,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0,
+      "position": 1,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 1,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 1,
+      "position": 1,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0,
+      "position": 1.3,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 1.3,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 0,
+      "fraction": 1,
+      "position": 1.3,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0.2,
+      "active": false,
+      "result": -0.800000011920929
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0.2,
+      "active": false,
+      "result": -0.5
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0.2,
+      "active": true,
+      "result": 0.20000000298023224
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0.7,
+      "active": false,
+      "result": -0.30000001192092896
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0.7,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0.7,
+      "active": true,
+      "result": 0.699999988079071
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0.705,
+      "active": false,
+      "result": -0.29500001668930054
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0.705,
+      "active": true,
+      "result": 0.016666650772094727
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0.705,
+      "active": true,
+      "result": 0.7049999833106995
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0,
+      "position": 1,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 1,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 1,
+      "position": 1,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 0,
+      "normal": 102,
+      "fraction": 1,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0.2,
+      "active": false,
+      "result": -0.800000011920929
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0.2,
+      "active": false,
+      "result": -0.5
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0.2,
+      "active": true,
+      "result": 0.20000000298023224
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0.7,
+      "active": false,
+      "result": -0.30000001192092896
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0.7,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0.7,
+      "active": true,
+      "result": 0.699999988079071
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0,
+      "position": 0.705,
+      "active": false,
+      "result": -0.29500001668930054
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 0.705,
+      "active": true,
+      "result": 0.016666650772094727
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 1,
+      "position": 0.705,
+      "active": true,
+      "result": 0.7049999833106995
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0,
+      "position": 1,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 1,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 1,
+      "position": 1,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 0.3,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 0,
+      "fraction": 1,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0.2,
+      "active": false,
+      "result": -0.800000011920929
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0.2,
+      "active": false,
+      "result": -0.5
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0.2,
+      "active": true,
+      "result": 0.20000000298023224
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0.7,
+      "active": false,
+      "result": -0.30000001192092896
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0.7,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0.7,
+      "active": true,
+      "result": 0.699999988079071
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0,
+      "position": 0.705,
+      "active": false,
+      "result": -0.29500001668930054
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 0.705,
+      "active": true,
+      "result": 0.016666650772094727
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 1,
+      "position": 0.705,
+      "active": true,
+      "result": 0.7049999833106995
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0,
+      "position": 1,
+      "active": false,
+      "result": 0.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 1,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 1,
+      "position": 1,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 0.3,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    },
+    {
+      "reticle": 1,
+      "normal": 102,
+      "fraction": 1,
+      "position": 1.3,
+      "active": true,
+      "result": 1.0
+    }
+  ],
+  "draw": [
+    {
+      "width": 200,
+      "height": 180,
+      "dual": false,
+      "alpha": 1,
+      "migration": false,
+      "material": 102,
+      "generic": false,
+      "quads": [
+        {
+          "bounds": [
+            133.0,
+            53.0,
+            200.0,
+            180.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            333.0,
+            53.0,
+            200.0,
+            180.0
+          ],
+          "uv": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            133.0,
+            233.0,
+            200.0,
+            180.0
+          ],
+          "uv": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            333.0,
+            233.0,
+            200.0,
+            180.0
+          ],
+          "uv": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            0.0,
+            0.0,
+            133.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            533.0,
+            0.0,
+            107.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            133.0,
+            0.0,
+            400.0,
+            53.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            133.0,
+            413.0,
+            400.0,
+            67.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": false,
+      "scissor": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 320,
+      "height": 240,
+      "dual": false,
+      "alpha": 1,
+      "migration": false,
+      "material": 102,
+      "generic": false,
+      "quads": [
+        {
+          "bounds": [
+            13.0,
+            -7.0,
+            320.0,
+            240.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            333.0,
+            -7.0,
+            320.0,
+            240.0
+          ],
+          "uv": [
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            13.0,
+            233.0,
+            320.0,
+            240.0
+          ],
+          "uv": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            333.0,
+            233.0,
+            320.0,
+            240.0
+          ],
+          "uv": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            0.0,
+            0.0,
+            13.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            13.0,
+            473.0,
+            640.0,
+            7.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": false,
+      "scissor": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 321,
+      "height": 240,
+      "dual": false,
+      "alpha": 1,
+      "migration": false,
+      "material": 102,
+      "generic": false,
+      "quads": [
+        {
+          "bounds": [
+            172.5,
+            113.0,
+            321.0,
+            240.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            0.0,
+            0.0,
+            172.5,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            493.5,
+            0.0,
+            146.5,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            172.5,
+            0.0,
+            321.0,
+            113.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            172.5,
+            353.0,
+            321.0,
+            127.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        -147.5,
+        -127.0,
+        321.0,
+        240.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": true,
+      "scissor": [
+        172,
+        113,
+        321,
+        240
+      ]
+    },
+    {
+      "width": 200,
+      "height": 180,
+      "dual": true,
+      "alpha": 1,
+      "migration": false,
+      "material": 102,
+      "generic": true,
+      "quads": [
+        {
+          "bounds": [
+            133.0,
+            143.0,
+            400.0,
+            180.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            0.0,
+            0.0,
+            133.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            533.0,
+            0.0,
+            107.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            133.0,
+            0.0,
+            400.0,
+            143.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            133.0,
+            323.0,
+            400.0,
+            157.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        -187.0,
+        -97.0,
+        400.0,
+        180.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "genericEnabled": true,
+      "scissorEnabled": true,
+      "scissor": [
+        133,
+        143,
+        400,
+        180
+      ]
+    },
+    {
+      "width": 640,
+      "height": 480,
+      "dual": false,
+      "alpha": 0.99,
+      "migration": false,
+      "material": 102,
+      "generic": false,
+      "quads": [
+        {
+          "bounds": [
+            13.0,
+            -7.0,
+            640.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            0.0,
+            0.0,
+            13.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            13.0,
+            473.0,
+            640.0,
+            7.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        -307.0,
+        -247.0,
+        640.0,
+        480.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9900000095367432
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": false,
+      "scissor": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 640,
+      "height": 480,
+      "dual": false,
+      "alpha": 1,
+      "migration": false,
+      "material": 102,
+      "generic": true,
+      "quads": [
+        {
+          "bounds": [
+            13.0,
+            -7.0,
+            640.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            0.0,
+            0.0,
+            13.0,
+            480.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "material": 102
+        },
+        {
+          "bounds": [
+            13.0,
+            473.0,
+            640.0,
+            7.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        -307.0,
+        -247.0,
+        640.0,
+        480.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "genericEnabled": true,
+      "scissorEnabled": true,
+      "scissor": [
+        13,
+        0,
+        627,
+        473
+      ]
+    },
+    {
+      "width": 400,
+      "height": 300,
+      "dual": false,
+      "alpha": 0,
+      "migration": false,
+      "material": 102,
+      "generic": false,
+      "quads": [
+        {
+          "bounds": [
+            133.0,
+            83.0,
+            400.0,
+            300.0
+          ],
+          "uv": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "material": 102
+        }
+      ],
+      "genericParams": [
+        -187.0,
+        -157.0,
+        400.0,
+        300.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": false,
+      "scissor": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 400,
+      "height": 300,
+      "dual": false,
+      "alpha": 1,
+      "migration": true,
+      "material": 102,
+      "generic": false,
+      "quads": [],
+      "genericParams": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": false,
+      "scissor": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "width": 400,
+      "height": 300,
+      "dual": false,
+      "alpha": 1,
+      "migration": false,
+      "material": 0,
+      "generic": false,
+      "quads": [],
+      "genericParams": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "genericEnabled": false,
+      "scissorEnabled": false,
+      "scissor": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

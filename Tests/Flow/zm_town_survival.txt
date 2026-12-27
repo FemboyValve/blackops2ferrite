@@ -1,0 +1,46 @@
+# Zombies System Link: CREATE GAME -> globe TranZit -> start location TOWN (RIGHTARROW) -> SURVIVAL, first-host difficulty OK,
+# START MATCH, the match (zm_transit / zsurvival / zstandard / town), then the authored leave back to the Zombies front end.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_survival.txt --product=zm
+# Retail end of match (Z-17): Com_ShutdownInternal / Com_Shutdown on the same client (t6mp 0088d140 / 00623240, t6zm 0088b880 /
+# 005b1440), then Com_Frame's front-end menu (t6mp 0088cdd5 / t6zm 0088b525): UI_GetFrontendMenu (008a70b0 / t6zm 008a5580) with
+# the game lobby still in party and the system-link session mode answers 0x14, and UI_SetActiveMenu case 0x14 (005c333c / t6zm
+# 006d27cc) runs UI_SetupLobby (0089d070 / t6zm 0089b610) with "PrivateLocalGameLobby": the game lobby the match started from.
+# Open after the match: uiMenuCommand 0x14, the Zombies system-link game lobby (PrivateLocalGameLobby: TOWN / SURVIVAL, START
+# MATCH), not MainMenu (1).
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+dvars ui_mapname ui_zm_mapstartlocation ui_gametype ui_zm_gamemodegroup g_gametype
+click START MATCH
+until state 10 600000
+log in game
+frames 200
+dvars ui_mapname ui_zm_mapstartlocation g_gametype ui_zm_gamemodegroup
+key ESCAPE
+until text END GAME 10000
+click END GAME
+until text End Game? 5000
+click Yes
+until state 0 600000
+log match left
+until menu 0x14 60000
+until text START MATCH 60000
+until text TOWN / SURVIVAL 5000
+frames 60
+dump
+log back in the Zombies system-link game lobby (PrivateLocalGameLobby)

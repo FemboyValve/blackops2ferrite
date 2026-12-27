@@ -1,0 +1,85 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "routines": [
+    "0056c870",
+    "0045b0a0"
+  ],
+  "hooks": [],
+  "cases": [
+    {
+      "inKillcam": 0,
+      "entityType": 0,
+      "result": 0
+    },
+    {
+      "inKillcam": 0,
+      "entityType": 1,
+      "result": 0
+    },
+    {
+      "inKillcam": 0,
+      "entityType": 2,
+      "result": 0
+    },
+    {
+      "inKillcam": 0,
+      "entityType": 3,
+      "result": 0
+    },
+    {
+      "inKillcam": 0,
+      "entityType": 12,
+      "result": 0
+    },
+    {
+      "inKillcam": 1,
+      "entityType": 0,
+      "result": 0
+    },
+    {
+      "inKillcam": 1,
+      "entityType": 1,
+      "result": 1
+    },
+    {
+      "inKillcam": 1,
+      "entityType": 2,
+      "result": 1
+    },
+    {
+      "inKillcam": 1,
+      "entityType": 3,
+      "result": 1
+    },
+    {
+      "inKillcam": 1,
+      "entityType": 12,
+      "result": 1
+    },
+    {
+      "inKillcam": 2,
+      "entityType": 0,
+      "result": 0
+    },
+    {
+      "inKillcam": 2,
+      "entityType": 1,
+      "result": 1
+    },
+    {
+      "inKillcam": 2,
+      "entityType": 2,
+      "result": 1
+    },
+    {
+      "inKillcam": 2,
+      "entityType": 3,
+      "result": 1
+    },
+    {
+      "inKillcam": 2,
+      "entityType": 12,
+      "result": 1
+    }
+  ]
+}

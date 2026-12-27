@@ -1,0 +1,72 @@
+# Zombies Town Survival: knifing at a perk machine (T6ExecutionPlan C.5 Z-10a). The player walks up to Double Tap (street,
+# no door), stands against it (the zm_collision_perks1 clip script_model _zm_perks::perk_machine_spawn_init spawns under
+# the machine's angles: Z-02's "collmap touching") and works the melee key at it. Retail: the machine is no aim target
+# (no eFlags 0x800), so no lunge starts and the knife swings at the clip; the player stays against it. Then the player
+# knifes the zombies that come to it there. The client aim assist's visibility trace (AimTarget_IsTargetVisible 006f2640
+# -> CG_TraceCapsule 00554df0 -> CG_ClipMoveToEntity 007e4410) reaches the rotated clip: its link bounds are
+# CG_CalcWorldBounds' (007028a0) box of the DObj and its collision map is traced under the pose angles
+# (CM_TransformedBoxTrace 005035b0 -> CM_TransformedBoxTraceRotated 005d2ca0), which trapped at 004c7146 before.
+# T6_AIM_TRACE=1 prints each command that carries a lunge target.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_knife_machine.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+route 2111.5 -1433 16 60000
+face 2111.5 -1373 -10
+move 1 0 40
+until probe collmap:vending_doubletap touching 1000
+state probe:collmapgap:vending_doubletap
+log against Double Tap
+hold v
+frames 4
+release v
+frames 40
+hold v
+frames 4
+release v
+frames 40
+hold v
+frames 4
+release v
+frames 40
+face 2111.5 -1373 -10
+move 1 0 20
+until probe collmap:vending_doubletap touching 1000
+state probe:collmapgap:vending_doubletap
+log knifed the machine: no lunge, the player is still against it, not inside
+state
+log wait at the machine for a zombie and knife it there
+until probe actorwithin:140 yes 90000
+fight nearestactor 4000 v 0 120
+state
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+until probe score>=630 yes 1000
+log knife kills beside the machine
+quit

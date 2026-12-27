@@ -1,0 +1,87 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "hooks": [],
+  "patches": [],
+  "cases": [
+    {
+      "hitType": 0,
+      "hitId": 0,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 1,
+      "hitId": 1022,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 1,
+      "hitId": 1023,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 2,
+      "hitId": 20,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 3,
+      "hitId": 20,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 4,
+      "hitId": 20,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 1,
+      "hitId": 20,
+      "takeDamage": 0,
+      "damage": 50,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 1,
+      "hitId": 20,
+      "takeDamage": 1,
+      "damage": 0,
+      "speed": 100,
+      "unchanged": true
+    },
+    {
+      "hitType": 1,
+      "hitId": 20,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 0,
+      "unchanged": true
+    },
+    {
+      "hitType": 1,
+      "hitId": 20,
+      "takeDamage": 1,
+      "damage": 50,
+      "speed": 0.999,
+      "unchanged": true
+    }
+  ]
+}

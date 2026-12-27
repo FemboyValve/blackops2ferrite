@@ -1,0 +1,18 @@
+# Generated project files, build output and editor state (ferrite generate / ferrite build)
+/Intermediate/
+/Binaries/
+/Saved/
+# Content/ stays ignored except the minimal neutral authored assets every checkout needs to load a map (the default input mapping and
+# its input actions, authored by Tools/author_character.py). No retail data is ever committed; retail content is read from the install.
+/Content/*
+!/Content/Input/
+/Content/Input/*
+!/Content/Input/IA_*.fasset
+!/Content/Input/IMC_Character.fasset
+!/Content/Schematics/
+/Content/Schematics/*
+!/Content/Schematics/SC_ManagedCharacter.fasset
+/Plugins/*/Binaries/
+/Plugins/*/Intermediate/
+/main/GameDirectory.txt
+/main/standin/

@@ -1,0 +1,36 @@
+# O5 (Docs/T6OnlinePlan.md section 15): the private party of the online main menu. Multiplayer front end, one fake online user.
+# Run (the main session builds first; --trap-report lists every LUI_CoD trap and the Live / party / stats C functions that ran):
+#   BlackOps2CSharp flow <install> Tests/Flow/online_party_mp.txt --product=mp --fake-online=hub:alice --trap-report
+# The two-client acceptance (invite, accept, join, leave) is `T6ContentTests party-private` (single process, two fake users).
+# NOT RETAIL: the fake online user is signed in with the Multiplayer privilege; the party's engine session is the fake hub's.
+until text SYSTEM LINK
+log online_party_mp: front end is up
+frames 120
+until notext NOTICE 5000
+click ONLINE
+frames 120
+dump
+# GUESS (evidence C, as online_signin_mp.txt): the online main menu offers PUBLIC MATCH. The dump above shows the real texts when it differs.
+until text PUBLIC MATCH 20000
+# The online menu starts the private party itself (xstartprivateparty, t6mp 004ead50); the explicit command is a no-op when it already ran
+# (the party we host is kept: Party_StartPartyHost's wasPrivateHost arm).
+cmd xstartprivateparty
+frames 120
+dvars party_playerCount party_hostname party_maxplayers party_privacyStatus
+dump
+# TODO(census): the private-party lobby's texts are not known yet. The first run's dump above is the census; replace the guesses below with the
+# real header / buttons (one of them must name the party lobby: the member list shows the signed-in user's name, "alice" on the fake hub).
+until text alice 20000
+log online_party_mp: the party lobby lists the local member
+# The party survives a second start (wasPrivateHost): still one member.
+cmd xstartprivateparty
+frames 60
+dvars party_playerCount
+# Leaving: xstopprivateparty ends the party (t6mp 006692c0); the main menu stays up.
+cmd xstopprivateparty
+frames 60
+dump
+key ESCAPE
+frames 30
+until text SYSTEM LINK 5000
+log online_party_mp: backed out to the main menu

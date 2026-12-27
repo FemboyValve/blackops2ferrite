@@ -1,0 +1,2213 @@
+{
+  "ImageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "Metadata": [
+    {
+      "Table": 0,
+      "Count": 56,
+      "Getter": 7257584,
+      "Fields": [
+        {
+          "Name": "VolMin",
+          "Offset": 60,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "VolMax",
+          "Offset": 62,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "PitchMin",
+          "Offset": 64,
+          "Type": 7,
+          "Minimum": -2400.0,
+          "Maximum": 1200.0
+        },
+        {
+          "Name": "PitchMax",
+          "Offset": 66,
+          "Type": 7,
+          "Minimum": -2400.0,
+          "Maximum": 1200.0
+        },
+        {
+          "Name": "DistMin",
+          "Offset": 68,
+          "Type": 16,
+          "Minimum": 0.0,
+          "Maximum": 131070.0
+        },
+        {
+          "Name": "DistMaxDry",
+          "Offset": 70,
+          "Type": 16,
+          "Minimum": 0.0,
+          "Maximum": 131070.0
+        },
+        {
+          "Name": "DistMaxWet",
+          "Offset": 72,
+          "Type": 16,
+          "Minimum": 0.0,
+          "Maximum": 131070.0
+        },
+        {
+          "Name": "Probability",
+          "Offset": 88,
+          "Type": 15,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "EnvelopMin",
+          "Offset": 74,
+          "Type": 16,
+          "Minimum": 0.0,
+          "Maximum": 131070.0
+        },
+        {
+          "Name": "EnvelopMax",
+          "Offset": 76,
+          "Type": 16,
+          "Minimum": 0.0,
+          "Maximum": 131070.0
+        },
+        {
+          "Name": "EnvelopPercent",
+          "Offset": 78,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "CenterSend",
+          "Offset": 58,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "ReverbSend",
+          "Offset": 56,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "StartDelay",
+          "Offset": 54,
+          "Type": 14,
+          "Minimum": 0.0,
+          "Maximum": 65535.0
+        },
+        {
+          "Name": "PriorityThresholdMin",
+          "Offset": 86,
+          "Type": 15,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "PriorityThresholdMax",
+          "Offset": 87,
+          "Type": 15,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "OcclusionLevel",
+          "Offset": 89,
+          "Type": 15,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "FluxTime",
+          "Offset": 52,
+          "Type": 14,
+          "Minimum": 0.0,
+          "Maximum": 65535.0
+        },
+        {
+          "Name": "Duck",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "PriorityMin",
+          "Offset": 90,
+          "Type": 11,
+          "Minimum": 0.0,
+          "Maximum": 128.0
+        },
+        {
+          "Name": "PriorityMax",
+          "Offset": 91,
+          "Type": 11,
+          "Minimum": 0.0,
+          "Maximum": 128.0
+        },
+        {
+          "Name": "LimitCount",
+          "Offset": 93,
+          "Type": 11,
+          "Minimum": 0.0,
+          "Maximum": 128.0
+        },
+        {
+          "Name": "EntityLimitCount",
+          "Offset": 94,
+          "Type": 11,
+          "Minimum": 0.0,
+          "Maximum": 128.0
+        },
+        {
+          "Name": "DryMinCurve",
+          "Offset": 28,
+          "Type": 9,
+          "Minimum": 6.0,
+          "Maximum": 14.0
+        },
+        {
+          "Name": "DryMaxCurve",
+          "Offset": 28,
+          "Type": 9,
+          "Minimum": 6.0,
+          "Maximum": 2.0
+        },
+        {
+          "Name": "WetMinCurve",
+          "Offset": 28,
+          "Type": 9,
+          "Minimum": 6.0,
+          "Maximum": 20.0
+        },
+        {
+          "Name": "WetMaxCurve",
+          "Offset": 28,
+          "Type": 9,
+          "Minimum": 6.0,
+          "Maximum": 8.0
+        },
+        {
+          "Name": "Pan",
+          "Offset": 92,
+          "Type": 12,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "SnapshotGroup",
+          "Offset": 95,
+          "Type": 12,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "ContextType",
+          "Offset": 36,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "ContextValue",
+          "Offset": 40,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "FadeIn",
+          "Offset": 80,
+          "Type": 13,
+          "Minimum": 0.0,
+          "Maximum": 32767.0
+        },
+        {
+          "Name": "FadeOut",
+          "Offset": 82,
+          "Type": 13,
+          "Minimum": 0.0,
+          "Maximum": 32767.0
+        },
+        {
+          "Name": "StopOnPlay",
+          "Offset": 44,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "DopplerScale",
+          "Offset": 84,
+          "Type": 13,
+          "Minimum": -100.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "FutzPatch",
+          "Offset": 48,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "LimitType",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 2.0,
+          "Maximum": 25.0
+        },
+        {
+          "Name": "EntityLimitType",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 2.0,
+          "Maximum": 27.0
+        },
+        {
+          "Name": "RandomizeType",
+          "Offset": 24,
+          "Type": 10,
+          "Minimum": 3.0,
+          "Maximum": 29.0
+        },
+        {
+          "Name": "FluxType",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 3.0,
+          "Maximum": 22.0
+        },
+        {
+          "Name": "Storage",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 2.0,
+          "Maximum": 15.0
+        },
+        {
+          "Name": "VolumeGroup",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 5.0,
+          "Maximum": 17.0
+        },
+        {
+          "Name": "DistanceLpf",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 2.0
+        },
+        {
+          "Name": "Doppler",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 3.0
+        },
+        {
+          "Name": "IsBig",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "Looping",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "PanType",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "IsMusic",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 6.0
+        },
+        {
+          "Name": "Timescale",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 8.0
+        },
+        {
+          "Name": "Pauseable",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 5.0
+        },
+        {
+          "Name": "StopOnEntDeath",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 7.0
+        },
+        {
+          "Name": "Bus",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 4.0,
+          "Maximum": 11.0
+        },
+        {
+          "Name": "VoiceLimit",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 9.0
+        },
+        {
+          "Name": "IgnoreMaxDist",
+          "Offset": 24,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 10.0
+        },
+        {
+          "Name": "NeverPlayTwice",
+          "Offset": 28,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "IsCinematic",
+          "Offset": 28,
+          "Type": 9,
+          "Minimum": 1.0,
+          "Maximum": 27.0
+        }
+      ]
+    },
+    {
+      "Table": 1,
+      "Count": 6,
+      "Getter": 5789968,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 64,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "attenuationSp",
+          "Offset": 76,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "attenuationMp",
+          "Offset": 78,
+          "Type": 5,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "category",
+          "Offset": 72,
+          "Type": 3,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "parent",
+          "Offset": 32,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        }
+      ]
+    },
+    {
+      "Table": 2,
+      "Count": 18,
+      "Getter": 6026976,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "x0",
+          "Offset": 36,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y0",
+          "Offset": 40,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x1",
+          "Offset": 44,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y1",
+          "Offset": 48,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x2",
+          "Offset": 52,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y2",
+          "Offset": 56,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x3",
+          "Offset": 60,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y3",
+          "Offset": 64,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x4",
+          "Offset": 68,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y4",
+          "Offset": 72,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x5",
+          "Offset": 76,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y5",
+          "Offset": 80,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x6",
+          "Offset": 84,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y6",
+          "Offset": 88,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "x7",
+          "Offset": 92,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "y7",
+          "Offset": 96,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        }
+      ]
+    },
+    {
+      "Table": 3,
+      "Count": 8,
+      "Getter": 6849312,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "front",
+          "Offset": 36,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "back",
+          "Offset": 40,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "center",
+          "Offset": 44,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "lfe",
+          "Offset": 48,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "left",
+          "Offset": 52,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "right",
+          "Offset": 56,
+          "Type": 6,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        }
+      ]
+    },
+    {
+      "Table": 4,
+      "Count": 2,
+      "Getter": 9863936,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        }
+      ]
+    },
+    {
+      "Table": 5,
+      "Count": 10,
+      "Getter": 6398656,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "fadeIn",
+          "Offset": 36,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 30.0
+        },
+        {
+          "Name": "fadeInCurve",
+          "Offset": 56,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "fadeOut",
+          "Offset": 40,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 30.0
+        },
+        {
+          "Name": "fadeOutCurve",
+          "Offset": 60,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "distance",
+          "Offset": 48,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 65535.0
+        },
+        {
+          "Name": "startDelay",
+          "Offset": 44,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 65535.0
+        },
+        {
+          "Name": "length",
+          "Offset": 52,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 65535.0
+        },
+        {
+          "Name": "updateWhilePaused",
+          "Offset": 72,
+          "Type": 3,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        }
+      ]
+    },
+    {
+      "Table": 6,
+      "Count": 2,
+      "Getter": 6448960,
+      "Fields": [
+        {
+          "Name": "type",
+          "Offset": 0,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "value",
+          "Offset": 4,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        }
+      ]
+    },
+    {
+      "Table": 7,
+      "Count": 18,
+      "Getter": 4993568,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "smoothing",
+          "Offset": 36,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "earlyTime",
+          "Offset": 40,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "lateTime",
+          "Offset": 44,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "earlyGain",
+          "Offset": 48,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "lateGain",
+          "Offset": 52,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "earlyLpf",
+          "Offset": 60,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "lateLpf",
+          "Offset": 64,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "inputLpf",
+          "Offset": 68,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "dampLpf",
+          "Offset": 72,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "wallReflect",
+          "Offset": 76,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "dryGain",
+          "Offset": 80,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "earlySize",
+          "Offset": 84,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "lateSize",
+          "Offset": 88,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "diffusion",
+          "Offset": 92,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "returnGain",
+          "Offset": 56,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "returnHighpass",
+          "Offset": 96,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        }
+      ]
+    },
+    {
+      "Table": 8,
+      "Count": 53,
+      "Getter": 5342816,
+      "Fields": [
+        {
+          "Name": "name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "lowE",
+          "Offset": 36,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "lowG",
+          "Offset": 40,
+          "Type": 1,
+          "Minimum": -60.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "lowF",
+          "Offset": 44,
+          "Type": 1,
+          "Minimum": 20.0,
+          "Maximum": 10000.0
+        },
+        {
+          "Name": "lowQ",
+          "Offset": 48,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "peak1E",
+          "Offset": 52,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "peak1G",
+          "Offset": 56,
+          "Type": 1,
+          "Minimum": -60.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "peak1F",
+          "Offset": 60,
+          "Type": 1,
+          "Minimum": 20.0,
+          "Maximum": 10000.0
+        },
+        {
+          "Name": "peak1Q",
+          "Offset": 64,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "peak2E",
+          "Offset": 68,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "peak2G",
+          "Offset": 72,
+          "Type": 1,
+          "Minimum": -60.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "peak2F",
+          "Offset": 76,
+          "Type": 1,
+          "Minimum": 20.0,
+          "Maximum": 10000.0
+        },
+        {
+          "Name": "peak2Q",
+          "Offset": 80,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "hiE",
+          "Offset": 84,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "hiG",
+          "Offset": 88,
+          "Type": 1,
+          "Minimum": -60.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "hiF",
+          "Offset": 92,
+          "Type": 1,
+          "Minimum": 20.0,
+          "Maximum": 10000.0
+        },
+        {
+          "Name": "hiQ",
+          "Offset": 96,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "eqG",
+          "Offset": 100,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "compE",
+          "Offset": 104,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "compPG",
+          "Offset": 108,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "compMG",
+          "Offset": 112,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "compT",
+          "Offset": 116,
+          "Type": 1,
+          "Minimum": 0.009999999776482582,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "compR",
+          "Offset": 120,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "compTA",
+          "Offset": 124,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "compTR",
+          "Offset": 128,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "limitE",
+          "Offset": 132,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "limitPG",
+          "Offset": 136,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "limitMG",
+          "Offset": 140,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 16.0
+        },
+        {
+          "Name": "limitT",
+          "Offset": 144,
+          "Type": 1,
+          "Minimum": 0.009999999776482582,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "limitR",
+          "Offset": 148,
+          "Type": 1,
+          "Minimum": 0.10000000149011612,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "limitTA",
+          "Offset": 152,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "limitTR",
+          "Offset": 156,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 4.0
+        },
+        {
+          "Name": "BusReverbG",
+          "Offset": 160,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusFxG",
+          "Offset": 164,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusVoiceG",
+          "Offset": 168,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusPfutzG",
+          "Offset": 172,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusHdrfxG",
+          "Offset": 176,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusUiG",
+          "Offset": 180,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusMusicG",
+          "Offset": 184,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusMovieG",
+          "Offset": 188,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusVcsG",
+          "Offset": 192,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "BusReverbE",
+          "Offset": 196,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusFxE",
+          "Offset": 200,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusVoiceE",
+          "Offset": 204,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusPfutzE",
+          "Offset": 208,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusHdrfxE",
+          "Offset": 212,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusUiE",
+          "Offset": 216,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusMusicE",
+          "Offset": 220,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "BusMovieE",
+          "Offset": 224,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "hdrFxCompE",
+          "Offset": 228,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "voiceEqE",
+          "Offset": 232,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        },
+        {
+          "Name": "voiceCompE",
+          "Offset": 236,
+          "Type": 2,
+          "Minimum": 0.0,
+          "Maximum": 1.0
+        }
+      ]
+    },
+    {
+      "Table": 9,
+      "Count": 8,
+      "Getter": 9863936,
+      "Fields": [
+        {
+          "Name": "Name",
+          "Offset": 0,
+          "Type": 0,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "Name",
+          "Offset": 32,
+          "Type": 8,
+          "Minimum": 0.0,
+          "Maximum": 0.0
+        },
+        {
+          "Name": "G",
+          "Offset": 36,
+          "Type": 1,
+          "Minimum": -60.0,
+          "Maximum": 12.0
+        },
+        {
+          "Name": "F",
+          "Offset": 40,
+          "Type": 1,
+          "Minimum": 20.0,
+          "Maximum": 15000.0
+        },
+        {
+          "Name": "Q",
+          "Offset": 44,
+          "Type": 1,
+          "Minimum": 0.5,
+          "Maximum": 30.0
+        },
+        {
+          "Name": "TF",
+          "Offset": 56,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "TA",
+          "Offset": 48,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        },
+        {
+          "Name": "TR",
+          "Offset": 52,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        }
+      ]
+    },
+    {
+      "Table": 10,
+      "Count": 1,
+      "Getter": 6022432,
+      "Fields": [
+        {
+          "Name": "Attenuation",
+          "Offset": 64,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        }
+      ]
+    },
+    {
+      "Table": 11,
+      "Count": 1,
+      "Getter": 6022432,
+      "Fields": [
+        {
+          "Name": "Lpf",
+          "Offset": 68,
+          "Type": 1,
+          "Minimum": 0.0,
+          "Maximum": 100.0
+        }
+      ]
+    }
+  ],
+  "Writes": [
+    {
+      "Table": 0,
+      "Field": 0,
+      "Type": 5,
+      "Value": 0,
+      "Offset": 60,
+      "Before": "a5a5a5a5",
+      "After": "0000a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 0,
+      "Type": 5,
+      "Value": 32768,
+      "Offset": 60,
+      "Before": "a5a5a5a5",
+      "After": "0080a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 0,
+      "Type": 5,
+      "Value": 65535,
+      "Offset": 60,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 0,
+      "Type": 5,
+      "Value": 4294967295,
+      "Offset": 60,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 2,
+      "Type": 7,
+      "Value": 0,
+      "Offset": 64,
+      "Before": "a5a5a5a5",
+      "After": "0000a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 2,
+      "Type": 7,
+      "Value": 32768,
+      "Offset": 64,
+      "Before": "a5a5a5a5",
+      "After": "0080a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 2,
+      "Type": 7,
+      "Value": 65535,
+      "Offset": 64,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 2,
+      "Type": 7,
+      "Value": 4294967295,
+      "Offset": 64,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 4,
+      "Type": 16,
+      "Value": 0,
+      "Offset": 68,
+      "Before": "a5a5a5a5",
+      "After": "0000a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 4,
+      "Type": 16,
+      "Value": 32768,
+      "Offset": 68,
+      "Before": "a5a5a5a5",
+      "After": "0080a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 4,
+      "Type": 16,
+      "Value": 65535,
+      "Offset": 68,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 4,
+      "Type": 16,
+      "Value": 4294967295,
+      "Offset": 68,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 7,
+      "Type": 15,
+      "Value": 0,
+      "Offset": 88,
+      "Before": "a5a5a5a5",
+      "After": "00a5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 7,
+      "Type": 15,
+      "Value": 32768,
+      "Offset": 88,
+      "Before": "a5a5a5a5",
+      "After": "00a5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 7,
+      "Type": 15,
+      "Value": 65535,
+      "Offset": 88,
+      "Before": "a5a5a5a5",
+      "After": "ffa5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 7,
+      "Type": 15,
+      "Value": 4294967295,
+      "Offset": 88,
+      "Before": "a5a5a5a5",
+      "After": "ffa5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 13,
+      "Type": 14,
+      "Value": 0,
+      "Offset": 54,
+      "Before": "a5a5a5a5",
+      "After": "0000a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 13,
+      "Type": 14,
+      "Value": 32768,
+      "Offset": 54,
+      "Before": "a5a5a5a5",
+      "After": "0080a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 13,
+      "Type": 14,
+      "Value": 65535,
+      "Offset": 54,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 13,
+      "Type": 14,
+      "Value": 4294967295,
+      "Offset": 54,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 18,
+      "Type": 8,
+      "Value": 0,
+      "Offset": 32,
+      "Before": "a5a5a5a5",
+      "After": "00000000"
+    },
+    {
+      "Table": 0,
+      "Field": 18,
+      "Type": 8,
+      "Value": 32768,
+      "Offset": 32,
+      "Before": "a5a5a5a5",
+      "After": "00800000"
+    },
+    {
+      "Table": 0,
+      "Field": 18,
+      "Type": 8,
+      "Value": 65535,
+      "Offset": 32,
+      "Before": "a5a5a5a5",
+      "After": "ffff0000"
+    },
+    {
+      "Table": 0,
+      "Field": 18,
+      "Type": 8,
+      "Value": 4294967295,
+      "Offset": 32,
+      "Before": "a5a5a5a5",
+      "After": "ffff0000"
+    },
+    {
+      "Table": 0,
+      "Field": 19,
+      "Type": 11,
+      "Value": 0,
+      "Offset": 90,
+      "Before": "a5a5a5a5",
+      "After": "00a5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 19,
+      "Type": 11,
+      "Value": 32768,
+      "Offset": 90,
+      "Before": "a5a5a5a5",
+      "After": "00a5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 19,
+      "Type": 11,
+      "Value": 65535,
+      "Offset": 90,
+      "Before": "a5a5a5a5",
+      "After": "ffa5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 19,
+      "Type": 11,
+      "Value": 4294967295,
+      "Offset": 90,
+      "Before": "a5a5a5a5",
+      "After": "ffa5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 23,
+      "Type": 9,
+      "Value": 0,
+      "Offset": 28,
+      "Before": "a5a5a5a5",
+      "After": "a525a0a5"
+    },
+    {
+      "Table": 0,
+      "Field": 23,
+      "Type": 9,
+      "Value": 32768,
+      "Offset": 28,
+      "Before": "a5a5a5a5",
+      "After": "a525a0a5"
+    },
+    {
+      "Table": 0,
+      "Field": 23,
+      "Type": 9,
+      "Value": 65535,
+      "Offset": 28,
+      "Before": "a5a5a5a5",
+      "After": "a5e5afa5"
+    },
+    {
+      "Table": 0,
+      "Field": 23,
+      "Type": 9,
+      "Value": 4294967295,
+      "Offset": 28,
+      "Before": "a5a5a5a5",
+      "After": "a5e5afa5"
+    },
+    {
+      "Table": 0,
+      "Field": 27,
+      "Type": 12,
+      "Value": 0,
+      "Offset": 92,
+      "Before": "a5a5a5a5",
+      "After": "00a5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 27,
+      "Type": 12,
+      "Value": 32768,
+      "Offset": 92,
+      "Before": "a5a5a5a5",
+      "After": "00a5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 27,
+      "Type": 12,
+      "Value": 65535,
+      "Offset": 92,
+      "Before": "a5a5a5a5",
+      "After": "ffa5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 27,
+      "Type": 12,
+      "Value": 4294967295,
+      "Offset": 92,
+      "Before": "a5a5a5a5",
+      "After": "ffa5a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 31,
+      "Type": 13,
+      "Value": 0,
+      "Offset": 80,
+      "Before": "a5a5a5a5",
+      "After": "0000a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 31,
+      "Type": 13,
+      "Value": 32768,
+      "Offset": 80,
+      "Before": "a5a5a5a5",
+      "After": "0080a5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 31,
+      "Type": 13,
+      "Value": 65535,
+      "Offset": 80,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 31,
+      "Type": 13,
+      "Value": 4294967295,
+      "Offset": 80,
+      "Before": "a5a5a5a5",
+      "After": "ffffa5a5"
+    },
+    {
+      "Table": 0,
+      "Field": 38,
+      "Type": 10,
+      "Value": 0,
+      "Offset": 24,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a505"
+    },
+    {
+      "Table": 0,
+      "Field": 38,
+      "Type": 10,
+      "Value": 32768,
+      "Offset": 24,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a505"
+    },
+    {
+      "Table": 0,
+      "Field": 38,
+      "Type": 10,
+      "Value": 65535,
+      "Offset": 24,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5e5"
+    },
+    {
+      "Table": 0,
+      "Field": 38,
+      "Type": 10,
+      "Value": 4294967295,
+      "Offset": 24,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5e5"
+    },
+    {
+      "Table": 1,
+      "Field": 0,
+      "Type": 0,
+      "Value": 0,
+      "Offset": 0,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 1,
+      "Field": 0,
+      "Type": 0,
+      "Value": 32768,
+      "Offset": 0,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 1,
+      "Field": 0,
+      "Type": 0,
+      "Value": 65535,
+      "Offset": 0,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 1,
+      "Field": 0,
+      "Type": 0,
+      "Value": 4294967295,
+      "Offset": 0,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 1,
+      "Field": 4,
+      "Type": 3,
+      "Value": 0,
+      "Offset": 72,
+      "Before": "a5a5a5a5",
+      "After": "00000000"
+    },
+    {
+      "Table": 1,
+      "Field": 4,
+      "Type": 3,
+      "Value": 32768,
+      "Offset": 72,
+      "Before": "a5a5a5a5",
+      "After": "00800000"
+    },
+    {
+      "Table": 1,
+      "Field": 4,
+      "Type": 3,
+      "Value": 65535,
+      "Offset": 72,
+      "Before": "a5a5a5a5",
+      "After": "ffff0000"
+    },
+    {
+      "Table": 1,
+      "Field": 4,
+      "Type": 3,
+      "Value": 4294967295,
+      "Offset": 72,
+      "Before": "a5a5a5a5",
+      "After": "ffffffff"
+    },
+    {
+      "Table": 2,
+      "Field": 2,
+      "Type": 1,
+      "Value": 0,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "00000000"
+    },
+    {
+      "Table": 2,
+      "Field": 2,
+      "Type": 1,
+      "Value": 32768,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "8000003f"
+    },
+    {
+      "Table": 2,
+      "Field": 2,
+      "Type": 1,
+      "Value": 65535,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "0000803f"
+    },
+    {
+      "Table": 2,
+      "Field": 2,
+      "Type": 1,
+      "Value": 4294967295,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "80008047"
+    },
+    {
+      "Table": 2,
+      "Field": 3,
+      "Type": 6,
+      "Value": 0,
+      "Offset": 40,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 2,
+      "Field": 3,
+      "Type": 6,
+      "Value": 32768,
+      "Offset": 40,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 2,
+      "Field": 3,
+      "Type": 6,
+      "Value": 65535,
+      "Offset": 40,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 2,
+      "Field": 3,
+      "Type": 6,
+      "Value": 4294967295,
+      "Offset": 40,
+      "Before": "a5a5a5a5",
+      "After": "a5a5a5a5"
+    },
+    {
+      "Table": 8,
+      "Field": 2,
+      "Type": 2,
+      "Value": 0,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "00000000"
+    },
+    {
+      "Table": 8,
+      "Field": 2,
+      "Type": 2,
+      "Value": 32768,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "00800000"
+    },
+    {
+      "Table": 8,
+      "Field": 2,
+      "Type": 2,
+      "Value": 65535,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "ffff0000"
+    },
+    {
+      "Table": 8,
+      "Field": 2,
+      "Type": 2,
+      "Value": 4294967295,
+      "Offset": 36,
+      "Before": "a5a5a5a5",
+      "After": "ffffffff"
+    }
+  ],
+  "Swaps": [
+    {
+      "Type": 9,
+      "Size": 4756,
+      "CloneHandler": 0,
+      "SourceAfterSha256": "87cce7dbd442b8027f8ae5ba631aef1af362b1ad27a897210ac9bb2dc08e5f1c",
+      "TargetAfterSha256": "bc082dcf613099814a043f434a261dfc41782e5ef9194c87e9e0984e667cfa9f",
+      "FullBytesSwapped": true,
+      "GuardsUnchanged": true
+    },
+    {
+      "Type": 10,
+      "Size": 12,
+      "CloneHandler": 0,
+      "SourceAfterSha256": "fde61db9c1d53271d3a794521c462bb6e3606a89fa1e9fb4330ccf254b2b4bd0",
+      "TargetAfterSha256": "7471d78f7517737833bf5da9dc9441c9752a68ed6ac77ee87d0a591329fdc211",
+      "FullBytesSwapped": true,
+      "GuardsUnchanged": true
+    },
+    {
+      "Type": 32,
+      "Size": 68,
+      "CloneHandler": 0,
+      "SourceAfterSha256": "7bfc6efb4ddb793bbf4a96aceb0f3a8beff396bddeb307bc16053c5c85fc5570",
+      "TargetAfterSha256": "aaa8ec5de6e6640250cb07f054217c775d1ae267137d09b8b2971e8a868cf46e",
+      "FullBytesSwapped": true,
+      "GuardsUnchanged": true
+    }
+  ],
+  "DuckWrites": [
+    {
+      "Table": 10,
+      "Group": 123,
+      "Value": 0,
+      "Attenuation": [
+        0,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 123,
+      "Value": 2147483648,
+      "Attenuation": [
+        1191182464,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 123,
+      "Value": 4294967295,
+      "Attenuation": [
+        1199571072,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 456,
+      "Value": 0,
+      "Attenuation": [
+        2779096485,
+        0
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 456,
+      "Value": 2147483648,
+      "Attenuation": [
+        2779096485,
+        1191182464
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 456,
+      "Value": 4294967295,
+      "Attenuation": [
+        2779096485,
+        1199571072
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 999,
+      "Value": 0,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 999,
+      "Value": 2147483648,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 10,
+      "Group": 999,
+      "Value": 4294967295,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 123,
+      "Value": 0,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        0,
+        2779096485
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 123,
+      "Value": 2147483648,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        1191182464,
+        2779096485
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 123,
+      "Value": 4294967295,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        1199571072,
+        2779096485
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 456,
+      "Value": 0,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        0
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 456,
+      "Value": 2147483648,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        1191182464
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 456,
+      "Value": 4294967295,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        1199571072
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 999,
+      "Value": 0,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 999,
+      "Value": 2147483648,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    },
+    {
+      "Table": 11,
+      "Group": 999,
+      "Value": 4294967295,
+      "Attenuation": [
+        2779096485,
+        2779096485
+      ],
+      "Filters": [
+        2779096485,
+        2779096485
+      ]
+    }
+  ]
+}

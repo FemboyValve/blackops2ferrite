@@ -1,0 +1,16 @@
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\bin\Release\net10.0\replay.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\bin\Release\net10.0\WeaponTests.exe
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\bin\Release\net10.0\WeaponTests.deps.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\bin\Release\net10.0\WeaponTests.runtimeconfig.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\bin\Release\net10.0\WeaponTests.dll
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\bin\Release\net10.0\WeaponTests.pdb
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.GeneratedMSBuildEditorConfig.editorconfig
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.AssemblyInfoInputs.cache
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.AssemblyInfo.cs
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.csproj.CoreCompileInputs.cache
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.sourcelink.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.dll
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\refint\WeaponTests.dll
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.pdb
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\WeaponTests.genruntimeconfig.cache
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\Weapon\obj\Release\net10.0\ref\WeaponTests.dll

@@ -1,0 +1,30 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1",
+  "FriendlyName": "T6 Managed Content",
+  "Description": "Retail Black Ops II (T6) PC content loading implemented in C#.",
+  "Category": "Content",
+  "CanContainContent": false,
+  "EnabledByDefault": true,
+  "Modules": [
+    { "Name": "T6Content", "Type": "ManagedExternalContentProvider", "LoadingPhase": "Default" },
+    { "Name": "T6ContentTests", "Type": "Program", "LoadingPhase": "Default", "AllowUnsafeBlocks": true, "Managed": {} }
+  ],
+  "AssetTypes": [
+    {
+      "Id": "T6Content.Script",
+      "DisplayName": "GSC Script",
+      "Description": "A Black Ops II GSC/CSC script: a compiled GSC_OBJ (ScriptParseTree buffer) or script source text.",
+      "Category": "Scripts",
+      "Color": "#C8A24A",
+      "Extensions": [".gsc", ".csc"],
+      "Magic": "804753430d0a0006",
+      "Version": 1,
+      "MinReadableVersion": 1,
+      "CanProduce": true,
+      "CanRead": true,
+      "CookRoot": true
+    }
+  ]
+}

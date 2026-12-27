@@ -1,0 +1,23 @@
+# NOT RETAIL: online profiles of the startup chooser. Retail (play with retail players) is the project's default profile, so the chooser's
+# MULTIPLAYER / ZOMBIES rows add no profile argument. The Ferrite profile (Ferrite-to-Ferrite play over the Steam lobby) is DEPRECATED, kept
+# for tests and tools, and reachable only explicitly. Run in the LIVE process; the engine records the relaunch request instead of starting
+# a new process (--relaunch-dry-run):
+#
+#   1. Default (Retail): no profile argument is requested.
+#        set T6_PRODUCT_CHOOSER_AUTOPICK=multiplayer
+#        FerriteLauncher --project=projects\BlackOps2CSharp\BlackOps2CSharp.femproj --frames=300 --no-vsync --relaunch-dry-run
+#      Expect "[relaunch] dry run: ... --product=multiplayer" with NO --online-profile (the relaunch runs on the default Retail profile).
+#   2. DEPRECATED Ferrite players (hidden chooser row, T6_PRODUCT_CHOOSER_LEGACY=1; the autopick skips its notice screen):
+#        set T6_PRODUCT_CHOOSER_AUTOPICK=ferrite-multiplayer
+#        FerriteLauncher --project=... --frames=300 --no-vsync --relaunch-dry-run
+#      Expect "[relaunch] dry run: ... --product=multiplayer --online-profile=Ferrite"; with =ferrite-zombies "--product=zombies ...".
+#   3. The Retail profile refuses to start when the retail platform does not come up (for example the installed game does not validate):
+#        FerriteLauncher --project=... --product=multiplayer --frames=300 --no-vsync --relaunch-dry-run
+#      With no retail install expect "T6 retail: the Retail online profile cannot start: ... the game stays offline." and NO relaunch line
+#      (there is no automatic fallback to the Ferrite profile). With a valid install the profile starts (DryRun: sign-in and search only).
+#   4. The Ferrite profile logs one line "online profile 'Ferrite' is deprecated; the retail profile is the supported online mode":
+#        FerriteLauncher --project=... --product=multiplayer --online-profile=Ferrite --frames=300 --no-vsync
+#   5. An unknown profile stops the start: --online-profile=Nope exits with "unknown online profile 'Nope'" listing Ferrite, Retail.
+# The script below only keeps the process alive for the frames the checks above need.
+frames 120
+log online profile chooser flow finished; check the engine log for the relaunch line

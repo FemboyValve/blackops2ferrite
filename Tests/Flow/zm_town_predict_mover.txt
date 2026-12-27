@@ -1,0 +1,190 @@
+# Zombies Town Survival (Z-10c, F-MOVERFALL): a predicted player riding a moving carrying platform for a long ride. Town has
+# no carrying mover of its own, so the NOT RETAIL diagnostic t6diag_moverplatform (Server/GMoverPlatformDiagnostic.cs,
+# T6_DIAG_MOVERPLATFORM=1) does what a level script would: setmovingplatformenabled(1) and moveto on a solid script brush
+# model, then the player is put on it (t6diag_setviewpos, T6_DIAG_SETVIEWPOS=1).
+# The platform is entity 446, the solid lab_secret_hatch brush model. It is a local electric door: when the round starts,
+# Town Survival's power comes on and the level script (zm_blockers' door thread) slides it 256 units along x, not solid
+# while it moves, so the player falls through it (F-MOVERFALL, Status/F-MOVERFALL.md). The flow therefore waits for
+# level.flag["power_on"] and for the opened hatch to rest at (943, 868) before it takes the brush model. No level script
+# moves it after that.
+# The ride: the platform rises 40 units, slides (80, 50), then stands still. The player must stand on it (ground entity 446,
+# origin z not below its top: probe onplatform) at every sample, for more than 600 frames in all, 500 of them after the
+# platform stopped. Every acknowledged command must be predicted to the server's origin (zero prediction corrections; the
+# client's handler-0 BG_AdjustPositionForMover / AdjustMovers over its own records, Client/T6ClientMovers.cs).
+# Counterfactual: T6_PREDICT_NO_CLIENT_MOVERS=1 runs the Pmove without the client mover owner.
+# Limits (Docs/Status/Z-10c.md): the listen host builds each command one server frame ahead of level.time, so both sides'
+# BG_AdjustPositionForMover clamp to the newest record and carry nothing horizontally (the counterfactual also passes, and
+# the server player stays put while the platform slides under it, which is why the slide stays short).
+# Z-13: the ride runs past frame 1252, where Player_GetUseList's mover arm (t6zm 0086bb0e..0086bc4f) trapped (0086bb2e)
+# with the Z-10c build.
+#   T6_DIAG_MOVERPLATFORM=1 T6_DIAG_SETVIEWPOS=1 BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_predict_mover.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 20
+until probe gsc:level.flag[power_on] int_1 120000
+until probe clentat:943:868 yes 60000
+frames 10
+log the power is on and the lab hatch has opened: the level script is done with it
+cmd cmd t6diag_moverplatform #446 601 -1056 -48 0.1
+frames 10
+cmd cmd t6diag_moverplatform status
+cmd cmd t6diag_setviewpos 1544 -188 60 0 0
+frames 40
+cmd cmd t6diag_moverplatform status
+until probe onplatform:446 yes 1000
+until probe predreset yes 1000
+cmd cmd t6diag_moverplatform #446 0 0 40 2
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+cmd cmd t6diag_moverplatform status
+pos
+until probe predcompared>=20 yes 1000
+until probe predcorrections 0 1000
+log the rising platform carries the predicted player: zero prediction corrections
+until probe predreset yes 1000
+cmd cmd t6diag_moverplatform #446 80 50 0 2
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+cmd cmd t6diag_moverplatform status
+pos
+until probe predcompared>=20 yes 1000
+until probe predcorrections 0 1000
+log the sliding platform: zero prediction corrections
+until probe predreset yes 1000
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+frames 10
+until probe onplatform:446 yes 1
+cmd cmd t6diag_moverplatform status
+pos
+until probe predcompared>=100 yes 1000
+until probe predcorrections 0 1000
+log the long ride: the player stood on the platform at every sample (500 frames after it stopped), zero prediction corrections
+quit

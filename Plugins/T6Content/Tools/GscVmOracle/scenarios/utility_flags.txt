@@ -1,0 +1,27 @@
+# common_scripts/utility flags: level.flag arrays, string indexing (is_suffix), function pointers, waittill on level,
+# waittillframeend and wait loops (waittill_flag_exists), notify from script.
+load common_scripts/utility
+exec common_scripts/utility flag_init s:door
+exec common_scripts/utility flag_init s:alarm i:1
+exec common_scripts/utility flag_wait s:door
+exec common_scripts/utility flag_wait s:later
+exec common_scripts/utility flag_waitopen s:alarm
+frame 2
+exec common_scripts/utility flag_init s:later
+frame 2
+exec common_scripts/utility flag_set s:door
+exec common_scripts/utility flag_set s:later
+frame 1
+exec common_scripts/utility flag_toggle s:alarm
+exec common_scripts/utility flag_toggle s:alarm
+exec common_scripts/utility flag s:alarm
+exec common_scripts/utility flag_set_for_time f:0.1 s:door
+exec common_scripts/utility flag_set_for_time f:0.3 s:alarm
+frame 1
+exec common_scripts/utility flag_set_for_time f:0.3 s:alarm
+frame 8
+exec common_scripts/utility flag_delete s:door
+exec common_scripts/utility is_prefix s:hello s:he
+exec common_scripts/utility is_suffix s:hello s:lo
+exec common_scripts/utility lag f:10 f:0 f:0.5 f:0.05
+exec common_scripts/utility lag f:10 f:0 f:30 f:0.05

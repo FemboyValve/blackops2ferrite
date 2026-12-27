@@ -1,0 +1,13 @@
+# maps/mp/_utility structarray_swap on junk arguments (self = level, object1 = "alpha", object2 = 3): the undefined
+# struct_array_index values send `self.array[index] = ...` through VM_Execute's error recovery into the dummy field,
+# and when the thread ends the string "alpha" is released once more than it was referenced: its RefString word goes
+# 1 -> 0 (freed) -> ffffffff, identically in t6mp (GSCVM_TRACE_STRING=448 on both sides). The next release of that
+# string (Scr_NotifyLevel("alpha") interning and dropping it) frees the node again and MT_AddMemoryNode spins forever
+# in t6mp and the port alike (the free-tree cycle BlackOps2's cscr_memorytree.cpp documents for string 0). This
+# scenario stops before that step; the memory-tree digest and the transcript up to it are compared.
+mtdigest
+load maps/mp/gametypes/_tweakables
+exec maps/mp/_utility structarray_swap s:alpha i:3 f:2.5 v:1,-2,3.5 o:level
+exec common_scripts/utility is_true i:1
+notify death
+exec common_scripts/utility is_true i:1

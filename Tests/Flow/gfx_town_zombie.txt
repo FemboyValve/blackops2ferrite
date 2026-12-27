@@ -1,0 +1,55 @@
+# G-B14a evidence (Docs/Status/G-B14a.md): a zombie pose for the Town look (zombie head / arm textures, G-B14c / G-B14d).
+# Zombies System Link TranZit TOWN / SURVIVAL -> START MATCH; the player keeps the Town spawn (1544 -188, yaw -90, as
+# gfx_town_poses.txt town-start), waits until the first round-1 zombie is within 2000 units (2D), then turns the view to it
+# (`fight nearestactor3d` with F9, a key players/bindings_zm.bdg leaves unbound (F10 is "screenshotJpeg"): it aims every frame and fires nothing) and holds. The zombie's aim point
+# and the player pose are logged ("state probe:nearestactor3d", "pos") so a fixed `cmd t6diag_setviewpos` pose can replace the
+# dynamic aim once the numbers are known. `log gfx pose town-zombie` is the screenshot marker, as in gfx_town_poses.txt (no
+# screenshot verb: the launcher's --screenshot-frame / `touch` trigger does that). Not run live: the user's playtest owns it.
+#   set T6_DIAG_SETVIEWPOS=1
+#   BlackOps2CSharpTests flow <install> Tests/Flow/gfx_town_zombie.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+dvars ui_mapname ui_zm_mapstartlocation ui_gametype ui_zm_gamemodegroup g_gametype
+click START MATCH
+until state 10 600000
+log in game
+frames 200
+cmd cmd t6diag_setviewpos 1544 -188 -61.875 0 -90
+until pose 1544 -188 -61.875 0 -90 2 10000
+frames 40
+until probe actorwithin:2000 yes 180000
+state probe:nearestactor3d
+fight nearestactor3d 1500 F9
+pos
+state probe:nearestactor3d
+log gfx pose town-zombie
+frames 300
+pos
+log gfx pose town-zombie held
+dvars cg_fov cg_drawgun r_exposureTweak r_exposureValue
+key ESCAPE
+until text END GAME 10000
+click END GAME
+until text End Game? 5000
+click Yes
+until state 0 600000
+log match left
+until text START MATCH 60000
+until text TOWN / SURVIVAL 5000
+log back on the Zombies front end

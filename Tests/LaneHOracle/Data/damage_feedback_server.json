@@ -1,0 +1,231 @@
+{
+  "Source": "006012f0",
+  "SourcePing": "005001f0",
+  "Cases": [
+    {
+      "Name": "dead-no-write",
+      "PmType": 10,
+      "Blood": 30,
+      "World": 0,
+      "Perk": false,
+      "Delay": false,
+      "Count": 9,
+      "Age": 700,
+      "Health": 100,
+      "PlayerDamage": [
+        11,
+        0,
+        0,
+        9
+      ],
+      "AimSpread": 1132068864,
+      "ClientDamage": [
+        600,
+        1077936128,
+        3229614080
+      ],
+      "BloodAfter": 30,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "empty-expired",
+      "PmType": 0,
+      "Blood": 0,
+      "World": 0,
+      "Perk": false,
+      "Delay": false,
+      "Count": 9,
+      "Age": 700,
+      "Health": 100,
+      "PlayerDamage": [
+        11,
+        0,
+        0,
+        0
+      ],
+      "AimSpread": 1132068864,
+      "ClientDamage": [
+        600,
+        1077936128,
+        3229614080
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "directional",
+      "PmType": 0,
+      "Blood": 30,
+      "World": 0,
+      "Perk": false,
+      "Delay": false,
+      "Count": 0,
+      "Age": 20,
+      "Health": 100,
+      "PlayerDamage": [
+        12,
+        207,
+        218,
+        30
+      ],
+      "AimSpread": 1132396544,
+      "ClientDamage": [
+        1280,
+        1070920093,
+        3228757802
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "world",
+      "PmType": 0,
+      "Blood": 30,
+      "World": 1,
+      "Perk": false,
+      "Delay": false,
+      "Count": 0,
+      "Age": 20,
+      "Health": 100,
+      "PlayerDamage": [
+        12,
+        255,
+        255,
+        30
+      ],
+      "AimSpread": 1132396544,
+      "ClientDamage": [
+        1280,
+        0,
+        3236954112
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "cap",
+      "PmType": 0,
+      "Blood": 999,
+      "World": 0,
+      "Perk": false,
+      "Delay": false,
+      "Count": 0,
+      "Age": 20,
+      "Health": 100,
+      "PlayerDamage": [
+        12,
+        207,
+        218,
+        127
+      ],
+      "AimSpread": 1132396544,
+      "ClientDamage": [
+        1280,
+        1071850459,
+        3229716639
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "perk",
+      "PmType": 0,
+      "Blood": 30,
+      "World": 0,
+      "Perk": true,
+      "Delay": false,
+      "Count": 0,
+      "Age": 20,
+      "Health": 100,
+      "PlayerDamage": [
+        12,
+        207,
+        218,
+        30
+      ],
+      "AimSpread": 1132396544,
+      "ClientDamage": [
+        1280,
+        1062531485,
+        3220369194
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "delay-first",
+      "PmType": 0,
+      "Blood": 30,
+      "World": 0,
+      "Perk": false,
+      "Delay": true,
+      "Count": 0,
+      "Age": 20,
+      "Health": 100,
+      "PlayerDamage": [
+        12,
+        207,
+        218,
+        30
+      ],
+      "AimSpread": 1132396544,
+      "ClientDamage": [
+        1321,
+        1070920093,
+        3228757802
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "delay-retained",
+      "PmType": 0,
+      "Blood": 30,
+      "World": 0,
+      "Perk": false,
+      "Delay": true,
+      "Count": 9,
+      "Age": 20,
+      "Health": 100,
+      "PlayerDamage": [
+        12,
+        207,
+        218,
+        30
+      ],
+      "AimSpread": 1132396544,
+      "ClientDamage": [
+        1280,
+        1070920093,
+        3228757802
+      ],
+      "BloodAfter": 0,
+      "WorldAfter": 0
+    },
+    {
+      "Name": "invalid-health",
+      "PmType": 0,
+      "Blood": 30,
+      "World": 0,
+      "Perk": false,
+      "Delay": false,
+      "Count": 0,
+      "Age": 20,
+      "Health": 0,
+      "PlayerDamage": [
+        11,
+        0,
+        0,
+        0
+      ],
+      "AimSpread": 1132068864,
+      "ClientDamage": [
+        1280,
+        1077936128,
+        3229614080
+      ],
+      "BloodAfter": 30,
+      "WorldAfter": 0
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "ImageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "Callbacks": [
+    {
+      "Status": 0,
+      "RequestState": 2
+    },
+    {
+      "Status": 1,
+      "RequestState": 1
+    },
+    {
+      "Status": 2,
+      "RequestState": 1
+    },
+    {
+      "Status": 3,
+      "RequestState": 1
+    },
+    {
+      "Status": 4,
+      "RequestState": 2
+    },
+    {
+      "Status": 5,
+      "RequestState": 1
+    },
+    {
+      "Status": 6,
+      "RequestState": 1
+    },
+    {
+      "Status": 7,
+      "RequestState": 1
+    },
+    {
+      "Status": 8,
+      "RequestState": 2
+    }
+  ],
+  "Completions": [
+    {
+      "Name": "completed-match",
+      "InitialState": 1,
+      "AssetId": 123,
+      "EntryIds": [
+        123,
+        456
+      ],
+      "MemoryOffset": 128,
+      "EntryOffsets": [
+        128,
+        4294967295
+      ],
+      "LoadedCount": 1,
+      "ActiveState": 0,
+      "QueueCount": 1,
+      "LoadId": 88,
+      "ActiveBytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Name": "completed-no-match",
+      "InitialState": 1,
+      "AssetId": 789,
+      "EntryIds": [
+        123,
+        456
+      ],
+      "MemoryOffset": 128,
+      "EntryOffsets": [
+        4294967295,
+        4294967295
+      ],
+      "LoadedCount": 1,
+      "ActiveState": 0,
+      "QueueCount": 1,
+      "LoadId": 88,
+      "ActiveBytes": "00000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "Name": "pending",
+      "InitialState": 2,
+      "AssetId": 123,
+      "EntryIds": [
+        123,
+        456
+      ],
+      "MemoryOffset": 128,
+      "EntryOffsets": [
+        4294967295,
+        4294967295
+      ],
+      "LoadedCount": 0,
+      "ActiveState": 2,
+      "QueueCount": 1,
+      "LoadId": 88,
+      "ActiveBytes": "0000000000000000000000000000000080000000020000007b00000030000040000000004d000000"
+    },
+    {
+      "Name": "unused",
+      "InitialState": 0,
+      "AssetId": 123,
+      "EntryIds": [
+        123,
+        456
+      ],
+      "MemoryOffset": 128,
+      "EntryOffsets": [
+        4294967295,
+        4294967295
+      ],
+      "LoadedCount": 0,
+      "ActiveState": 0,
+      "QueueCount": 0,
+      "LoadId": 0,
+      "ActiveBytes": "0000000000000000000000000000000080000000000000007b00000030000040000000004d000000"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+# Zombies Town Survival: the mystery box's teddy bear and move (T6ExecutionPlan C.5 Z-04b, Status/Z-04b.md), on the authored
+# _zm_magicbox GSC run unmodified. Lobby STARTING ROUND 20: player_starting_points = round_number * 500 = 10000.
+#   Retail Town's box CAN move (build/t6-Z-04b-20261011/dump1.log, dump3.log, dump4.log):
+#   * zm_transit_standard_town::town_treasure_chest_init puts town_chest and town_chest_2 in level.chests, so
+#     treasure_chest_init sets flag moving_chest_enabled, array_randomize's the chests and sets no no_fly_away (that is only
+#     for a single chest); _zm::init_dvars sets magic_chest_movable "1" (every level but zombie_cod5_prototype).
+#   * treasure_chest_weapon_spawn, after the weapon spawns: with magic_chest_movable "1", the box not opened by a fire sale and
+#     no fire sale on a valid location, random = randomint(100); chest_min_move_usage (4 when undefined): below 4 accesses
+#     chance_of_joker -1; else chest_accessed + 20, then 100 when chest_moves is 0 and 8+ accesses, at 4..7 accesses 100 if
+#     random < 15 else -1 (after a move: 8..12 random < 30, 13+ random < 50); no_fly_away -1. chance_of_joker > random: the
+#     weapon is cleared, weapon_model takes level.chest_joker_model (zombie_teddybear), chest_moving 1, flag moving_chest_now,
+#     chest_accessed 0, chest_moves + 1; then wait 0.5, level notify weapon_fly_away_start, wait 2, moveto(origin + up * 500,
+#     4, 3), movedone, delete, notify box_moving / weapon_fly_away_end.
+#   * treasure_chest_think: chest_accessed + 1 per weapon taken or timed out (not when opened by a fire sale); on the move flag
+#     (not a fire-sale open) the user gets the cost back (add_to_player_score), and treasure_chest_move: play_crazi_sound,
+#     the box_move VO, then hide_chest(1): zbarrier "leaving" (piece 1 closing), "left", poltergeist FX, zmb_box_poof,
+#     "away"; wait 0.1, 7 + 5 s without a fire sale, default_box_move_logic (the other chest), poltergeist FX, show_chest
+#     ("arriving": piece 1 opening, "arrived"), flag moving_chest_now cleared, chest_moving 0.
+#   Pulls: 5 to 9 at 950 (15 % per pull at 4..7 accesses, sure at 8), random per run (the GSC RNG is retail's, the timing of
+#   other script threads is not fixed). A scripted solo player at the box is downed about 13 s after reaching it at round 20
+#   (two pulls), so the flow holds zombie spawning with the NOT RETAIL t6diag_zombie_hold_spawning (flag_clear
+#   "spawn_zombies", GZMysteryBoxPathDiagnostic.cs). That changes no box path.
+#   The fight steps work the use key at the box (boxuseat): pulls and grabs, as a person pressing F, until the stop probe;
+#   scorestep=950 is the refund (the only score gain without zombies).
+#   T6_DIAG_ZOMBIE_BOX_PATHS=1 BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_box_move.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+click STARTING ROUND
+frames 30
+click STARTING ROUND
+frames 30
+click STARTING ROUND
+frames 30
+until text 20 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+cmd cmd t6diag_zombie_hold_spawning
+until probe gsc:level.flag[spawn_zombies] int_0 1000
+until probe nearestactor none 1000
+log NOT RETAIL: zombie spawning held (flag_clear spawn_zombies); the box paths are retail's
+until probe score 10000 1000
+log STARTING ROUND 20: 10000 points
+until dvar magic_chest_movable 1 1000
+until probe gsc:level.flag[moving_chest_enabled] int_1 1000
+until probe gsc:level.chests array_size_2 1000
+until probe gsc:level.chest_index int_0 1000
+until probe gsc:level.chests[0].script_noteworthy string_"town_chest_2" 1000
+until probe gsc:level.chests[1].script_noteworthy string_"town_chest" 1000
+until probe gsc:level.chests[1].hidden int_1 1000
+until probe gscdefined:level.chests[0].no_fly_away no 1000
+until probe gscdefined:level.chests[1].no_fly_away no 1000
+until probe gscdefined:level.chest_min_move_usage no 1000
+until probe gscdefined:level._zombiemode_chest_joker_chance_override_func no 1000
+until probe gscdefined:level.chest_joker_custom_movement no 1000
+until probe gscdefined:level.custom_magicbox_state_handler no 1000
+until probe gsc:level.chest_joker_model string_"zombie_teddybear" 1000
+until probe gsc:level.chest_accessed int_0 1000
+until probe gsc:level.chest_moves int_0 1000
+log retail Town: two chests, moving_chest_enabled, magic_chest_movable 1, no no_fly_away: the box can move
+route 1872 -1360 24 60000
+face 1872 -1300 -20
+frames 20
+until drawtext Mystery Box [Cost: 950] 5000
+fight boxuseat 60000 f 0 stop:gsc:level.chest_accessed=int_4
+state
+until probe score 6200 1000
+until probe gsc:level.chest_moves int_0 1000
+until probe gsc:level.flag[moving_chest_now] int_0 1000
+log four pulls taken (3800): below chest_min_move_usage the joker cannot roll
+fight boxuseat 60000 f 0 stop:scorestep=950
+state
+log the joker rolled: the pull's 950 came back (add_to_player_score)
+until probe gsc:level.chest_moves int_1 1000
+until probe gsc:level.chest_accessed int_0 1000
+until probe gsc:level.flag[moving_chest_now] int_1 1000
+until probe gsc:level.chest_index int_0 1000
+until probe gsc:level.chests[0].zbarrier.chest_moving int_1 1000
+until probe gscdefined:level.chests[0].zbarrier.weapon_string no 1000
+until probe boxmodel zombie_teddybear 1000
+state probe:boxmodelrise
+log the teddy bear sits in the box: weapon cleared, model zombie_teddybear, moving_chest_now
+until probe boxmodelrise>=400 yes 9000
+state probe:boxmodelrise
+log the teddy flies up (moveto origin + up * 500 over 4 s)
+until probe boxmodel none 4000
+until probe gsc:level.chests[0].zbarrier.state string_"leaving" 3000
+until probe gsc:level.chests[0].hidden int_1 1000
+state probe:zbpiece:level.chests[0].zbarrier:1
+log teddy deleted; hide_chest: zbarrier leaving (piece 1 closing), hidden 1
+until probe gsc:level.chests[0].zbarrier.state string_"away" 8000
+until probe zbpiece:level.chests[0].zbarrier:1 flags_0x0c_anim_255_state_0 1000
+until probe cursorhint 0 1000
+state
+log town_chest_2 left (piece 1 closed, "away"); the unitrigger is gone
+until probe gsc:level.chest_index int_1 2000
+until probe box:.script_noteworthy string_"town_chest" 1000
+until probe gsc:level.flag[moving_chest_now] int_1 1000
+log default_box_move_logic: the box goes to town_chest
+until probe box:.zbarrier.state string_"arriving" 15000
+state
+until probe zbpiece:level.chests[1].zbarrier:1 flags_0x00_anim_255_state_2 8000
+until probe box:.hidden int_0 2000
+until probe gsc:level.flag[moving_chest_now] int_0 1000
+until probe gsc:level.chests[0].zbarrier.chest_moving int_0 1000
+until probe gsc:level.chests[0].hidden int_1 1000
+state
+log town_chest arrived (piece 1 opened, hidden 0), moving_chest_now cleared
+route 1755 147 16 30000
+face 1796 147 -10
+move 1 0 20
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe gsc:level.flag[OnTowDoorBar] int_1 5000
+frames 60
+log bought the bar door
+route 1850 147 16 20000
+until probe xbelow:1800 no 1000
+route 1824 187 16 30000
+goto 1955 285 24 10000
+goto 2172 336 24 10000
+goto 2333 385 24 10000
+goto 2431 252 24 10000
+goto 2431 60 24 10000
+goto 2335 46 24 10000
+goto 2297 124 24 10000
+goto 2153 107 24 10000
+goto 2134 30 12 10000
+goto 2152 24 8 3000
+face 2192 24 121
+frames 20
+until probe cursorhint 1 5000
+until drawtext Mystery Box [Cost: 950] 5000
+until probe scoremark yes 1000
+hold f
+frames 2
+release f
+until probe scorespent 950 2000
+until probe box:._box_open int_1 2000
+log bought the box at its new place (town_chest, upstairs in the bar)
+until probe box:.grab_weapon_hint int_1 10000
+state probe:boxmodel
+until probe cursorhint 1 2000
+hold f
+frames 2
+release f
+until probe box:.grab_weapon_hint int_0 3000
+until probe gsc:level.chest_accessed int_1 3000
+state
+log took the weapon from the moved box (chest_accessed counts again from 0)
+quit

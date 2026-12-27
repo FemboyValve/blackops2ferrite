@@ -1,0 +1,112 @@
+# The OnlineSteam runtime plugin image: Binaries/OnlineSteam.dll exporting ferrite_runtime_plugin_v2 (process scoped).
+#
+# steam_api64.dll / libsteam_api.so / libsteam_api.dylib are NOT linked: the plugin loads them at runtime from its own
+# Binaries directory (src/steam_loader.cpp), so there is no import library. The post-build step stages the redistributable
+# library from Thirdparty/steamworks-1.63/redistributable_bin next to the plugin binary, where packaging picks it up
+# (the packager stages the plugin's Binaries). The Steamworks SDK stays inside this project plugin; nothing of it is part of
+# the engine or the SDK.
+#
+# PROJECT_PATH (the project folder) and ENGINE_PATH are defined by `ferrite generate` (sighmake -D); sighmake has no buildscript-directory
+# variable, so the post-build steps name this plugin through PROJECT_PATH/Plugins/OnlineSteam.
+#
+# Debug and Release both land in Binaries/ (single loader slot; last build wins).
+[project:OnlineSteamModule]
+platforms = !Android
+if(posix)
+{
+    cflags = -fvisibility=hidden -fvisibility-inlines-hidden
+}
+type = shared
+std = 20
+sources = {
+    src/common.cpp
+    src/platform_core.cpp
+    src/platform_connections.cpp
+    src/platform_sessions.cpp
+    src/platform_social.cpp
+    src/platform_tables.cpp
+    src/plugin_module.cpp
+    src/steam_loader.cpp
+}
+includes = ${ENGINE_PATH}/FerriteEngine/include/FerriteRuntime, ${ENGINE_PATH}/FerriteEngine/include/FerriteRuntime/online, Thirdparty/steamworks-1.63/include
+warning_level = Level4
+multiprocessor = true
+exceptions = true
+rtti = false
+if(Windows)
+{
+    target_name = OnlineSteam
+    defines = NOMINMAX, WIN32_LEAN_AND_MEAN, _CRT_SECURE_NO_WARNINGS
+}
+if(macOS)
+{
+    target_name = libOnlineSteam
+    defines = FERRITE_POSIX
+    ldflags = -Wl,-install_name,@loader_path/libOnlineSteam.dylib
+}
+if(Linux)
+{
+    target_name = libOnlineSteam
+    defines = FERRITE_POSIX
+    ldflags = -Wl,-soname,libOnlineSteam.so
+}
+
+[config:Debug|x64]
+runtime_library = MultiThreadedDebug
+optimization = Disabled
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/x64/Debug/OnlineSteamModule
+postbuild = """
+call "${ENGINE_PATH}\tools\stage_runtime_file.cmd" "${ENGINE_PATH}\projects\BlackOps2CSharp\Plugins\OnlineSteam\Thirdparty\steamworks-1.63\redistributable_bin\win64\steam_api64.dll" "${ENGINE_PATH}\projects\BlackOps2CSharp\Plugins\OnlineSteam\Binaries\steam_api64.dll"
+"""
+postbuild_message = Staging steam_api64.dll next to the OnlineSteam plugin
+
+[config:Release|x64]
+runtime_library = MultiThreaded
+optimization = MaxSpeed
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/x64/Release/OnlineSteamModule
+postbuild = """
+call "${ENGINE_PATH}\tools\stage_runtime_file.cmd" "${ENGINE_PATH}\projects\BlackOps2CSharp\Plugins\OnlineSteam\Thirdparty\steamworks-1.63\redistributable_bin\win64\steam_api64.dll" "${ENGINE_PATH}\projects\BlackOps2CSharp\Plugins\OnlineSteam\Binaries\steam_api64.dll"
+"""
+postbuild_message = Staging steam_api64.dll next to the OnlineSteam plugin
+
+[config:Debug|macOS]
+runtime_library = MultiThreadedDebug
+optimization = Disabled
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Debug/OnlineSteamModule
+postbuild = p="${PROJECT_PATH}/Plugins/OnlineSteam"; mkdir -p "$$p/Binaries"; cp -f "$$p/Thirdparty/steamworks-1.63/redistributable_bin/osx/libsteam_api.dylib" "$$p/Binaries/libsteam_api.dylib"
+
+[config:Release|macOS]
+runtime_library = MultiThreaded
+optimization = MaxSpeed
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Release/OnlineSteamModule
+postbuild = p="${PROJECT_PATH}/Plugins/OnlineSteam"; mkdir -p "$$p/Binaries"; cp -f "$$p/Thirdparty/steamworks-1.63/redistributable_bin/osx/libsteam_api.dylib" "$$p/Binaries/libsteam_api.dylib"
+
+[config:Debug|Linux]
+runtime_library = MultiThreadedDebug
+optimization = Disabled
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Debug/OnlineSteamModule
+postbuild = p="${PROJECT_PATH}/Plugins/OnlineSteam"; mkdir -p "$$p/Binaries"; cp -f "$$p/Thirdparty/steamworks-1.63/redistributable_bin/linux64/libsteam_api.so" "$$p/Binaries/libsteam_api.so"
+
+[config:Release|Linux]
+runtime_library = MultiThreaded
+optimization = MaxSpeed
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Release/OnlineSteamModule
+postbuild = p="${PROJECT_PATH}/Plugins/OnlineSteam"; mkdir -p "$$p/Binaries"; cp -f "$$p/Thirdparty/steamworks-1.63/redistributable_bin/linux64/libsteam_api.so" "$$p/Binaries/libsteam_api.so"

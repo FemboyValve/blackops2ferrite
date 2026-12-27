@@ -1,0 +1,10 @@
+# common_scripts/utility helpers that need no builtin: arithmetic, comparisons, calls, returns.
+load common_scripts/utility
+exec common_scripts/utility clamp i:5 i:0 i:3
+exec common_scripts/utility clamp i:-2 i:0 i:3
+exec common_scripts/utility clamp f:1.5 i:0 i:3
+exec common_scripts/utility is_true i:1
+exec common_scripts/utility is_false i:0
+exec common_scripts/utility sign f:-4.25
+exec common_scripts/utility linear_map f:5 i:0 i:10 i:100 i:200
+exec common_scripts/utility angle_dif i:350 i:10

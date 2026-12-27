@@ -1,0 +1,39 @@
+# Zombie actor acceptance: natural zombies spawn, rise, path and attack; the player fights back for 40 s (fight: aim at the
+# nearest live actor and fire), then stops and is downed; the authored game over, intermission and return to the front end. Zombies System Link: CREATE GAME -> globe TranZit -> start location TOWN (RIGHTARROW) -> SURVIVAL, first-host difficulty OK,
+# START MATCH, the match (zm_transit / zsurvival / zstandard / town), then the authored leave back to the Zombies front end.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_zombies.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+dvars ui_mapname ui_zm_mapstartlocation ui_gametype ui_zm_gamemodegroup g_gametype
+click START MATCH
+until state 10 600000
+log in game
+frames 200
+fight nearestactor 40000
+log fight over
+state
+until hudtext ZOMBIE_GAME_OVER 300000
+hudelems
+log game over
+until probe pm_type 6 30000
+state
+log intermission
+until state 0 600000
+until text TOWN / SURVIVAL 60000
+log back on the Zombies front end

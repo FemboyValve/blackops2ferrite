@@ -1,0 +1,18 @@
+# Task G2 D1: the host quits while a remote client plays. The host's `killserver` (a quit with a running server is killserver in the headless host) ends the
+# session: Com_Shutdown "EXE_SERVERKILLED" -> SV_Shutdown -> SV_FinalMessage 00690ee0: two passes of SV_SendDisconnect to every remote client. The client's
+# session ends with that reason and it shows the retail text EXE_SERVERKILLED on the front end (LuiCodHost.QueueRemoteErrorPopup).
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 30000 --script-after-join=1200:killserver
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_hostquit_mp.txt --connect=127.0.0.1:28961 --verbose
+# The host exits by itself (exit 0) a quarter second after the final message ("listen loop: the session ended at tick N").
+until text SYSTEM LINK
+log connecting to {connect}
+cmd connect {connect}
+until state 10 240000
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+log remote player spawned; waiting for the host to quit
+until probe remote.endreason EXE_SERVERKILLED 300000
+log the session ended with EXE_SERVERKILLED (SV_FinalMessage)
+until state 0 60000
+log the client is back on the front end

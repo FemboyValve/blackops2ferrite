@@ -1,0 +1,37 @@
+# G2 B6 evidence: the replicated configuration of a Zombies Town Survival match (the codinfo dvars, the serverinfo) and the weapon
+# registry a remote client would build from the weapon configstrings (CG_SetupWeaponDef) against the host's registry.
+# Same front end route as zm_town_vision.txt.   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_config.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 200
+state probe:configstring:0
+state probe:configstring:0x17
+state probe:configstring:0xad
+state probe:weaponregistry
+until probe weaponregistry ok 5000
+key ESCAPE
+until text END GAME 10000
+click END GAME
+until text End Game? 5000
+click Yes
+until state 0 600000
+log match left

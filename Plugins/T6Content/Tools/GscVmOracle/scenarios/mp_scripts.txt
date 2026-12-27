@@ -1,0 +1,21 @@
+# Retail MP functions that reach the VM's error paths (undefined arrays / fields / operands: Scr_Error, the longjmp
+# into VM_Execute's recovery, non-developer RuntimeError), string switches with and without a default, getdvar /
+# getdvarint on unregistered dvars, waittillmatch, abs over vector components, foreach.
+load maps/mp/gametypes/_tweakables
+exec maps/mp/gametypes/_tweakables gettweakablevalue s:rule s:x
+exec maps/mp/gametypes/_tweakables gettweakablevalue s:nothing s:y
+exec maps/mp/gametypes/_tweakables gettweakabledvar s:team s:y
+exec maps/mp/gametypes/_tweakables gettweakabledvar s:other s:y
+exec maps/mp/gametypes/_tweakables gettweakablelastvalue s:hud s:z
+exec common_scripts/utility vector_compare v:1,2,3 v:1,2,3.0001
+exec common_scripts/utility vector_compare v:1,2,3 v:1,2.5,3
+exec common_scripts/utility waittillend s:anim
+notify anim s:start
+notify anim s:end
+frame 1
+exec maps/mp/_utility getotherteamsmask s:allies
+exec common_scripts/utility trigger_off_proc
+exec common_scripts/utility array_copy i:5
+exec common_scripts/utility clamp s:a i:0 i:3
+exec common_scripts/utility angle_dif v:1,2,3 i:3
+frame 1

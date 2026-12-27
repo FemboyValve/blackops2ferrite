@@ -1,0 +1,35 @@
+# O6 (Docs/T6OnlinePlan.md section 16): Find Match (public matchmaking) from the online main menu. MP front end, one fake online user.
+# Run (the main session builds first; --trap-report lists every LUI_CoD trap and the Live / party / stats C functions that ran):
+#   BlackOps2CSharp flow <install> Tests/Flow/online_findmatch_mp.txt --product=mp --fake-online=hub:alice --trap-report
+# Two clients: start a second process with --fake-online=hub:bob on the same hub; the first one to search hosts, the second finds and joins it.
+# NOT RETAIL: the fake online user is signed in with the Multiplayer privilege; the lobby's Match session is the fake hub's.
+until text SYSTEM LINK
+log online_findmatch_mp: front end is up
+frames 120
+until notext NOTICE 5000
+click ONLINE
+frames 120
+dump
+# Census: the online main menu shows PUBLIC MATCH / LEAGUE PLAY / CUSTOM GAMES / THEATER and the user name.
+until text PUBLIC MATCH 20000
+cmd xstartprivateparty
+frames 120
+# The playlist is chosen by the menu (SetPlaylistID); the explicit start below is the lobby start Find Match runs (xstartpartyhost, t6mp 00593f20).
+# In an online public match (game mode 0) it searches first (prober states 1..5), then hosts after a miss.
+cmd xstartpartyhost
+frames 30
+dump
+# Census (run g4p): the public lobby shows "Time remaining:" , the map vote (NEXT / PREV / RANDOM buttons), "1 Player (18 Max)", CORE / TEAM DEATHMATCH, CREATE A CLASS | SCORESTREAKS | BARRACKS | LOBBY LEADERBOARD; the countdown runs from ~45 s. The search takes ~4 s (four distance passes, 1 s apart) before the lobby is hosted.
+until text Time remaining 60000
+dump
+dvars party_playerCount party_hostname party_maxplayers party_minplayers
+frames 300
+dump
+log online_findmatch_mp: the lobby is up and counting down (hosted after a miss, or joined)
+cmd xstopparty
+frames 60
+dump
+key ESCAPE
+frames 30
+until text SYSTEM LINK 5000
+log online_findmatch_mp: backed out to the main menu

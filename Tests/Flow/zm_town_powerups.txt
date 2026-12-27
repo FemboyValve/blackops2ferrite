@@ -1,0 +1,145 @@
+# Zombies Town Survival: power-up drops, insta-kill / double points / max ammo (T6ExecutionPlan C.5 Z-05a), the authored
+# _zm_powerups closure (Status/Z-05a.md). Lobby STARTING ROUND 5 (as zm_town_quick_revive): 2500 points, round-5 zombies.
+#   The cycle: _zm_powerups init_powerups registers the drops (zm_transit include_powerups: nuke, insta_kill, double_points,
+#   full_ammo, insta_kill_ug, carpenter, teller_withdrawl) and array_randomize's level.zombie_powerup_array twice (the GSC
+#   VM's randomint; this deterministic run: carpenter, insta_kill_ug, nuke, full_ammo, double_points, insta_kill).
+#   get_valid_powerup takes the next entry whose func_should_drop_with_regular_powerups passes (carpenter needs 5 destroyed
+#   windows, insta_kill_ug never drops), so the drops come nuke, full_ammo, double_points, insta_kill.
+#   The drop: a player's zombie kill (_zm_spawner zombie_death_points) runs powerup_drop at the zombie's ground trace + 40;
+#   with randomint(100) > 2 only while level.zombie_vars["zombie_drop_item"] is 1, which watch_for_drop sets when the
+#   score_total passes score_to_drop (here 1 * 500 + 2000 = 2500: the first point earned at round 5).
+#   The first drop is that natural one. The later thresholds (2280, 2599, 2963 more points) are out of reach of a scripted
+#   solo player, so the flow stores the threshold's 1 itself with the NOT RETAIL diagnostic t6diag_zombie_drop_item
+#   (T6_DIAG_ZOMBIE_DROP_ITEM=1, GZPowerupsDropDiagnostic.cs); which power-up, where, its grab and effect stay retail's.
+#   powerup_grab takes a drop within 64 units (powerupat: the drop's origin, walked onto).
+#   Effects: max ammo (givemaxammo on every weapon: stock to max, the clip untouched; the "Max Ammo!" hud string);
+#   double points (zombie_point_scalar 2: a knife hit's 10 "damage" points score 20; the x2 HUD icon; 30 s);
+#   insta-kill (zombie_insta_kill 1: check_for_instakill kills on the first hit; the skull HUD icon; 30 s).
+#   T6_DIAG_ZOMBIE_DROP_ITEM=1 BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_powerups.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+until text 5 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+state
+until probe score 2500 1000
+until probe gsc:level.zombie_powerup_array[2] string_"nuke" 1000
+until probe gsc:level.zombie_powerup_array[3] string_"full_ammo" 1000
+until probe gsc:level.zombie_powerup_array[4] string_"double_points" 1000
+until probe gsc:level.zombie_powerup_array[5] string_"insta_kill" 1000
+until probe gsc:level.zombie_vars[allies][zombie_insta_kill] int_0 1000
+until probe gsc:level.zombie_vars[allies][zombie_point_scalar] int_1 1000
+log the power-up cycle (array_randomize'd at init): nuke, full_ammo, double_points, insta_kill after the skipped entries
+route 1068 -1215 24 20000
+face 1073.4 -1245 5
+frames 10
+until probe cursorhint 1 5000
+hold f
+frames 2
+release f
+until probe weapon rottweil72_zm 5000
+log bought the Olympia (zm_town_wallbuy): fight at the wall buy
+fight nearestactor 60000 MOUSE1 -160 350 stop:powerupat!=none
+until probe gsc:level.active_powerups[0].powerup_name string_"nuke" 1000
+until probe gsc:level.powerup_drop_count int_1 1000
+until probe gsc:level.zombie_vars[zombie_drop_item] int_0 1000
+log the first drop (score_total past 2500): the nuke, zombie_drop_item cleared
+state probe:powerupat
+fight powerupat 10000 MOUSE1 1 1 stop:powerupat=none
+until probe powerupat none 1000
+log the nuke taken (its effect: zm_town_nuke.txt)
+until probe ammo:rottweil72_zm 0_34 1000
+until probe ammo:m1911_zm 8_24 1000
+cmd cmd t6diag_zombie_drop_item
+until probe gsc:level.zombie_vars[zombie_drop_item] int_1 1000
+fight nearestactor 60000 MOUSE1 -160 350 stop:powerupat!=none
+until probe gsc:level.active_powerups[0].powerup_name string_"full_ammo" 1000
+until probe gsc:level.powerup_drop_count int_2 1000
+log the next kill dropped max ammo
+state probe:powerupat
+fight powerupat 10000 MOUSE1 1 1 stop:powerupat=none
+until probe ammo:rottweil72_zm 0_38 1000
+until probe ammo:m1911_zm 8_80 1000
+until hudtext ZOMBIE_POWERUP_MAX_AMMO 2000
+log max ammo: every weapon's stock refilled to its max (givemaxammo; the clip is not), the "Max Ammo!" hud string
+fight nearestactor 4000 MOUSE1 -160 350
+cmd cmd t6diag_zombie_drop_item
+until probe gsc:level.zombie_vars[zombie_drop_item] int_1 1000
+# The Olympia fires only within 200 units: two shells at a round-5 zombie further away do not kill it, and the reload
+# then lets it down the solo player (F-SOLOREV: the server game's random stream no longer stepped by the cgame).
+fight nearestactor 60000 MOUSE1 -160 200 stop:powerupat!=none
+until probe gsc:level.active_powerups[0].powerup_name string_"double_points" 1000
+until probe gsc:level.powerup_drop_count int_3 1000
+log the next kill dropped double points
+state probe:powerupat
+fight powerupat 10000 MOUSE1 1 1 stop:powerupat=none
+until probe gsc:level.zombie_vars[allies][zombie_point_scalar] int_2 1000
+until probe gsc:level.zombie_vars[allies][zombie_powerup_point_doubler_on] int_1 1000
+until probe luimaterials:specialty_doublepoints_zombies specialty_doublepoints_zombies 2000
+state
+log double points: zombie_point_scalar 2 for 30 s, the HUD's x2 icon (toplayer powerup_double_points)
+# Back at the wall buy (where the drop fights run) before the knife: elsewhere in Town the crowd downs the solo player.
+# The knife goes for the nearest zombie in 3D: the 2D-nearest can be one up on the roof over the wall buy, which the
+# player would stand under while the crowd downs it (F-SOLOREV).
+route 1068 -1215 24 20000
+state
+state probe:scorestep
+fight nearestactor3d 8000 v 20 120 stop:scorestep=20
+until probe scorestep 20 100
+log a knife hit (player_add_points "damage", 10) scored 20
+until probe gsc:level.players[0].last_kill_method undefined 1000
+cmd cmd t6diag_zombie_drop_item
+until probe gsc:level.zombie_vars[zombie_drop_item] int_1 1000
+fight nearestactor 60000 MOUSE1 -160 350 stop:powerupat!=none
+until probe gsc:level.active_powerups[0].powerup_name string_"insta_kill" 1000
+until probe gsc:level.powerup_drop_count int_4 1000
+log the next kill dropped insta-kill
+state probe:powerupat
+fight powerupat 10000 MOUSE1 1 1 stop:powerupat=none
+until probe gsc:level.zombie_vars[allies][zombie_insta_kill] int_1 1000
+until probe gsc:level.zombie_vars[allies][zombie_powerup_insta_kill_on] int_1 1000
+until probe luimaterials:specialty_instakill_zombies specialty_instakill_zombies 2000
+state
+log insta-kill: zombie_insta_kill 1, the HUD's skull icon (toplayer powerup_instant_kill)
+fight nearestactor 3000 v 20 120 stop:gscdefined:level.players[0].last_kill_method=yes
+fight nearestactor 3000 MOUSE1 -160 350 stop:gscdefined:level.players[0].last_kill_method=yes
+fight nearestactor 3000 v 20 120 stop:gscdefined:level.players[0].last_kill_method=yes
+fight nearestactor 3000 MOUSE1 -160 350 stop:gscdefined:level.players[0].last_kill_method=yes
+fight nearestactor 3000 v 20 120 stop:gscdefined:level.players[0].last_kill_method=yes
+fight nearestactor 3000 MOUSE1 -160 350 stop:gscdefined:level.players[0].last_kill_method=yes
+until probe gscdefined:level.players[0].last_kill_method yes 100
+state gsc:level.players[0].last_kill_method
+state
+log a kill through check_for_instakill's insta-kill arm (the only writer of last_kill_method: health 1, dodamage(health + 666) on the first hit)
+fight nearestactor 40000 MOUSE1 -160 350 stop:gsc:level.zombie_vars[allies][zombie_point_scalar]=int_1
+state
+until probe gsc:level.zombie_vars[allies][zombie_powerup_point_doubler_on] int_0 2000
+until probe luimaterials:specialty_doublepoints_zombies none 2000
+log double points over after 30 s
+fight nearestactor 40000 MOUSE1 -160 350 stop:gsc:level.zombie_vars[allies][zombie_insta_kill]=int_0
+state
+until probe gsc:level.zombie_vars[allies][zombie_powerup_insta_kill_on] int_0 2000
+until probe luimaterials:specialty_instakill_zombies none 2000
+log insta-kill over after 30 s
+quit

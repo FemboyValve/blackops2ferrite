@@ -1,0 +1,160 @@
+# Zombies Town Survival: the mystery box's fire-sale rules (T6ExecutionPlan C.5 Z-04b, Status/Z-04b.md), on the authored
+# _zm_magicbox / _zm_powerups GSC run unmodified. Lobby STARTING ROUND 20 (10000 points). The box move itself, and why the
+# zombie spawning is held (NOT RETAIL t6diag_zombie_hold_spawning), are in zm_town_box_move.txt.
+#   Retail Town never has a fire sale (Status/Z-05b.md: zm_transit include_powerups never includes "fire_sale"); the NOT
+#   RETAIL t6diag_zombie_start_fire_sale (GZPowerupsPathDiagnostic.cs) threads the shipped start_fire_sale, which a DLC map's
+#   fire-sale grab runs. What follows is the box's own GSC answering it (build/t6-Z-04b-20261011/dump1.log, dump6.log):
+#   * treasure_chest_think: a box bought while zombie_powerup_fire_sale_on (no auto_open, a valid fire-sale location) is
+#     _box_opened_by_fire_sale; such a pull does not add to chest_accessed and gets no refund.
+#   * treasure_chest_weapon_spawn rolls the joker only when not _box_opened_by_fire_sale and not (fire sale on and the location
+#     valid): during a fire sale the teddy bear cannot come.
+#   * treasure_chest_move after the teddy: hide_chest, wait 0.1; if the fire sale is on (valid location) it threads
+#     fire_sale_fix on the leaving chest (old_cost 950, show_chest again, cost 10, the hint; at fire_sale_off it waits until
+#     the box is closed, hide_chest(1), cost 950), and waits while zombie_powerup_fire_sale_time > 0; the next location is
+#     then picked (default_box_move_logic) and shown after 7 s (12 s without a fire sale).
+#   * start_fire_sale's toggle_fire_sale_on: every valid chest costs 10, a chest other than level.chest_index is was_temp and
+#     shown; at fire_sale_off (waittillframeend) every was_temp chest other than the current one goes (remove_temp_chest) and
+#     every cost is old_cost again. Whether the move's index change or that pass runs first depends on where the 0.1 s poll
+#     falls against the 0.05 s count-down, so the flow asserts only the state both orders end in.
+#   T6_DIAG_ZOMBIE_BOX_PATHS=1 T6_DIAG_ZOMBIE_POWERUP_PATHS=1 BlackOps2CSharpTests flow <install> \
+#       Tests/Flow/zm_town_box_firesale.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+click STARTING ROUND
+frames 30
+click STARTING ROUND
+frames 30
+click STARTING ROUND
+frames 30
+until text 20 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+cmd cmd t6diag_zombie_hold_spawning
+until probe gsc:level.flag[spawn_zombies] int_0 1000
+until probe nearestactor none 1000
+log NOT RETAIL: zombie spawning held (flag_clear spawn_zombies); the box paths are retail's
+until probe score 10000 1000
+log STARTING ROUND 20: 10000 points
+until dvar magic_chest_movable 1 1000
+until probe gsc:level.flag[moving_chest_enabled] int_1 1000
+until probe gsc:level.chests array_size_2 1000
+until probe gsc:level.chest_index int_0 1000
+until probe gsc:level.chests[0].script_noteworthy string_"town_chest_2" 1000
+until probe gsc:level.chests[1].script_noteworthy string_"town_chest" 1000
+until probe gsc:level.chests[1].hidden int_1 1000
+until probe gscdefined:level.chests[0].no_fly_away no 1000
+until probe gscdefined:level.chests[1].no_fly_away no 1000
+until probe gscdefined:level.chest_min_move_usage no 1000
+until probe gscdefined:level._zombiemode_chest_joker_chance_override_func no 1000
+until probe gscdefined:level.chest_joker_custom_movement no 1000
+until probe gsc:level.chest_joker_model string_"zombie_teddybear" 1000
+until probe gsc:level.chest_accessed int_0 1000
+until probe gsc:level.chest_moves int_0 1000
+log retail Town: two chests, moving_chest_enabled, magic_chest_movable 1, no no_fly_away: the box can move
+route 1872 -1360 24 60000
+face 1872 -1300 -20
+frames 20
+until drawtext Mystery Box [Cost: 950] 5000
+fight boxuseat 60000 f 0 stop:gsc:level.chest_accessed=int_4
+state
+until probe score 6200 1000
+until probe gsc:level.chest_moves int_0 1000
+log four pulls taken (3800): chest_accessed 4, the joker can roll from now on (15 % per pull)
+cmd cmd t6diag_zombie_start_fire_sale
+until probe gsc:level.zombie_vars[zombie_powerup_fire_sale_on] int_1 1000
+until probe gsc:level.chests[0].zombie_cost int_10 1000
+until probe gsc:level.chests[1].zombie_cost int_10 1000
+until probe gsc:level.chests[1].was_temp int_1 1000
+log NOT RETAIL: start_fire_sale threaded; both chests cost 10, town_chest shown as a temporary chest
+until drawtext Mystery Box [Cost: 10] 5000
+until probe scoremark yes 1000
+fight boxuseat 20000 f 0 stop:scorespent=30
+state
+until probe gsc:level.chests[0]._box_opened_by_fire_sale int_1 1000
+until probe gsc:level.chests[0].grab_weapon_hint int_1 8000
+until probe cursorhint 1 2000
+hold f
+frames 2
+release f
+until probe gsc:level.chests[0].grab_weapon_hint int_0 3000
+until probe gsc:level.chests[0]._box_open int_0 8000
+until probe gsc:level.chest_accessed int_4 1000
+until probe gsc:level.chest_moves int_0 1000
+until probe gsc:level.flag[moving_chest_now] int_0 1000
+until probe scorespent 30 1000
+log three fire-sale pulls at 10: opened by the fire sale, no joker roll, chest_accessed still 4
+until probe gsc:level.zombie_vars[zombie_powerup_fire_sale_on] int_0 30000
+until probe gsc:level.chests[0].zombie_cost int_950 1000
+until probe gsc:level.chests[1].hidden int_1 10000
+until probe gsc:level.chests[1].zombie_cost int_950 1000
+log fire sale over: 950 again, the temporary town_chest gone
+fight boxuseat 60000 f 0 stop:scorestep=950
+state
+until probe gsc:level.chest_moves int_1 1000
+until probe gsc:level.flag[moving_chest_now] int_1 1000
+until probe boxmodel zombie_teddybear 1000
+log the joker rolled (a pull at 950, refunded)
+cmd cmd t6diag_zombie_start_fire_sale
+until probe gsc:level.zombie_vars[zombie_powerup_fire_sale_on] int_1 1000
+until probe gsc:level.chests[1].was_temp int_1 1000
+until probe gsc:level.chests[1].zombie_cost int_10 1000
+log NOT RETAIL: a fire sale while the teddy flies
+until probe boxmodel none 9000
+until probe gsc:level.chests[0].zbarrier.state string_"leaving" 3000
+until probe gsc:level.chests[0].hidden int_1 1000
+until probe gsc:level.chests[1].hidden int_0 1000
+log town_chest_2 leaves (hide_chest); the temporary town_chest is up
+until probe gsc:level.chests[0].zbarrier.state string_"arriving" 12000
+until probe gsc:level.chests[0].zombie_cost int_10 1000
+until probe gsc:level.chests[0].old_cost int_950 1000
+until probe gsc:level.chest_index int_0 1000
+until probe gsc:level.flag[moving_chest_now] int_1 1000
+log treasure_chest_move waits the fire sale out: fire_sale_fix shows town_chest_2 again at 10
+until probe gsc:level.chests[0].hidden int_0 8000
+until drawtext Mystery Box [Cost: 10] 5000
+until probe scoremark yes 1000
+fight boxuseat 8000 f 0 stop:scorespent=10
+state
+until probe gsc:level.chests[0]._box_opened_by_fire_sale int_1 1000
+until probe gsc:level.chests[0].grab_weapon_hint int_1 8000
+until probe cursorhint 1 2000
+hold f
+frames 2
+release f
+until probe gsc:level.chests[0].grab_weapon_hint int_0 3000
+until probe gsc:level.chest_moves int_1 1000
+until probe gsc:level.chest_accessed int_0 1000
+log bought the re-shown town_chest_2 at 10 while the box waits to move: no roll, no access counted
+until probe gsc:level.zombie_vars[zombie_powerup_fire_sale_on] int_0 20000
+until probe gsc:level.chest_index int_1 2000
+until probe box:.script_noteworthy string_"town_chest" 1000
+until probe gsc:level.flag[moving_chest_now] int_0 15000
+until probe gsc:level.chests[1].hidden int_0 8000
+until probe gsc:level.chests[0].hidden int_1 8000
+until probe gsc:level.chests[0].zbarrier.state string_"away" 8000
+until probe gsc:level.chests[0].zombie_cost int_950 1000
+until probe gsc:level.chests[1].zombie_cost int_950 1000
+state
+log fire sale over: the move goes on to town_chest (shown, 950); town_chest_2 hidden again (fire_sale_fix), 950
+quit

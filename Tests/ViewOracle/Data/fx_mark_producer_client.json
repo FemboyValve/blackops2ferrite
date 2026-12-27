@@ -1,0 +1,4537 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "routines": [
+    "00815a00",
+    "008158b0",
+    "004c4730"
+  ],
+  "instructionPatches": [],
+  "observations": [
+    {
+      "address": "008158b0",
+      "readOnly": true
+    }
+  ],
+  "initializedGlobals": [
+    {
+      "target": "02a0fbf0",
+      "source": "00c82b50",
+      "bytes": 16
+    }
+  ],
+  "receiverGate": "actual noMarks=true",
+  "cases": [
+    {
+      "seed": 0,
+      "base": [
+        2153791520,
+        0.125,
+        -0.375,
+        4.0,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805824,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 3192618903,
+        "color": 3466290995,
+        "radiusBits": 1086265902,
+        "entity": 23,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 17,
+      "base": [
+        2153791521,
+        0.125,
+        -0.375,
+        4.0625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805823,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.15625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1060434093,
+        "color": 2338866467,
+        "radiusBits": 1084690368,
+        "entity": 24,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 34,
+      "base": [
+        2153791522,
+        0.125,
+        -0.375,
+        4.125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805822,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        0.1875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1059347906,
+        "color": 3483134003,
+        "radiusBits": 1088405849,
+        "entity": 25,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 51,
+      "base": [
+        2153791523,
+        0.125,
+        -0.375,
+        4.1875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805821,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        0.21875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1043744406,
+        "color": 3314836273,
+        "radiusBits": 1084036294,
+        "entity": 26,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 68,
+      "base": [
+        2153791524,
+        0.125,
+        -0.375,
+        4.25,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805820,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        0.25,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1055116198,
+        "color": 3886969911,
+        "radiusBits": 1088563094,
+        "entity": 27,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 85,
+      "base": [
+        2153791525,
+        0.125,
+        -0.375,
+        4.3125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805819,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        0.28125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1049355520,
+        "color": 3684986164,
+        "radiusBits": 1087461308,
+        "entity": 28,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 102,
+      "base": [
+        2153791526,
+        0.125,
+        -0.375,
+        4.375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805818,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.3125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1062310849,
+        "color": 2793231148,
+        "radiusBits": 1086025958,
+        "entity": 29,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 119,
+      "base": [
+        2153791527,
+        0.125,
+        -0.375,
+        4.4375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805817,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.34375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1060617075,
+        "color": 3802820917,
+        "radiusBits": 1084697921,
+        "entity": 30,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 136,
+      "base": [
+        2153791528,
+        0.125,
+        -0.375,
+        4.5,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805816,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        0.375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1059229402,
+        "color": 3449448241,
+        "radiusBits": 1084845149,
+        "entity": 31,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 153,
+      "base": [
+        2153791529,
+        0.125,
+        -0.375,
+        4.5625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805815,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        0.40625,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1061297207,
+        "color": 2709082156,
+        "radiusBits": 1089432424,
+        "entity": 32,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 170,
+      "base": [
+        2153791530,
+        0.125,
+        -0.375,
+        4.625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805814,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        0.4375,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1065416769,
+        "color": 3600902962,
+        "radiusBits": 1088606446,
+        "entity": 33,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 187,
+      "base": [
+        2153791531,
+        0.125,
+        -0.375,
+        4.6875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805813,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        0.46875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1067168326,
+        "color": 2237940267,
+        "radiusBits": 1089404800,
+        "entity": 34,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 204,
+      "base": [
+        2153791532,
+        0.125,
+        -0.375,
+        4.75,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805812,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.5,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1059111478,
+        "color": 2456701229,
+        "radiusBits": 1087786906,
+        "entity": 35,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 221,
+      "base": [
+        2153791533,
+        0.125,
+        -0.375,
+        4.8125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805811,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.53125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1049895978,
+        "color": 2742768174,
+        "radiusBits": 1089342237,
+        "entity": 36,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 238,
+      "base": [
+        2153791534,
+        0.125,
+        -0.375,
+        4.875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805810,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        0.5625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1062514865,
+        "color": 3146538287,
+        "radiusBits": 1084051360,
+        "entity": 37,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 255,
+      "base": [
+        2153791535,
+        0.125,
+        -0.375,
+        4.9375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805809,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        0.59375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1063024615,
+        "color": 3718672176,
+        "radiusBits": 1089659167,
+        "entity": 38,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 272,
+      "base": [
+        2153791536,
+        0.125,
+        -0.375,
+        5.0,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805808,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        0.625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1062819057,
+        "color": 2978306352,
+        "radiusBits": 1087462038,
+        "entity": 39,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 289,
+      "base": [
+        2153791537,
+        0.125,
+        -0.375,
+        5.0625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805807,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        0.65625,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1058362312,
+        "color": 3903747119,
+        "radiusBits": 1089821472,
+        "entity": 40,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 306,
+      "base": [
+        2153791538,
+        0.125,
+        -0.375,
+        5.125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805806,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.6875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1067319274,
+        "color": 2490321457,
+        "radiusBits": 1087793005,
+        "entity": 41,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 323,
+      "base": [
+        2153791539,
+        0.125,
+        -0.375,
+        5.1875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805805,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.71875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1060949641,
+        "color": 2507164209,
+        "radiusBits": 1085038016,
+        "entity": 42,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 340,
+      "base": [
+        2153791540,
+        0.125,
+        -0.375,
+        5.25,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805804,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        0.75,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1061101553,
+        "color": 2944620337,
+        "radiusBits": 1086736604,
+        "entity": 43,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 357,
+      "base": [
+        2153791541,
+        0.125,
+        -0.375,
+        5.3125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805803,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        0.78125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1070284143,
+        "color": 3533596974,
+        "radiusBits": 1085039450,
+        "entity": 44,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 374,
+      "base": [
+        2153791542,
+        0.125,
+        -0.375,
+        5.375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805802,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        0.8125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1068714295,
+        "color": 2911000113,
+        "radiusBits": 1089809758,
+        "entity": 45,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 391,
+      "base": [
+        2153791543,
+        0.125,
+        -0.375,
+        5.4375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805801,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        0.84375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1066835540,
+        "color": 2574470452,
+        "radiusBits": 1090755379,
+        "entity": 46,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 408,
+      "base": [
+        2153791544,
+        0.125,
+        -0.375,
+        5.5,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805800,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1068647070,
+        "color": 2843694130,
+        "radiusBits": 1090411715,
+        "entity": 47,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 425,
+      "base": [
+        2153791545,
+        0.125,
+        -0.375,
+        5.5625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805799,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        0.90625,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1067545616,
+        "color": 2254717752,
+        "radiusBits": 1090226810,
+        "entity": 48,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 442,
+      "base": [
+        2153791546,
+        0.125,
+        -0.375,
+        5.625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805798,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        0.9375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1067579074,
+        "color": 3718672171,
+        "radiusBits": 1089892908,
+        "entity": 49,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 459,
+      "base": [
+        2153791547,
+        0.125,
+        -0.375,
+        5.6875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805797,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        0.96875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1070302097,
+        "color": 2927777586,
+        "radiusBits": 1086823772,
+        "entity": 50,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 476,
+      "base": [
+        2153791548,
+        0.125,
+        -0.375,
+        5.75,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805796,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        1.0,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1065940043,
+        "color": 3079232305,
+        "radiusBits": 1089673491,
+        "entity": 51,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 14,
+      "base": [
+        2153791549,
+        0.125,
+        -0.375,
+        5.8125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805795,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        1.03125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1070255511,
+        "color": 2237940283,
+        "radiusBits": 1086510954,
+        "entity": 52,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 31,
+      "base": [
+        2153791550,
+        0.125,
+        -0.375,
+        5.875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805794,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.0625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1068848553,
+        "color": 2423015482,
+        "radiusBits": 1090014222,
+        "entity": 53,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 48,
+      "base": [
+        2153791551,
+        0.125,
+        -0.375,
+        5.9375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805793,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.09375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1068471636,
+        "color": 4173036578,
+        "radiusBits": 1089659197,
+        "entity": 54,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 65,
+      "base": [
+        2153791552,
+        0.125,
+        -0.375,
+        6.0,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805792,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        1.125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1072206134,
+        "color": 3213844272,
+        "radiusBits": 1090985234,
+        "entity": 55,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 82,
+      "base": [
+        2153791553,
+        0.125,
+        -0.375,
+        6.0625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805791,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        1.15625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1070179063,
+        "color": 2692239416,
+        "radiusBits": 1090744239,
+        "entity": 56,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 99,
+      "base": [
+        2153791554,
+        0.125,
+        -0.375,
+        6.125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805790,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        1.1875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1066885928,
+        "color": 3079232306,
+        "radiusBits": 1088498716,
+        "entity": 57,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 116,
+      "base": [
+        2153791555,
+        0.125,
+        -0.375,
+        6.1875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805789,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        1.21875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1069008284,
+        "color": 3499911210,
+        "radiusBits": 1091067753,
+        "entity": 58,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 133,
+      "base": [
+        2153791556,
+        0.125,
+        -0.375,
+        6.25,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805788,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.25,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1073402898,
+        "color": 3584059945,
+        "radiusBits": 1090614778,
+        "entity": 59,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 150,
+      "base": [
+        2153791557,
+        0.125,
+        -0.375,
+        6.3125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805787,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.28125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1069755410,
+        "color": 3297993262,
+        "radiusBits": 1088631839,
+        "entity": 60,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 167,
+      "base": [
+        2153791558,
+        0.125,
+        -0.375,
+        6.375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805786,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        1.3125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1073975310,
+        "color": 2355709505,
+        "radiusBits": 1090966577,
+        "entity": 61,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 184,
+      "base": [
+        2153791559,
+        0.125,
+        -0.375,
+        6.4375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805785,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        1.34375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1067696429,
+        "color": 3365299244,
+        "radiusBits": 1087536926,
+        "entity": 62,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 201,
+      "base": [
+        2153791560,
+        0.125,
+        -0.375,
+        6.5,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805784,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        1.375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1072530467,
+        "color": 2877314359,
+        "radiusBits": 1088298905,
+        "entity": 63,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 218,
+      "base": [
+        2153791561,
+        0.125,
+        -0.375,
+        6.5625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805783,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        1.40625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1068005484,
+        "color": 3365299244,
+        "radiusBits": 1089274835,
+        "entity": 64,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 235,
+      "base": [
+        2153791562,
+        0.125,
+        -0.375,
+        6.625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805782,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.4375,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1070511174,
+        "color": 3096075315,
+        "radiusBits": 1090544511,
+        "entity": 65,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 252,
+      "base": [
+        2153791563,
+        0.125,
+        -0.375,
+        6.6875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805781,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.46875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1073981462,
+        "color": 2540850240,
+        "radiusBits": 1091465486,
+        "entity": 66,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 269,
+      "base": [
+        2153791564,
+        0.125,
+        -0.375,
+        6.75,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805780,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        1.5,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1074358794,
+        "color": 4021581850,
+        "radiusBits": 1090359692,
+        "entity": 67,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 286,
+      "base": [
+        2153791565,
+        0.125,
+        -0.375,
+        6.8125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805779,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        1.53125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1070958880,
+        "color": 2759545404,
+        "radiusBits": 1091858672,
+        "entity": 68,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 303,
+      "base": [
+        2153791566,
+        0.125,
+        -0.375,
+        6.875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805778,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        1.5625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1072095920,
+        "color": 2507164227,
+        "radiusBits": 1089168157,
+        "entity": 69,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 320,
+      "base": [
+        2153791567,
+        0.125,
+        -0.375,
+        6.9375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805777,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        1.59375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1072225616,
+        "color": 3466290984,
+        "radiusBits": 1089350345,
+        "entity": 70,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 337,
+      "base": [
+        2153791568,
+        0.125,
+        -0.375,
+        7.0,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805776,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1069812718,
+        "color": 2860471610,
+        "radiusBits": 1090642545,
+        "entity": 71,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 354,
+      "base": [
+        2153791569,
+        0.125,
+        -0.375,
+        7.0625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805775,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.65625,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1074433805,
+        "color": 2322023755,
+        "radiusBits": 1091591670,
+        "entity": 72,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 371,
+      "base": [
+        2153791570,
+        0.125,
+        -0.375,
+        7.125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805774,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        1.6875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1071808442,
+        "color": 2322023756,
+        "radiusBits": 1090723022,
+        "entity": 73,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 388,
+      "base": [
+        2153791571,
+        0.125,
+        -0.375,
+        7.1875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805773,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        1.71875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1072207213,
+        "color": 2170634321,
+        "radiusBits": 1090098237,
+        "entity": 74,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 405,
+      "base": [
+        2153791572,
+        0.125,
+        -0.375,
+        7.25,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805772,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        1.75,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1073254454,
+        "color": 3836441115,
+        "radiusBits": 1090750305,
+        "entity": 75,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 422,
+      "base": [
+        2153791573,
+        0.125,
+        -0.375,
+        7.3125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805771,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        1.78125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1073925519,
+        "color": 3651366176,
+        "radiusBits": 1089402302,
+        "entity": 76,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 439,
+      "base": [
+        2153791574,
+        0.125,
+        -0.375,
+        7.375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805770,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.8125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1074408981,
+        "color": 3112918323,
+        "radiusBits": 1092183878,
+        "entity": 77,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 456,
+      "base": [
+        2153791575,
+        0.125,
+        -0.375,
+        7.4375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805769,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        1.84375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1073559186,
+        "color": 3062455093,
+        "radiusBits": 1091073913,
+        "entity": 78,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 473,
+      "base": [
+        2153791576,
+        0.125,
+        -0.375,
+        7.5,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805768,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        1.875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1074113549,
+        "color": 2170568791,
+        "radiusBits": 1091357287,
+        "entity": 79,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 11,
+      "base": [
+        2153791577,
+        0.125,
+        -0.375,
+        7.5625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805767,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        1.90625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1074668102,
+        "color": 2608090439,
+        "radiusBits": 1089879736,
+        "entity": 80,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 28,
+      "base": [
+        2153791578,
+        0.125,
+        -0.375,
+        7.625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805766,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        1.9375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1075337841,
+        "color": 3954275858,
+        "radiusBits": 1090522774,
+        "entity": 81,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 45,
+      "base": [
+        2153791579,
+        0.125,
+        -0.375,
+        7.6875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805765,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        1.96875,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1076964102,
+        "color": 4223499783,
+        "radiusBits": 1093173275,
+        "entity": 82,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 62,
+      "base": [
+        2153791580,
+        0.125,
+        -0.375,
+        7.75,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805764,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.0,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1072535354,
+        "color": 2826851392,
+        "radiusBits": 1091828229,
+        "entity": 83,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 79,
+      "base": [
+        2153791581,
+        0.125,
+        -0.375,
+        7.8125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805763,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.03125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1075899623,
+        "color": 4139350792,
+        "radiusBits": 1091118293,
+        "entity": 84,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 96,
+      "base": [
+        2153791582,
+        0.125,
+        -0.375,
+        7.875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805762,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        2.0625,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1076874456,
+        "color": 2355709524,
+        "radiusBits": 1091758784,
+        "entity": 85,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 113,
+      "base": [
+        2153791583,
+        0.125,
+        -0.375,
+        7.9375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805761,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        2.09375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1074650656,
+        "color": 3870126866,
+        "radiusBits": 1092451283,
+        "entity": 86,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 130,
+      "base": [
+        2153791584,
+        0.125,
+        -0.375,
+        8.0,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805760,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        2.125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1072583523,
+        "color": 4139350790,
+        "radiusBits": 1092632098,
+        "entity": 87,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 147,
+      "base": [
+        2153791585,
+        0.125,
+        -0.375,
+        8.0625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805759,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        2.15625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1076339066,
+        "color": 3449448129,
+        "radiusBits": 1092271140,
+        "entity": 88,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 164,
+      "base": [
+        2153791586,
+        0.125,
+        -0.375,
+        8.125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805758,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.1875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1076211034,
+        "color": 2170634339,
+        "radiusBits": 1090963581,
+        "entity": 89,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 181,
+      "base": [
+        2153791587,
+        0.125,
+        -0.375,
+        8.1875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805757,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.21875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1074129906,
+        "color": 2911000217,
+        "radiusBits": 1092514551,
+        "entity": 90,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 198,
+      "base": [
+        2153791588,
+        0.125,
+        -0.375,
+        8.25,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805756,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        2.25,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1075513537,
+        "color": 3365364923,
+        "radiusBits": 1091860517,
+        "entity": 91,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 215,
+      "base": [
+        2153791589,
+        0.125,
+        -0.375,
+        8.3125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805755,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        2.28125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1074028415,
+        "color": 3197001390,
+        "radiusBits": 1092644636,
+        "entity": 92,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 232,
+      "base": [
+        2153791590,
+        0.125,
+        -0.375,
+        8.375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805754,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        2.3125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1075135836,
+        "color": 2507164286,
+        "radiusBits": 1092300966,
+        "entity": 93,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 249,
+      "base": [
+        2153791591,
+        0.125,
+        -0.375,
+        8.4375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805753,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        2.34375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1075333522,
+        "color": 3398984892,
+        "radiusBits": 1091569451,
+        "entity": 94,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 266,
+      "base": [
+        2153791592,
+        0.125,
+        -0.375,
+        8.5,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805752,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.375,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1076889278,
+        "color": 2473544062,
+        "radiusBits": 1093800119,
+        "entity": 95,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 283,
+      "base": [
+        2153791593,
+        0.125,
+        -0.375,
+        8.5625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805751,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.40625,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1076680405,
+        "color": 3314836150,
+        "radiusBits": 1092015291,
+        "entity": 96,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 300,
+      "base": [
+        2153791594,
+        0.125,
+        -0.375,
+        8.625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805750,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        2.4375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1077081192,
+        "color": 4021581796,
+        "radiusBits": 1091709013,
+        "entity": 97,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 317,
+      "base": [
+        2153791595,
+        0.125,
+        -0.375,
+        8.6875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805749,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        2.46875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1077247256,
+        "color": 3954210271,
+        "radiusBits": 1093173410,
+        "entity": 98,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 334,
+      "base": [
+        2153791596,
+        0.125,
+        -0.375,
+        8.75,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805748,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        2.5,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1077946029,
+        "color": 3213844399,
+        "radiusBits": 1092348314,
+        "entity": 99,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 351,
+      "base": [
+        2153791597,
+        0.125,
+        -0.375,
+        8.8125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805747,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        2.53125,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1075922600,
+        "color": 2810008470,
+        "radiusBits": 1091627986,
+        "entity": 100,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 368,
+      "base": [
+        2153791598,
+        0.125,
+        -0.375,
+        8.875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805746,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.5625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1077151573,
+        "color": 2894157468,
+        "radiusBits": 1091684902,
+        "entity": 101,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 385,
+      "base": [
+        2153791599,
+        0.125,
+        -0.375,
+        8.9375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805745,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.59375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1076803623,
+        "color": 4055202019,
+        "radiusBits": 1091549239,
+        "entity": 102,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 402,
+      "base": [
+        2153791600,
+        0.125,
+        -0.375,
+        9.0,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805744,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        2.625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1078351768,
+        "color": 2624933516,
+        "radiusBits": 1094052558,
+        "entity": 103,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 419,
+      "base": [
+        2153791601,
+        0.125,
+        -0.375,
+        9.0625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805743,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        2.65625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1076993992,
+        "color": 2793231255,
+        "radiusBits": 1093860146,
+        "entity": 104,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 436,
+      "base": [
+        2153791602,
+        0.125,
+        -0.375,
+        9.125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805742,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        2.6875,
+        0.75
+      ],
+      "expected": {
+        "world": 4097,
+        "model": 4096,
+        "rotationBits": 1078095074,
+        "color": 3651366089,
+        "radiusBits": 1093130956,
+        "entity": 105,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 453,
+      "base": [
+        2153791603,
+        0.125,
+        -0.375,
+        9.1875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805741,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        2.71875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1079453530,
+        "color": 4257119979,
+        "radiusBits": 1093117048,
+        "entity": 106,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 470,
+      "base": [
+        2153791604,
+        0.125,
+        -0.375,
+        9.25,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805740,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.75,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1079146678,
+        "color": 2944685985,
+        "radiusBits": 1091860493,
+        "entity": 107,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 8,
+      "base": [
+        2153791605,
+        0.125,
+        -0.375,
+        9.3125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805739,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.78125,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1079337801,
+        "color": 4105730529,
+        "radiusBits": 1092576443,
+        "entity": 108,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 25,
+      "base": [
+        2153791606,
+        0.125,
+        -0.375,
+        9.375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805738,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        2.8125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1077396630,
+        "color": 3668208840,
+        "radiusBits": 1094633195,
+        "entity": 109,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 42,
+      "base": [
+        2153791607,
+        0.125,
+        -0.375,
+        9.4375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805737,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        2.84375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1078138631,
+        "color": 2574470285,
+        "radiusBits": 1095097461,
+        "entity": 110,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 59,
+      "base": [
+        2153791608,
+        0.125,
+        -0.375,
+        9.5,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805736,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        2.875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1076979762,
+        "color": 3617745861,
+        "radiusBits": 1093083362,
+        "entity": 111,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 76,
+      "base": [
+        2153791609,
+        0.125,
+        -0.375,
+        9.5625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805735,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        2.90625,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1080851503,
+        "color": 4273962726,
+        "radiusBits": 1095104178,
+        "entity": 112,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 93,
+      "base": [
+        2153791610,
+        0.125,
+        -0.375,
+        9.625,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805734,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        0,
+        0
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.9375,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1077534074,
+        "color": 2524007309,
+        "radiusBits": 1092531978,
+        "entity": 113,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 110,
+      "base": [
+        2153791611,
+        0.125,
+        -0.375,
+        9.6875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805733,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        1,
+        1
+      ],
+      "alphaFade": 0,
+      "initialRotation": [
+        2.96875,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1079248880,
+        "color": 3853284047,
+        "radiusBits": 1094832228,
+        "entity": 114,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 127,
+      "base": [
+        2153791612,
+        0.125,
+        -0.375,
+        9.75,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805732,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        2,
+        17
+      ],
+      "alphaFade": 2,
+      "initialRotation": [
+        3.0,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1079243250,
+        "color": 3819598285,
+        "radiusBits": 1095278395,
+        "entity": 115,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 144,
+      "base": [
+        2153791613,
+        0.125,
+        -0.375,
+        9.8125,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805731,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        0
+      ],
+      "alphaFade": 100,
+      "initialRotation": [
+        3.03125,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1078261256,
+        "color": 2641776276,
+        "radiusBits": 1094346368,
+        "entity": 116,
+        "fade": [
+          500,
+          400
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 161,
+      "base": [
+        2153791614,
+        0.125,
+        -0.375,
+        9.875,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805730,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        200
+      ],
+      "alphaFade": 500,
+      "initialRotation": [
+        3.0625,
+        0.75
+      ],
+      "expected": {
+        "world": 4099,
+        "model": 4098,
+        "rotationBits": 1077749395,
+        "color": 3651431620,
+        "radiusBits": 1092523086,
+        "entity": 117,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": false,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    },
+    {
+      "seed": 178,
+      "base": [
+        2153791615,
+        0.125,
+        -0.375,
+        9.9375,
+        7,
+        1
+      ],
+      "alternate": [
+        4290805729,
+        0.75,
+        0.5,
+        3,
+        5,
+        2
+      ],
+      "life": [
+        500,
+        900
+      ],
+      "alphaFade": 999,
+      "initialRotation": [
+        3.09375,
+        0.75
+      ],
+      "expected": {
+        "world": 4101,
+        "model": 4100,
+        "rotationBits": 1078865903,
+        "color": 4055202006,
+        "radiusBits": 1093668992,
+        "entity": 118,
+        "fade": [
+          0,
+          0
+        ],
+        "viewmodel": true,
+        "origin": [
+          1088421888,
+          1090519040,
+          1091567616
+        ],
+        "localClient": 0
+      }
+    }
+  ]
+}

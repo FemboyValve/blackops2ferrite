@@ -1,0 +1,53 @@
+# Focused retail differential harnesses. Included by managed/projects.buildscript,
+# so root and standalone managed solutions share these authoritative definitions.
+# Keep the original explicit source subsets; never compile the whole game here.
+[project:BotGoalsTests]
+language = C#
+type = exe
+target_framework = net11.0
+nullable = enable
+implicit_usings = enable
+sources = BotOracle/Program.cs, ../Source/BlackOps2CSharp/Server/T6BotGoals.cs
+runtime_dependencies = BotGoalsReplay|BotOracle/replay.json|replay.json|true
+[config:Debug|x64]
+outdir = BotOracle/bin/Debug
+[config:Release|x64]
+outdir = BotOracle/bin/Release
+
+[project:BotClassTests]
+language = C#
+type = exe
+target_framework = net11.0
+nullable = enable
+implicit_usings = enable
+sources = BotOracle/Class/ClassProgram.cs, ../Source/BlackOps2CSharp/Server/GBotClassLoadout.cs
+runtime_dependencies = BotClassReplay|BotOracle/Class/replay.json|replay.json|true
+[config:Debug|x64]
+outdir = BotOracle/Class/bin/Debug
+[config:Release|x64]
+outdir = BotOracle/Class/bin/Release
+
+[project:WeaponTests]
+language = C#
+type = exe
+target_framework = net11.0
+nullable = enable
+implicit_usings = enable
+sources = BotOracle/Weapon/WeaponProgram.cs, ../Source/BlackOps2CSharp/Server/GBotWeaponSelection.cs
+runtime_dependencies = BotWeaponReplay|BotOracle/Weapon/replay.json|replay.json|true
+[config:Debug|x64]
+outdir = BotOracle/Weapon/bin/Debug
+[config:Release|x64]
+outdir = BotOracle/Weapon/bin/Release
+
+[project:GjkTests]
+language = C#
+type = exe
+target_framework = net11.0
+nullable = enable
+implicit_usings = enable
+sources = GjkTests/*.cs, ../Source/BlackOps2CSharp/T6Sse2Atan2.cs, ../Source/BlackOps2CSharp/T6Gjk*.cs, ../Source/BlackOps2CSharp/T6Walkability.cs, ../Source/BlackOps2CSharp/T6ClipMap.cs, ../Source/BlackOps2CSharp/T6ColGeom.cs, ../Source/BlackOps2CSharp/T6Trace.cs
+[config:Debug|x64]
+outdir = ../Binaries/GjkTests
+[config:Release|x64]
+outdir = ../Binaries/GjkTests

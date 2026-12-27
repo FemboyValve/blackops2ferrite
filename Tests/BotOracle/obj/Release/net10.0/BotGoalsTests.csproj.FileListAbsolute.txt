@@ -1,0 +1,16 @@
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\bin\Release\net10.0\replay.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\bin\Release\net10.0\BotGoalsTests.exe
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\bin\Release\net10.0\BotGoalsTests.deps.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\bin\Release\net10.0\BotGoalsTests.runtimeconfig.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\bin\Release\net10.0\BotGoalsTests.dll
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\bin\Release\net10.0\BotGoalsTests.pdb
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.GeneratedMSBuildEditorConfig.editorconfig
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.AssemblyInfoInputs.cache
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.AssemblyInfo.cs
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.csproj.CoreCompileInputs.cache
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.sourcelink.json
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.dll
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\refint\BotGoalsTests.dll
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.pdb
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\BotGoalsTests.genruntimeconfig.cache
+E:\OpenStrike\projects\BlackOps2CSharp\Tests\BotOracle\obj\Release\net10.0\ref\BotGoalsTests.dll

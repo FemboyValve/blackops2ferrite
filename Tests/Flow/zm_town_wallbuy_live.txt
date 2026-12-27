@@ -1,0 +1,70 @@
+# Live (T6_UI_SCRIPT): MP front end -> ZOMBIES -> System Link TranZit TOWN / SURVIVAL -> START MATCH -> walk to the Olympia wall
+# buy (the live spawn is 1262 -474; then the legs of zm_town_wallbuy's pathnode route after the bus-depot lava at 1472 -399,
+# which the live host, having no Route, must not cross) -> look at it -> the client draws the cursor
+# hint (until drawtext) -> stand there for the screenshot -> END GAME -> Zombies front end.
+until text SYSTEM LINK 180000
+click ZOMBIES
+until text YES 30000
+click YES
+until text SYSTEM LINK 180000
+frames 30
+click SYSTEM LINK
+until text CREATE GAME 15000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 15000
+click OK
+frames 30
+until text TOWN / SURVIVAL 15000
+log live start match
+click START MATCH
+until state 10 900000
+log live in game
+frames 200
+until probe score 500 15000
+pos
+goto 1424 -592 20 20000
+pos
+goto 1472 -704 20 20000
+pos
+goto 1496 -936 20 20000
+pos
+goto 1568 -1015 20 20000
+pos
+goto 1491 -1110 20 20000
+pos
+goto 1420 -1112 20 20000
+pos
+goto 1194 -1216 20 20000
+pos
+goto 1092 -1231 20 20000
+pos
+goto 1068 -1215 24 20000
+pos
+face 1073.4 -1245 5
+frames 10
+pos
+until probe cursorhint 1 15000
+until drawtext Olympia 15000
+log live hint drawn
+frames 3000
+until drawtext Olympia 15000
+log live hint still drawn
+key ESCAPE
+until text END GAME 15000
+click END GAME
+until text End Game? 15000
+click Yes
+until state 0 900000
+log live match left
+until text SYSTEM LINK 180000
+log live back on the Zombies front end

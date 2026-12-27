@@ -1,0 +1,268 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "hooks": [],
+  "patches": [],
+  "serverVmUntouched": true,
+  "cases": [
+    {
+      "number": 0,
+      "returnType": 0
+    },
+    {
+      "number": 29,
+      "returnType": 0
+    },
+    {
+      "number": 58,
+      "returnType": 0
+    },
+    {
+      "number": 87,
+      "returnType": 0
+    },
+    {
+      "number": 116,
+      "returnType": 0
+    },
+    {
+      "number": 145,
+      "returnType": 0
+    },
+    {
+      "number": 174,
+      "returnType": 0
+    },
+    {
+      "number": 203,
+      "returnType": 0
+    },
+    {
+      "number": 232,
+      "returnType": 0
+    },
+    {
+      "number": 261,
+      "returnType": 0
+    },
+    {
+      "number": 290,
+      "returnType": 0
+    },
+    {
+      "number": 319,
+      "returnType": 0
+    },
+    {
+      "number": 348,
+      "returnType": 0
+    },
+    {
+      "number": 377,
+      "returnType": 0
+    },
+    {
+      "number": 406,
+      "returnType": 0
+    },
+    {
+      "number": 435,
+      "returnType": 0
+    },
+    {
+      "number": 464,
+      "returnType": 0
+    },
+    {
+      "number": 493,
+      "returnType": 0
+    },
+    {
+      "number": 522,
+      "returnType": 0
+    },
+    {
+      "number": 551,
+      "returnType": 0
+    },
+    {
+      "number": 580,
+      "returnType": 0
+    },
+    {
+      "number": 609,
+      "returnType": 0
+    },
+    {
+      "number": 638,
+      "returnType": 0
+    },
+    {
+      "number": 667,
+      "returnType": 0
+    },
+    {
+      "number": 696,
+      "returnType": 0
+    },
+    {
+      "number": 725,
+      "returnType": 0
+    },
+    {
+      "number": 754,
+      "returnType": 0
+    },
+    {
+      "number": 783,
+      "returnType": 0
+    },
+    {
+      "number": 812,
+      "returnType": 0
+    },
+    {
+      "number": 841,
+      "returnType": 0
+    },
+    {
+      "number": 870,
+      "returnType": 0
+    },
+    {
+      "number": 899,
+      "returnType": 0
+    },
+    {
+      "number": 928,
+      "returnType": 0
+    },
+    {
+      "number": 957,
+      "returnType": 0
+    },
+    {
+      "number": 986,
+      "returnType": 0
+    },
+    {
+      "number": 1015,
+      "returnType": 0
+    },
+    {
+      "number": 1044,
+      "returnType": 0
+    },
+    {
+      "number": 1073,
+      "returnType": 0
+    },
+    {
+      "number": 1102,
+      "returnType": 0
+    },
+    {
+      "number": 1131,
+      "returnType": 0
+    },
+    {
+      "number": 1160,
+      "returnType": 0
+    },
+    {
+      "number": 1189,
+      "returnType": 0
+    },
+    {
+      "number": 1218,
+      "returnType": 0
+    },
+    {
+      "number": 1247,
+      "returnType": 0
+    },
+    {
+      "number": 1276,
+      "returnType": 0
+    },
+    {
+      "number": 1305,
+      "returnType": 0
+    },
+    {
+      "number": 1334,
+      "returnType": 0
+    },
+    {
+      "number": 1363,
+      "returnType": 0
+    },
+    {
+      "number": 1392,
+      "returnType": 0
+    },
+    {
+      "number": 1421,
+      "returnType": 0
+    },
+    {
+      "number": 1450,
+      "returnType": 0
+    },
+    {
+      "number": 1479,
+      "returnType": 0
+    },
+    {
+      "number": 1508,
+      "returnType": 0
+    },
+    {
+      "number": 1537,
+      "returnType": 0
+    },
+    {
+      "number": 1566,
+      "returnType": 0
+    },
+    {
+      "number": 1595,
+      "returnType": 0
+    },
+    {
+      "number": 1624,
+      "returnType": 0
+    },
+    {
+      "number": 1653,
+      "returnType": 0
+    },
+    {
+      "number": 1682,
+      "returnType": 0
+    },
+    {
+      "number": 1711,
+      "returnType": 0
+    },
+    {
+      "number": 1740,
+      "returnType": 0
+    },
+    {
+      "number": 1769,
+      "returnType": 0
+    },
+    {
+      "number": 1023,
+      "returnType": 0
+    },
+    {
+      "number": 1024,
+      "returnType": 0
+    },
+    {
+      "number": 1791,
+      "returnType": 0
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "0.1",
+    "FriendlyName": "Online Steam",
+    "Description": "The STEAM online platform for the engine's online services (identity, auth tickets, lobbies, P2P connections, rich presence, friends) over the Steamworks SDK, loaded at runtime.",
+    "Category": "Online",
+    "Modules": [{ "Name": "OnlineSteam", "Type": "Runtime", "LoadingPhase": "PreDefault", "Scope": "Process" }],
+    "CanContainContent": false,
+    "EnabledByDefault": true,
+    "SettingsSchema": {
+        "Pages": [
+            {
+                "Id": "steam",
+                "Title": "Steam",
+                "Summary": "Steamworks settings of the STEAM online platform.",
+                "Scope": "Project",
+                "Settings": [
+                    {
+                        "Id": "AppId",
+                        "Label": "App id",
+                        "Summary": "The Steam app id the game runs as when Settings.AppIds is not set. 480 is Valve's shared test app (Spacewar): no store page, no stats, lobbies are shared with every other 480 developer.",
+                        "Keywords": ["steam", "app", "appid", "480"],
+                        "Type": "Int",
+                        "Default": 480,
+                        "Min": 1,
+                        "Max": 2147483647
+                    },
+                    {
+                        "Id": "ProductArgument",
+                        "Label": "Product launch argument",
+                        "Summary": "Name of the launch argument that selects the product (--product=multiplayer). Used with the per-product app ids in the project file: Settings.AppIds is an object of product name to app id, for example {\"multiplayer\": 202990, \"zombies\": 212910} (an optional Settings.ProductAliases object maps short names to products). With AppIds set and no product on the command line Steam is not initialised at all: the game chooses its product, then starts again with the argument. Steam starts once per process.",
+                        "Keywords": ["steam", "product", "app ids", "launch argument"],
+                        "Type": "String",
+                        "Default": "product"
+                    },
+                    {
+                        "Id": "GameServerPort",
+                        "Label": "Game server port",
+                        "Summary": "Game port a dedicated server reports to Steam (informational with Steam networking sockets).",
+                        "Keywords": ["steam", "server", "port"],
+                        "Type": "Int",
+                        "Default": 27015,
+                        "Min": 0,
+                        "Max": 65535
+                    },
+                    {
+                        "Id": "QueryPort",
+                        "Label": "Query port",
+                        "Summary": "Query port a dedicated server reports to Steam.",
+                        "Keywords": ["steam", "server", "query", "port"],
+                        "Type": "Int",
+                        "Default": 27016,
+                        "Min": 0,
+                        "Max": 65535
+                    },
+                    {
+                        "Id": "RelayNetworkAccess",
+                        "Label": "Relay network access",
+                        "Summary": "Start the Steam Datagram Relay probes at startup so peer to peer connections and ping estimates are ready early.",
+                        "Keywords": ["steam", "relay", "p2p", "ping"],
+                        "Type": "Bool",
+                        "Default": true
+                    },
+                    {
+                        "Id": "RestartIfNotLaunchedBySteam",
+                        "Label": "Relaunch through Steam",
+                        "Summary": "Exit and let the Steam client start the game when it was not launched by Steam. Never applied to app 480.",
+                        "Keywords": ["steam", "restart", "launch", "drm"],
+                        "Type": "Bool",
+                        "Default": false
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -2,6 +2,8 @@
 
 A C# port/inspection project built on [Ferrite Engine](https://store.steampowered.com/app/5459120/Ferrite_Engine/). It loads the user's own retail Black Ops II (T6) PC content; no retail assets are included.
 
+Get Ferrite Engine on Steam: https://store.steampowered.com/app/5459120/Ferrite_Engine/
+
 ## Prerequisites
 
 - An unmodified retail Black Ops II PC install. It is found through the `T6_GAME_DIR` environment variable, then `main/GameDirectory.txt`, then a `GameDirectory.txt` beside `main/`.

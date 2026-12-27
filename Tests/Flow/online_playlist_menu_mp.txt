@@ -1,0 +1,43 @@
+# Public Match button -> playlist selection (the owner's interactive bug: the click showed nothing; the log was silent because a client frame trap
+# (rpnFunctions[93] "AcceptingInvite") was reported once and then repeated every frame without a line). Unlike online_findmatch_mp.txt this flow CLICKS the
+# button instead of running xstartprivateparty / xstartpartyhost itself.
+# Run (the main session builds first): BlackOps2CSharp flow <install> Tests/Flow/online_playlist_menu_mp.txt --product=mp --fake-online=hub:alice --trap-report
+# Expected: after the click the menu lists the authored playlist categories / playlists of main/playlists_mp.info (CORE, OBJECTIVE, TEAM DEATHMATCH ... at the
+# category or playlist level) and the log has no "T6 client: ... raised HksTrapException" line. The dump lines show which level the Lua opened first.
+until text SYSTEM LINK 240000
+log online_playlist_menu_mp: front end is up
+frames 120
+until notext NOTICE 5000
+click ONLINE
+frames 120
+until text PUBLIC MATCH 60000
+log online_playlist_menu_mp: the online main menu is up, clicking PUBLIC MATCH
+# Baseline: the dump below lists every text on the online main menu; the playlist texts must NOT be there yet (a match here would make the later assertion vacuous).
+dump
+until notext CORE 3000
+until notext OBJECTIVE 3000
+until notext TEAM DEATHMATCH 3000
+click PUBLIC MATCH
+# PUBLIC MATCH opens the retail public lobby (FIND MATCH, CREATE A CLASS, SCORESTREAKS ...); FIND MATCH there opens the playlist selection.
+# Note: 'until text' matches substrings (CORE would match SCORESTREAKS), so the assertions use playlist names.
+until text FIND MATCH 20000
+until notext DOMINATION 3000
+click FIND MATCH
+frames 120
+dump
+# The popup lists the categories whose filter is the lobby's (playermatch): CORE | OBJECTIVE | MAP PACKS | HARDCORE. CORE#1 is the button
+# (the first exact match in draw order; the category's description title 'Core' is a later exact match). Opening it lists its playlists.
+until text MAP PACKS 20000
+click CORE#1
+frames 60
+dump
+until text TEAM DEATHMATCH 20000
+until text DOMINATION 5000
+log online_playlist_menu_mp: the playlist selection is showing
+dump
+frames 30
+key ESCAPE
+frames 60
+until text PUBLIC MATCH 10000
+log online_playlist_menu_mp: back on the online main menu
+quit

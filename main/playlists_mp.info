@@ -1,0 +1,303 @@
+// OpenStrike project playlists for the multiplayer front end (NOT RETAIL: authored for this project; the retail
+// playlists came from Demonware storage and are not reproduced). Grammar: the Playlist_ParsePlaylists reader in
+// Plugins/T6Content/Source/T6Content/LuiCod/Playlists.cs. Entry lines are comma separated and start in column 0:
+// <map or maplist>,<gametype>,<weight>. Pack numbers of 'dlc' follow the retail season order (1 Revolution .. 4 Apocalypse).
+version 1
+
+settings
+
+gametype tdm
+script tdm
+name english "Team Deathmatch"
+rule scr_tdm_scorelimit 7500
+rule scr_tdm_timelimit 10
+
+gametype dm
+script dm
+name english "Free-For-All"
+rule scr_dm_scorelimit 1500
+rule scr_dm_timelimit 10
+
+gametype dom
+script dom
+name english "Domination"
+rule scr_dom_scorelimit 200
+rule scr_dom_timelimit 15
+
+gametype conf
+script conf
+name english "Kill Confirmed"
+rule scr_conf_scorelimit 1000
+rule scr_conf_timelimit 10
+
+gametype koth
+script koth
+name english "Hardpoint"
+rule scr_koth_scorelimit 250
+rule scr_koth_timelimit 10
+
+gametype ctf
+script ctf
+name english "Capture the Flag"
+rule scr_ctf_scorelimit 3
+rule scr_ctf_timelimit 15
+
+gametype sd
+script sd
+name english "Search and Destroy"
+rule scr_sd_roundlimit 0
+rule scr_sd_timelimit 2.5
+
+gametype dem
+script dem
+name english "Demolition"
+rule scr_dem_roundlimit 0
+rule scr_dem_timelimit 2.5
+
+gametype sab
+script sab
+name english "Sabotage"
+rule scr_sab_scorelimit 0
+rule scr_sab_timelimit 10
+
+maplist base_maps
+mp_carrier
+mp_dockside
+mp_drone
+mp_express
+mp_hijacked
+mp_la
+mp_meltdown
+mp_nightclub
+mp_overflow
+mp_raid
+mp_slums
+mp_socotra
+mp_turbine
+mp_village
+
+maplist dlc1_maps
+mp_downhill
+mp_hydro
+mp_mirage
+mp_skate
+
+maplist dlc2_maps
+mp_concert
+mp_magma
+mp_studio
+mp_vertigo
+
+maplist dlc3_maps
+mp_bridge
+mp_castaway
+mp_paintball
+mp_uplink
+
+maplist dlc4_maps
+mp_dig
+mp_frostbite
+mp_pod
+mp_takeoff
+
+supercategory standard
+name english "Standard"
+icon playlist_standard
+
+supercategory hardcore
+name english "Hardcore"
+icon playlist_hardcore
+
+category core
+supercategory standard
+filter playermatch
+name english "Core"
+description english "The core game modes on the base maps."
+
+category objective
+supercategory standard
+filter playermatch
+name english "Objective"
+description english "Plant, defend and capture."
+
+category dlcmaps
+supercategory standard
+filter playermatch
+name english "Map Packs"
+description english "Modes on the downloadable map packs."
+
+category hardcore
+supercategory hardcore
+filter playermatch
+name english "Hardcore"
+description english "Reduced health and no HUD."
+rule scr_hardcore 1
+
+playlist 1
+name english "Team Deathmatch"
+category core
+description english "Two teams, most kills wins."
+minparty 1
+maxparty 6
+base_maps,tdm,100
+mp_nuketown_2020,tdm,60
+
+playlist 2
+name english "Free-For-All"
+category core
+description english "Every player for themselves."
+minparty 1
+maxparty 6
+base_maps,dm,100
+mp_nuketown_2020,dm,60
+
+playlist 3
+name english "Domination"
+category core
+description english "Capture and hold three flags."
+minparty 1
+maxparty 6
+base_maps,dom,100
+mp_nuketown_2020,dom,40
+
+playlist 4
+name english "Kill Confirmed"
+category core
+description english "Collect dog tags to score."
+minparty 1
+maxparty 6
+base_maps,conf,100
+mp_nuketown_2020,conf,60
+
+playlist 5
+name english "Hardpoint"
+category core
+description english "Hold the moving hill."
+minparty 1
+maxparty 6
+base_maps,koth,100
+mp_nuketown_2020,koth,60
+
+playlist 10
+name english "Core Mix"
+category core
+description english "A mix of the core modes."
+minparty 1
+maxparty 6
+base_maps,tdm,40
+base_maps,dom,30
+base_maps,conf,20
+base_maps,koth,10
+mp_nuketown_2020,tdm,40
+
+playlist 6
+name english "Capture the Flag"
+category objective
+description english "Steal the enemy flag."
+minparty 1
+maxparty 6
+base_maps,ctf,100
+mp_nuketown_2020,ctf,40
+
+playlist 7
+name english "Search and Destroy"
+category objective
+description english "One life per round."
+minparty 2
+maxparty 6
+base_maps,sd,100
+mp_nuketown_2020,sd,40
+
+playlist 8
+name english "Demolition"
+category objective
+description english "Attack and defend in turns."
+minparty 2
+maxparty 6
+base_maps,dem,100
+mp_nuketown_2020,dem,40
+
+playlist 9
+name english "Sabotage"
+category objective
+description english "Carry the bomb to the enemy base."
+minparty 1
+maxparty 6
+base_maps,sab,100
+mp_nuketown_2020,sab,40
+
+playlist 20
+name english "Revolution Mix"
+category dlcmaps
+description english "Core modes on the Revolution maps."
+minparty 1
+maxparty 6
+dlc 1
+hideifmissingdlc
+dlc1_maps,tdm,40
+dlc1_maps,dom,30
+dlc1_maps,koth,30
+
+playlist 21
+name english "Uprising Mix"
+category dlcmaps
+description english "Core modes on the Uprising maps."
+minparty 1
+maxparty 6
+dlc 2
+hideifmissingdlc
+dlc2_maps,tdm,40
+dlc2_maps,dom,30
+dlc2_maps,koth,30
+
+playlist 22
+name english "Vengeance Mix"
+category dlcmaps
+description english "Core modes on the Vengeance maps."
+minparty 1
+maxparty 6
+dlc 3
+hideifmissingdlc
+dlc3_maps,tdm,40
+dlc3_maps,dom,30
+dlc3_maps,koth,30
+
+playlist 23
+name english "Apocalypse Mix"
+category dlcmaps
+description english "Core modes on the Apocalypse maps."
+minparty 1
+maxparty 6
+dlc 4
+hideifmissingdlc
+dlc4_maps,tdm,40
+dlc4_maps,dom,30
+dlc4_maps,koth,30
+
+playlist 40
+name english "Hardcore Team Deathmatch"
+category hardcore
+description english "Hardcore rules, two teams."
+minparty 1
+maxparty 6
+base_maps,tdm,100
+mp_nuketown_2020,tdm,60
+
+playlist 41
+name english "Hardcore Domination"
+category hardcore
+description english "Hardcore rules, three flags."
+minparty 1
+maxparty 6
+base_maps,dom,100
+mp_nuketown_2020,dom,40
+
+playlist 42
+name english "Hardcore Search and Destroy"
+category hardcore
+description english "Hardcore rules, one life per round."
+minparty 2
+maxparty 6
+base_maps,sd,100
+mp_nuketown_2020,sd,40
+

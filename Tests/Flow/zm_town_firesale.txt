@@ -1,0 +1,94 @@
+# Zombies Town Survival: the fire sale's effect on Town's two chests (T6ExecutionPlan C.5 Z-05b, Status/Z-05b.md), on the
+# authored _zm_powerups / _zm_magicbox GSC run unmodified. Lobby STARTING ROUND 5 (2500 points).
+#   Retail Town never has a fire sale: zm_transit include_powerups (every zm_transit location) never includes "fire_sale",
+#   so add_zombie_powerup("fire_sale") returns before creating its struct; it is in neither level.zombie_powerups nor the
+#   drop cycle (asserted below). Its effect is what DLC maps' fire-sale grab runs (powerup_grab: level thread
+#   start_fire_sale(self)); the flow starts it with the NOT RETAIL diagnostic t6diag_zombie_start_fire_sale
+#   (T6_DIAG_ZOMBIE_POWERUP_PATHS=1, GZPowerupsPathDiagnostic.cs), which only threads the shipped start_fire_sale.
+#   start_fire_sale: "powerup fire sale", zombie_powerup_fire_sale_on 1, toggle_fire_sale_on, 30 s counted down in 0.05 s
+#   waits, fire_sale_on 0, "fire_sale_off". toggle_fire_sale_on: every chest the level's firesale check accepts costs 10;
+#   a chest other than level.chest_index is marked was_temp and, hidden, shown (show_chest: the zbarrier "arriving", piece 1
+#   opening until the engine opens it, "arrived", hidden 0, its unitrigger registered). At fire_sale_off each was_temp chest
+#   other than the current one goes (remove_temp_chest once unused: "poltergeist" FX, hide_chest) and every cost is the old
+#   cost (950) again.
+#   T6_DIAG_ZOMBIE_POWERUP_PATHS=1 BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_firesale.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+until text 5 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+state
+until probe score 2500 1000
+until probe gscdefined:level.zombie_include_powerups[fire_sale] no 1000
+until probe gscdefined:level.zombie_powerups[fire_sale] no 1000
+until probe gscdefined:level.zombie_include_powerups[carpenter] yes 1000
+log retail Town: fire_sale is not included (zm_transit include_powerups), so it never drops
+until probe gsc:level.chest_index int_0 1000
+until probe gsc:level.chests[0].script_noteworthy string_"town_chest_2" 1000
+until probe gsc:level.chests[0].hidden int_0 1000
+until probe gsc:level.chests[0].zombie_cost int_950 1000
+until probe gsc:level.chests[1].script_noteworthy string_"town_chest" 1000
+until probe gsc:level.chests[1].hidden int_1 1000
+log Town's chests: town_chest_2 shown (950), town_chest hidden
+cmd cmd t6diag_zombie_start_fire_sale
+until probe gsc:level.zombie_vars[zombie_powerup_fire_sale_on] int_1 1000
+until probe gsc:level.chests[0].zombie_cost int_10 1000
+until probe gsc:level.chests[1].zombie_cost int_10 1000
+until probe gsc:level.chests[1].was_temp int_1 1000
+until probe gsc:level.chests[1].zbarrier.state string_"arriving" 1000
+log NOT RETAIL: start_fire_sale threaded; fire sale on, both chests cost 10, town_chest arriving (show_chest)
+until probe zbpiece:level.chests[1].zbarrier:1 flags_0x00_anim_255_state_2 8000
+until probe gsc:level.chests[1].hidden int_0 1000
+log town_chest arrived: zbarrier piece 1 opened by the engine (anim time 255), "arrived", hidden 0
+route 1872 -1360 24 60000
+face 1872 -1300 -20
+frames 20
+until probe cursorhint 1 5000
+until drawtext Mystery Box [Cost: 10] 5000
+until probe scoremark yes 1000
+hold f
+frames 2
+release f
+until probe scorespent 10 2000
+until probe gsc:level.chests[0]._box_open int_1 2000
+log bought town_chest_2 for 10 during the fire sale
+until probe gsc:level.chests[0].grab_weapon_hint int_1 10000
+until probe cursorhint 1 2000
+hold f
+frames 2
+release f
+until probe gsc:level.chests[0].grab_weapon_hint int_0 3000
+state
+log took the box weapon
+fight nearestactor 40000 MOUSE1 -160 350 stop:gsc:level.zombie_vars[zombie_powerup_fire_sale_on]=int_0
+state
+until probe gsc:level.zombie_vars[zombie_powerup_fire_sale_on] int_0 100
+until probe gsc:level.chests[0].zombie_cost int_950 1000
+log fire sale over after 30 s: the cost is 950 again
+until probe gsc:level.chests[1].hidden int_1 10000
+until probe gscdefined:level.chests[1].was_temp no 1000
+until probe gsc:level.chests[1].zombie_cost int_950 1000
+state gsc:level.chests[1].zbarrier.state
+log the temporary town_chest went away (remove_temp_chest: hide_chest), cost 950
+quit

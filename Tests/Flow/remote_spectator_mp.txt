@@ -1,0 +1,23 @@
+# Task G2 D1: a remote SPECTATOR follows another client. The client answers the team menu with "spectator" ("mr <serverId> <menu index> spectator": `$serverid`
+# and `$menu(name)` are expanded by the flow harness, T6ClientConnection.FlowCommandExpander), then follownext / followprev (Cmd_FollowCycle_f 0058.. in
+# GCmds.cs): the snapshot's player state then names the FOLLOWED client (probe remote.following). The followed client is the host's own scripted player.
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 30000
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_spectator_mp.txt --connect=127.0.0.1:28961 --verbose
+until text SYSTEM LINK
+log connecting to {connect}
+cmd connect {connect}
+until state 10 240000
+until text CHOOSE CLASS 120000
+# the team menu's "spectator" response instead of a class
+cmd cmd mr $serverid $menu(team_marinesopfor) spectator
+frames 180
+log spectator joined
+cmd cmd follownext
+until probe remote.following yes 60000
+log the spectator follows another client
+cmd cmd followprev
+until probe remote.following yes 60000
+log followprev keeps following (two clients)
+cmd disconnect
+until state 0 60000
+log remote spectator done

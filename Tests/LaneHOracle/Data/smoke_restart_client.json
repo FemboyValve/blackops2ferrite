@@ -1,0 +1,530 @@
+[
+  {
+    "name": "ordinary",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      },
+      {
+        "kind": "weapon",
+        "weapon": 7
+      },
+      {
+        "kind": "play",
+        "local": 0,
+        "effect": 305419896,
+        "time": 4900,
+        "origin": [
+          1092616192,
+          1101004800,
+          1106247680
+        ],
+        "axis": [
+          3204879951,
+          0,
+          1062847556,
+          1062847556,
+          0,
+          1057396303,
+          0,
+          1065353216,
+          2147483648
+        ]
+      }
+    ]
+  },
+  {
+    "name": "nonaxis-direction",
+    "direction": 4,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      },
+      {
+        "kind": "weapon",
+        "weapon": 7
+      },
+      {
+        "kind": "play",
+        "local": 0,
+        "effect": 305419896,
+        "time": 4900,
+        "origin": [
+          1092616192,
+          1101004800,
+          1106247680
+        ],
+        "axis": [
+          3190184938,
+          1049007711,
+          1064532072,
+          0,
+          3212230549,
+          1049126465,
+          1065130333,
+          1026639503,
+          1042307282
+        ]
+      }
+    ]
+  },
+  {
+    "name": "invalid-direction",
+    "direction": 162,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      },
+      {
+        "kind": "weapon",
+        "weapon": 7
+      },
+      {
+        "kind": "play",
+        "local": 0,
+        "effect": 305419896,
+        "time": 4900,
+        "origin": [
+          1092616192,
+          1101004800,
+          1106247680
+        ],
+        "axis": [
+          0,
+          0,
+          0,
+          0,
+          2147483648,
+          0,
+          1065353216,
+          2147483648,
+          2147483648
+        ]
+      }
+    ]
+  },
+  {
+    "name": "event-ring-wrap",
+    "direction": 78,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": -1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      },
+      {
+        "kind": "weapon",
+        "weapon": 7
+      },
+      {
+        "kind": "play",
+        "local": 0,
+        "effect": 305419896,
+        "time": 4900,
+        "origin": [
+          1092616192,
+          1101004800,
+          1106247680
+        ],
+        "axis": [
+          3198039930,
+          1056964608,
+          3209632701,
+          0,
+          1062847553,
+          1057396305,
+          1064532081,
+          1042701281,
+          3196491345
+        ]
+      }
+    ]
+  },
+  {
+    "name": "inclusive-launch-and-expiry",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 5000,
+    "expiry": 5000,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      },
+      {
+        "kind": "weapon",
+        "weapon": 7
+      },
+      {
+        "kind": "play",
+        "local": 0,
+        "effect": 305419896,
+        "time": 5000,
+        "origin": [
+          1092616192,
+          1101004800,
+          1106247680
+        ],
+        "axis": [
+          3204879951,
+          0,
+          1062847556,
+          1062847556,
+          0,
+          1057396303,
+          0,
+          1065353216,
+          2147483648
+        ]
+      }
+    ]
+  },
+  {
+    "name": "no-smoke-flag",
+    "direction": 0,
+    "flags": 0,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      }
+    ]
+  },
+  {
+    "name": "future-launch",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 5001,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      }
+    ]
+  },
+  {
+    "name": "expired",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 4999,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      }
+    ]
+  },
+  {
+    "name": "wrong-entity-type",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 1,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      }
+    ]
+  },
+  {
+    "name": "null-snapshot",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": false,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      }
+    ]
+  },
+  {
+    "name": "empty-snapshot",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      305419896
+    ],
+    "hasSnapshot": true,
+    "count": 0,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      }
+    ]
+  },
+  {
+    "name": "all-slots-and-definition-filter",
+    "direction": 0,
+    "flags": 16384,
+    "launch": 4900,
+    "expiry": 5100,
+    "type": 0,
+    "sequence": 1,
+    "effects": [
+      2271560481,
+      305419896,
+      2271560481
+    ],
+    "hasSnapshot": true,
+    "count": 1,
+    "calls": [
+      {
+        "kind": "wait",
+        "local": 0
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 2271560481
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 305419896
+      },
+      {
+        "kind": "kill",
+        "local": 0,
+        "effect": 2271560481
+      },
+      {
+        "kind": "rewind",
+        "local": 0,
+        "time": 5000
+      },
+      {
+        "kind": "weapon",
+        "weapon": 7
+      },
+      {
+        "kind": "play",
+        "local": 0,
+        "effect": 305419896,
+        "time": 4900,
+        "origin": [
+          1092616192,
+          1101004800,
+          1106247680
+        ],
+        "axis": [
+          3204879951,
+          0,
+          1062847556,
+          1062847556,
+          0,
+          1057396303,
+          0,
+          1065353216,
+          2147483648
+        ]
+      }
+    ]
+  }
+]

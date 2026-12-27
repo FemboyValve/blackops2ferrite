@@ -1,0 +1,53 @@
+# Zombies Town Survival: the player walks from the start to the Olympia wall buy (rottweil72_zm, 500 points), looks at
+# it, gets the use hint from the unitrigger's trigger_box (Player_UpdateCursorHints), sees the client draw it (the cursorhints
+# menu of ui_mp/hud_zombies.txt, CG_DrawCursorhint), holds the use key (+activate, F)
+# and buys it: the authored _zm_weapons script takes the 500 points and gives the weapon. Then the authored leave.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_wallbuy.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 200
+state
+until probe score 500 5000
+route 1068 -1215 24 20000
+face 1073.4 -1245 5
+frames 10
+state
+until probe cursorhint 1 5000
+until drawtext Olympia 5000
+hold f
+frames 2
+release f
+until probe score 0 5000
+until probe weapon rottweil72_zm 5000
+frames 20
+state
+until text Olympia 5000
+dump
+log bought the Olympia
+key ESCAPE
+until text END GAME 10000
+click END GAME
+until text End Game? 5000
+click Yes
+until state 0 600000
+until text TOWN / SURVIVAL 60000
+log back on the Zombies front end

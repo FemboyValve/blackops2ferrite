@@ -1,0 +1,69 @@
+# F-VIEW1: a non-fast map_restart (a new gamestate: CG_Shutdown, then CG_Init of a new cgame, as at the ctf / sd half-time
+# round switch) in a TDM match on Raid. The per-cgame owners (client DObjs, CSC FX) mount on the second cgame through
+# T6CgameOwnerMount, the mount the live host (WalkingCharacter) shares; before, the first predicted command on the new
+# cgame trapped 0043add0 (an unbound Com_GetClientDObj).  BlackOps2CSharpTests flow <install> Tests/Flow/map_restart_tdm_raid.txt
+until text SYSTEM LINK
+click SYSTEM LINK
+until text CREATE GAME
+click CREATE GAME
+until text SETUP GAME
+click SETUP GAME
+until text CHANGE GAME MODE
+click CHANGE GAME MODE
+until text PARTY
+click STANDARD#1
+until text FREE-FOR-ALL
+click TEAM DEATHMATCH#2
+frames 30
+click CHANGE MAP
+until text STANDARD
+click STANDARD#1
+until text RAID
+click RAID
+frames 20
+key ESCAPE
+frames 20
+click SETUP BOTS
+until text ENEMY BOTS
+hover ENEMY BOTS
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+hover FRIENDLY BOTS
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key ESCAPE
+frames 30
+click START MATCH
+until state 10 600000
+until text CHOOSE CLASS 60000
+click Mercenary
+until probe cgames 1 1000
+until probe cgamemounted yes 1000
+until probe predreset yes 1000
+until probe predcompared>=60 yes 30000
+log first cgame predicting
+cmd map_restart
+until probe cgames 2 60000
+until probe cgamemounted yes 1000
+log second cgame mounted
+until state 10 600000
+until text CHOOSE CLASS 60000
+click Mercenary
+until probe predreset yes 1000
+until probe predcompared>=60 yes 60000
+until probe cgamemounted yes 1000
+log second cgame predicting
+wait 10000
+quit

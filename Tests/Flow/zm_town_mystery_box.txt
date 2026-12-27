@@ -1,0 +1,100 @@
+# Zombies Town Survival: the mystery box (T6ExecutionPlan C.5 Z-04a), all of it the authored zm_transit script closure.
+#   Points: the lobby's STARTING ROUND 5 (as zm_town_quick_revive): player_starting_points = round_number * 500 = 2500.
+#   The box: _zm_magicbox picks the start chest; on Town Survival level.chests is town_chest_2 (1872, -1300, -40, yaw 180,
+#   level.chest_index 0, shown) and town_chest (2192, 24, 101, hidden). Its unitrigger_box_use stub (zone_town_south) at
+#   (1872, -1322.5, -40) is in front of the lid, reachable from the spawn on the nav route (no door).
+#   treasure_chest_think: the hint "Hold F for Mystery Box [Cost: 950]"; use: the 950 is taken at once, the zbarrier opens
+#   (state "open"), chest_user is the player. The cycle: the script shows zbarrier pieces 3 and 4 with the box-rise logic
+#   (zbarrierpieceuseboxriselogic: entity-state piece flag 0x10) and sets them "opening": their anim time runs 0 -> 255
+#   (zbpiece / zbrise probes), which drives the CLIENT's zbarrier_piece_box_rise_logic (t6zm 00578240: a weapon model switched
+#   to a random box weapon at each "switch" notetrack; T6ClientZBarriers.cs, Status/Z-04a-cl.md; clcycle counts the
+#   client weapon model changes). The server picks the
+#   weapon (treasure_chest_chooseweightedrandomweapon, the GSC VM's randomint), spawns its model (_zm_utility
+#   spawn_weapon_model -> useweaponmodel, t6zm 00859dc0), then sets zbarrier.weapon_string and grab_weapon_hint 1.
+#   The pick is the server GSC RNG's roll, so the flow names no weapon: boxoffer reads "yes" once weapon_string holds the pick
+#   and weapon_model carries that same weapon, and remembers it; weapon=boxoffer then proves the player receives exactly it
+#   (F-FLOWS2: G-B6c moved the client mixer lights onto the cgame seed, as retail, which changed the server stream's roll).
+#   Use again: the weapon is given (_zm_weapons weapon_give) and switched to; the box closes. Not taking it: the 12 s timeout
+#   closes the box with timedout 1 (Status/Z-04a.md, build/t6-Z-04a-20261011/box4.log).
+#   entmodel:<path> reads the weapon model's model and weapon.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_mystery_box.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click STARTING ROUND
+frames 30
+until text Change the start round 5000
+until text 5 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+state
+until probe score 2500 1000
+log STARTING ROUND 5: player_starting_points = round_number * 500 (_zm::init_levelvars)
+until probe gsc:level.chests[0].script_noteworthy string_"town_chest_2" 1000
+until probe gsc:level.chests[0].hidden int_0 1000
+until probe gsc:level.chests[0].zombie_cost int_950 1000
+state gsc:level.chest_index
+route 1872 -1360 24 60000
+face 1872 -1300 -20
+frames 20
+state
+until probe cursorhint 1 5000
+until drawtext Mystery Box [Cost: 950] 5000
+until probe scoremark yes 1000
+state probe:clmodels:1872:-1300:96
+state probe:clcycle>=99:1872:-1300:96
+hold f
+frames 2
+release f
+until probe clcycle>=1:1872:-1300:96 yes 2000
+log the client box-rise logic spawned its weapon model movers (tag_origin)
+until probe scorespent 950 1000
+until probe gsc:level.chests[0].zbarrier.state string_"open" 2000
+until probe gsc:level.chests[0]._box_open int_1 1000
+log bought the box: 950 taken, the lid opens
+until probe zbrise:level.chests[0].zbarrier:3 rising 2000
+until probe zbrise:level.chests[0].zbarrier:4 rising 1000
+state probe:zbpiece:level.chests[0].zbarrier:3
+log the box-rise pieces 3 and 4 open (the client's weapon cycle runs off their anim time)
+until probe clcycle>=24:1872:-1300:96 yes 6000
+log the client weapon model cycled (SwitchZombieBoxWeapon at each "switch" notetrack of piece 3's rise)
+until probe zbrise:level.chests[0].zbarrier:3 risen 6000
+state probe:clmodels:1872:-1300:96
+state probe:zbpiece:level.chests[0].zbarrier:3
+until probe gsc:level.chests[0].grab_weapon_hint int_1 8000
+state gsc:level.chests[0].zbarrier.weapon_string
+until probe boxoffer yes 1000
+state probe:entmodel:level.chests[0].zbarrier.weapon_model
+log the weapon cycled and stopped: the grab hint is up
+until probe cursorhint 1 2000
+state
+hold f
+frames 2
+release f
+until probe weapon=boxoffer yes 5000
+state probe:weapon
+state
+until probe gsc:level.chests[0].grab_weapon_hint int_0 3000
+until probe scorespent 950 1000
+state gsc:level.chests[0].timedout
+state keys:level.chests[0]
+state keys:level.chests[0].zbarrier
+log took the box weapon
+quit

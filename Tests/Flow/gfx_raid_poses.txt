@@ -1,0 +1,59 @@
+# Graphics evidence (Docs/T6GraphicsPortPlan.md M0, Tools/gfx): System Link -> CREATE GAME -> SETUP GAME, map Raid (TDM,
+# default rules, no bots) -> START MATCH -> a preset class -> the local player is put at the fixed gameplay pose (NOT RETAIL
+# t6diag_setviewpos, T6_DIAG_SETVIEWPOS=1: the game's own TeleportPlayer, Server/GViewPosDiagnostic.cs); `until pose`
+# proves it before the `log gfx pose <name>` marker the live capture keys its screenshot on -> END GAME -> the lobby.
+#   set T6_DIAG_SETVIEWPOS=1
+#   BlackOps2CSharpTests flow <install> Tests/Flow/gfx_raid_poses.txt
+# The live process boots the same MP front end, so Tools/gfx/capture.ps1 runs this script as it is, cut after the marker.
+# Pose (the player's origin and view; the eye is 60 above):
+#   raid-spawn      4524.2 3080.2 32.125  pitch 0 yaw 180  (the authored mp_tdm_spawn_allies_start 4524.2,3080.2,68 0,180,0
+#                   on its floor, as the spawn system places it: docs/bo2_csharp_optimization_progress_2026-10-06.md)
+until text SYSTEM LINK
+click SYSTEM LINK
+until text CREATE GAME
+click CREATE GAME
+until text SETUP GAME
+click SETUP GAME
+until text CHANGE MAP
+click CHANGE MAP
+until text STANDARD
+click STANDARD#1
+until text RAID
+click RAID
+frames 20
+click EDIT GAME RULES
+until text Time Limit
+frames 5
+key ESCAPE
+frames 20
+key ESCAPE
+frames 20
+dvars ui_mapname ui_gametype
+click START MATCH
+until state 10 600000
+until text CHOOSE CLASS
+click Mercenary
+log in game
+frames 200
+pos
+# --- pose raid-spawn ---
+cmd cmd t6diag_setviewpos 4524.2 3080.2 32.125 0 180
+until pose 4524.2 3080.2 32.125 0 180 2 10000
+frames 40
+until pose 4524.2 3080.2 32.125 0 180 2 1000
+pos
+log gfx pose raid-spawn
+frames 100
+until pose 4524.2 3080.2 32.125 0 180 2 1000
+log gfx pose raid-spawn held
+# --- end of poses ---
+dvars cg_fov cg_drawgun r_exposureTweak r_exposureValue
+key ESCAPE
+until text END GAME 10000
+click END GAME
+until text End Game? 5000
+click Yes
+until state 0 600000
+log match left
+until text START MATCH 60000
+log back in the lobby

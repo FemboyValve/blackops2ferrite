@@ -1,0 +1,52 @@
+# Zombies Town Survival: knife kills through the client's auto-melee lunge. The scripted player never fires: it backs away
+# from the nearest zombie with the sights up (no shot is possible: RANGE 1), then walks at it working the melee key within
+# 120 units. The client aim assist (AimAssist_ApplyAutoMelee, Client/T6ClientAimAssist.cs) picks the zombie from its screen
+# targets and puts it in the usercmd's meleeChargeEnt / meleeChargeDist; the server pmove starts the lunge
+# (PM_MeleeChargeStart: pm_flags 0x20000, ps.meleeChargeEnt) and the knife kill scores the authored melee kill points
+# (130). T6_AIM_TRACE=1 prints each command that carries a lunge target. Then the zombies down the solo player: game
+# over and the Zombies front end.
+#   BlackOps2CSharpTests flow <install> Tests/Flow/zm_town_knife.txt --product=zm
+until text SYSTEM LINK 15000
+click SYSTEM LINK
+until text CREATE GAME 5000
+frames 8
+click CREATE GAME
+frames 300
+key ENTER
+frames 300
+key RIGHTARROW
+frames 40
+key ENTER
+frames 40
+click SURVIVAL
+frames 60
+until text OK 5000
+click OK
+frames 30
+until text TOWN / SURVIVAL 5000
+click START MATCH
+until state 10 600000
+log in game
+frames 50
+until probe actorwithin:600 yes 60000
+state
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+until probe score 630 1000
+log knife kill 1: 500 -> 630 (the melee kill points)
+fight nearestactor 3000 MOUSE2 -260 1
+fight nearestactor 1500 v 20 120
+state
+until probe score>=760 yes 1000
+log knife kill 2: 760
+until hudtext ZOMBIE_GAME_OVER 180000
+until state 0 600000
+until text TOWN / SURVIVAL 60000
+log back on the Zombies front end

@@ -1,0 +1,43 @@
+# O7 (Docs/T6OnlinePlan.md section 17): process B of a two-process public match on the engine's LOCAL online platform: sign in, wait for A's lobby, Find Match (finds A's lobby,
+# joins it), the countdown, the "go" party packet, CL_ConnectFromParty -> the remote client over the platform datagram -> the level loads -> play, then the host ends the match and
+# this process returns to the lobby. Product: multiplayer.
+# Both processes: see the first lines of online_match_host_mp.txt (this file is -Script2):
+#   powershell -File projects\BlackOps2CSharp\Tools\online_rig.ps1 -Script1 projects\BlackOps2CSharp\Tests\Flow\online_match_host_mp.txt -Script2 projects\BlackOps2CSharp\Tests\Flow\online_match_join_mp.txt -Frames 40000 -TimeoutSec 1200 -StaggerSec 5
+# Requires `$env:T6_GAME_DIR = 'H:/SteamLibrary/steamapps/common/Call of Duty Black Ops II'` in the shell that runs the rig.
+# Expected log lines: "T6 party: Received party go message", "Go from the host: connecting to LOCAL:", the remote client driver's gamestate and level load, "remote client: ... joined".
+until text SYSTEM LINK 240000
+log online_match_join_mp: front end is up
+frames 120
+until notext NOTICE 5000
+click ONLINE
+frames 120
+until text PUBLIC MATCH 60000
+cmd xstartprivateparty
+frames 120
+# A must be hosting before this search runs (otherwise both host): a fixed wait on top of the rig's stagger.
+wait 60000
+cmd xstartpartyhost
+# Robust against the order of events: B may join the lobby, count down and receive the go before any lobby text is seen, so no lobby text or member count is required.
+# The join, the go and the connection are in the log (T6 matchmaking / T6 party / T6 connect lines); the match itself is the next wait.
+frames 300
+dump
+log online_match_join_mp: Find Match started, waiting for the host's go
+# The countdown ends on A: go -> CL_ConnectFromParty -> handshake -> gamestate -> level load -> snapshots (connection state 10).
+until state 10 900000
+log online_match_join_mp: connected to the host's match and in game
+until probe net.role client 10000
+until probe net.active yes 120000
+log online_match_join_mp: snapshots are flowing from the host
+dvars mapname g_gametype
+state
+# The host ends the match (killserver): no error popup (a party match end), the session ends, the front end returns, then the lobby (UI_GetFrontendMenu 0x10 -> Party_Awake).
+until state 0 300000
+log online_match_join_mp: back on the front end
+until text Time remaining 180000
+log online_match_join_mp: back in the lobby
+# both members are in the lobby again (the post-match return: Party_Awake on each side, the roster restored)
+until dvar party_playerCount 2 120000
+log online_match_join_mp: two members in the lobby after the match
+dump
+frames 120
+quit

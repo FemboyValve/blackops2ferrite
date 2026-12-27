@@ -1,0 +1,23 @@
+# Task G2 D1: late join into a running match: the full gamestate and the baselines mid-round. The remote process waits 90 s (the host's round runs, the host's
+# own player has played, scored and moved) before it connects: the first snapshot it sees is a full one (no delta base), the world is mid-round.
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 30000
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_latejoin_mp.txt --connect=127.0.0.1:28961 --verbose
+until text SYSTEM LINK
+log waiting 90 s before joining a running match
+wait 90000
+log connecting to {connect}
+cmd connect {connect}
+until state 10 240000
+until probe remote.gamestates 1 1000
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+pos
+# the host's player (playing for 90 s) is in the snapshot; the world state arrived complete
+until probe remote.otherplayers yes 60000
+log another player is visible, mid-round
+move 1 0 120
+until probe remote.moved yes 30000
+cmd disconnect
+until state 0 60000
+log remote late join done

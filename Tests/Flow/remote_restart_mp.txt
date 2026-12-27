@@ -1,0 +1,47 @@
+# Task G2 D1: the round switch seen by a REMOTE client. The host restarts its match twice while the remote client plays:
+# a fast_restart (SD / DEM round switch: SV_MapRestart(fast): reliable 'J' / 'U' + a new gamestate, the serverId low nibble advances, the client's
+# CG_Init runs again on the same level) and a full map_restart (SV_SpawnServer of the same level: a new gamestate, the serverId high nibble advances; packets
+# of the old serverId are ignored by the server). Two processes, the main session runs both:
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 30000 --script-after-join=1800:fast_restart --script-after-join=3600:map_restart
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_restart_mp.txt --connect=127.0.0.1:28961 --verbose
+# (--script-after-join counts 60 Hz host ticks from the moment the remote client entered the world: 1800 = 30 s of play, then the restart.)
+# Host log lines to expect: "net-script: tick N: 'fast_restart'", "net-script: ... 'map_restart'", "net-listen: lifecycle: 1 full respawns".
+until text SYSTEM LINK
+log connecting to {connect}
+cmd connect {connect}
+until state 10 240000
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+log round 1: remote player spawned
+until probe remote.gamestates 1 1000
+# --- the fast_restart: 'J' (or 'U') once, a second gamestate, the low nibble of the serverId advanced, the high nibble not
+until probe remote.restarts 1 300000
+until probe remote.gamestates 2 30000
+until probe remote.serverid.low yes 30000
+until probe remote.serverid.high no 1000
+log fast_restart seen by the remote client (CG_MapRestart, new gamestate)
+# the connection stays active and the player plays on after the restart (the gametype spawns it again; the class menu may reappear, answered below)
+until state 10 30000
+# a restart drops the players back to the team / class menus (savepersist 0): the class is chosen again
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+pos
+log round 2: remote player spawned again after the fast_restart
+# --- the full map_restart: a third gamestate; SV_SpawnServer: the high nibble of the serverId advanced
+until probe remote.gamestates 3 300000
+until probe remote.serverid.high yes 30000
+log full map_restart seen by the remote client (new serverId)
+until state 10 30000
+# a restart drops the players back to the team / class menus (savepersist 0): the class is chosen again
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+pos
+log round 3: remote player spawned again after the full restart
+move 1 0 60
+until probe remote.moved yes 30000
+cmd disconnect
+until state 0 60000
+log remote restart done

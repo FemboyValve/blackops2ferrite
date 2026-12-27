@@ -1,0 +1,16 @@
+# Every export of these scripts that runs without a builtin or a function pointer (T6ContentTests gsc-vm execall):
+# first with no arguments (every parameter undefined: the VM's error recovery nearly everywhere), then with a string,
+# an int, a float, a vector and the level object; frames between let the waits, waittills and endons play out.
+mtdigest
+load maps/mp/gametypes/_tweakables
+execall common_scripts/utility -array_reverse -array_notify -array_average -waittill_any_array -flag_wait_any_array -flag_waitopen -remove_undefined_from_array
+execall maps/mp/_utility -append_array_struct -player_flag_wait -player_flag_wait_either -player_flag_waitopen
+execall maps/mp/gametypes/_hud_util
+execall maps/mp/gametypes/_tweakables
+frame 30
+execall common_scripts/utility s:alpha i:3 f:2.5 v:1,-2,3.5 o:level
+execall maps/mp/_utility s:alpha i:3 f:2.5 v:1,-2,3.5 o:level -append_array_struct -player_flag_wait_either -structarray_swap
+frame 5
+notify death
+notify alpha
+frame 30

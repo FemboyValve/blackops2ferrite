@@ -1,0 +1,25 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0",
+    "FriendlyName": "Black Ops II Editor",
+    "Description": "Locates the retail Black Ops II install for the T6Content provider and keeps the front-end level that editor Play boots the retail main menu from.",
+    "Category": "Editor",
+    "Plugins": [
+        {
+            "Name": "T6Content",
+            "Enabled": true,
+            "Optional": false
+        }
+    ],
+    "Modules": [
+        {
+            "Name": "T6Editor",
+            "Type": "Editor",
+            "LoadingPhase": "Default",
+            "Managed": {}
+        }
+    ],
+    "CanContainContent": false,
+    "EnabledByDefault": true
+}

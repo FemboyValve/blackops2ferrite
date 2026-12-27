@@ -1,0 +1,82 @@
+// OpenStrike project playlists for the Zombies front end (NOT RETAIL: authored for this project; the retail playlists
+// came from Demonware storage and are not reproduced). Grammar: the Playlist_ParsePlaylists reader in
+// Plugins/T6Content/Source/T6Content/LuiCod/Playlists.cs. Zombies entry lines are comma separated and start in
+// column 0: <map or maplist>,<gametype>,<start location or maplist>,<weight>.
+// Only configurations this install and this port can load are listed (the installed catalog tuples recorded in
+// Docs/T6ZombiesGameplayPlan.md): zm_transit with gametype zstandard (Survival; overlay group zsurvival) at the start
+// locations transit, town and farm, and gametype zclassic at transit (overlay group zclassic). The overlay group is
+// not a playlist field: the front end derives it from the gametype.
+version 1
+
+settings
+
+gametype zstandard
+script zstandard
+name english "Survival"
+
+gametype zclassic
+script zclassic
+name english "Story"
+
+maplist transit_locations
+transit
+town
+farm
+
+supercategory zm_transit
+filter playermatch
+name english "TranZit"
+icon playlist_zombies
+
+// In retail the Zombies categories are START LOCATIONS: the start location screen (selectstartloczombie.lua) looks every category's ref up in
+// zm/gametypesTable.csv (row of type 5 whose column 3 is the ref: columns 8, 9, 17, 18 ... carry the location's globe position and texts), so a category is named
+// after a start location row (transit, town, farm ...) and its playlists are the game modes available there.
+category transit
+supercategory zm_transit
+filter playermatch
+name english "Transit"
+description english "Start at the bus depot."
+
+category town
+supercategory zm_transit
+filter playermatch
+name english "Town"
+description english "Start in the town."
+
+category farm
+supercategory zm_transit
+filter playermatch
+name english "Farm"
+description english "Start at the farm."
+
+playlist 1
+name english "Survival"
+category transit
+description english "Survive on TranZit."
+minparty 1
+maxparty 4
+zm_transit,zstandard,transit,100
+
+playlist 2
+name english "TranZit"
+category transit
+description english "Ride the bus across the map."
+minparty 1
+maxparty 4
+zm_transit,zclassic,transit,100
+
+playlist 3
+name english "Survival"
+category town
+description english "Survive in town."
+minparty 1
+maxparty 4
+zm_transit,zstandard,town,100
+
+playlist 4
+name english "Survival"
+category farm
+description english "Survive at the farm."
+minparty 1
+maxparty 4
+zm_transit,zstandard,farm,100

@@ -1,0 +1,337 @@
+using System.Numerics;
+namespace T6.Game;
+internal sealed partial class T6FxCollisionWorld
+{
+    static float NodeFloat(T6ClipMap.AabbTree t, int offset) => offset switch
+    { 0 => t.Origin.X, 4 => t.Origin.Y, 8 => t.Origin.Z, 12 => 0, 16 => t.HalfSize.X, 20 => t.HalfSize.Y, 24 => t.HalfSize.Z, 28 => 0, _ => throw new ArgumentOutOfRangeException(nameof(offset)) };
+    static float Abs32(float f) => BitConverter.UInt32BitsToSingle(BitConverter.SingleToUInt32Bits(f) & 0x7fffffffu);
+
+    /// <summary>The traceWork_t floats of the tree walk (offsets of the retail structure): delta 0x00, midpoint 0x10, half delta
+    /// 0x20, |half delta| 0x30, size 0x40 (CM_SightTracePoint 004357d0 fills them from the segment).</summary>
+    static float TwFloat(Work tw, int offset)
+    {
+        int axis = (offset & 0xf) >> 2;
+        if (axis == 3) return 0f;                                                               // the unused fourth lane (zero in retail)
+        switch (offset & ~0xf)
+        {
+            case 0x00: return A(tw.End, axis) - A(tw.Start, axis);
+            case 0x10: return (A(tw.End, axis) + A(tw.Start, axis)) * 0.5f;
+            case 0x20: return (A(tw.End, axis) - A(tw.Start, axis)) * 0.5f;
+            case 0x30: return Abs32((A(tw.End, axis) - A(tw.Start, axis)) * 0.5f);
+            case 0x40: return A(tw.Size, axis);
+            default: throw new ArgumentOutOfRangeException(nameof(offset));
+        }
+    }
+
+    // ===== t6mp 008839c0, the root test: does the segment (with the trace's box) meet the aabb tree node? =====
+    // The retail node: center (+0x00), material (+0x0c), child count (+0x0e), half size (+0x10), first child / partition (+0x1c).
+    bool AabbRootOverlap(Work tw, int node)
+    {
+        var tree = clip!.AabbTrees[node];
+        float N(int off) => NodeFloat(tree, off);
+        float T(int off) => TwFloat(tw, off);
+        bool noCross = tw.AxialCullOnly;                                                             // tw+0xbd: skip the cross-axis tests
+        int T8(int off) => noCross ? 1 : 0;
+        float s_m228 = 0f, s_m22c = 0f, s_m230 = 0f, s_m234 = 0f, s_m24c = 0f, s_m250 = 0f, s_m258 = 0f, s_m25c = 0f, s_m260 = 0f, s_m264 = 0f, s_m26c = 0f, s_m274 = 0f, x0_0 = 0f, x0_1 = 0f, x0_2 = 0f, x0_3 = 0f, x1_0 = 0f, x1_1 = 0f, x1_2 = 0f, x1_3 = 0f, x2_0 = 0f, x2_1 = 0f, x2_2 = 0f, x2_3 = 0f, x3_0 = 0f, x3_1 = 0f, x3_2 = 0f, x3_3 = 0f, x4_0 = 0f, x5_0 = 0f, x5_1 = 0f, x5_2 = 0f, x5_3 = 0f, x6_0 = 0f, x6_1 = 0f, x6_2 = 0f, x6_3 = 0f, x7_0 = 0f, x7_1 = 0f, x7_2 = 0f, x7_3 = 0f, cmpA = 0f, cmpB = 0f;
+        x0_0 = 0f;
+        x0_1 = 0f;
+        x0_2 = 0f;
+        x0_3 = 0f;
+        x1_0 = N(16);
+        x1_1 = N(20);
+        x1_2 = N(24);
+        x1_3 = N(28);
+        x5_0 = T(0x30);
+        x7_0 = 0f /* the abs mask: only ever used as an andps mask */;
+        x6_0 = T(0x14);
+        x2_0 = T(0x44);
+        x3_0 = T(0x18);
+        x4_0 = T(0x48);
+        x1_3 = 0f;
+        s_m234 = x1_0;
+        s_m230 = x1_1;
+        s_m22c = x1_2;
+        s_m228 = x1_3;
+        x1_0 = N(0);
+        x1_1 = N(4);
+        x1_2 = N(8);
+        x1_3 = N(12);
+        x2_0 = x2_0 + s_m230;
+        x4_0 = x4_0 + s_m22c;
+        x1_3 = 0f;
+        x0_0 = T(0x10);
+        s_m264 = x1_0;
+        s_m260 = x1_1;
+        s_m25c = x1_2;
+        s_m258 = x1_3;
+        x0_0 = x0_0 - s_m264;
+        x1_0 = s_m234;
+        x1_0 = x1_0 + T(0x40);
+        x6_0 = x6_0 - s_m260;
+        x3_0 = x3_0 - s_m25c;
+        s_m250 = x0_0;
+        s_m274 = x5_0;
+        x0_0 = Abs32(x0_0);
+        x0_1 = Abs32(x0_1);
+        x0_2 = Abs32(x0_2);
+        x0_3 = Abs32(x0_3);
+        x5_0 = x5_0 + x1_0;
+        cmpA = x0_0; cmpB = x5_0;
+        s_m24c = x6_0;
+        s_m264 = x1_0;
+        s_m260 = x2_0;
+        if (cmpA > cmpB) return false;
+        x5_0 = T(0x34);
+        x0_0 = x6_0;
+        x0_1 = x6_1;
+        x0_2 = x6_2;
+        x0_3 = x6_3;
+        x1_0 = x5_0;
+        x1_1 = x5_1;
+        x1_2 = x5_2;
+        x1_3 = x5_3;
+        x0_0 = Abs32(x0_0);
+        x0_1 = Abs32(x0_1);
+        x0_2 = Abs32(x0_2);
+        x0_3 = Abs32(x0_3);
+        x1_0 = x1_0 + x2_0;
+        cmpA = x0_0; cmpB = x1_0;
+        if (cmpA > cmpB) return false;
+        x2_0 = T(0x38);
+        x0_0 = x3_0;
+        x0_1 = x3_1;
+        x0_2 = x3_2;
+        x0_3 = x3_3;
+        x1_0 = x2_0;
+        x1_1 = x2_1;
+        x1_2 = x2_2;
+        x1_3 = x2_3;
+        x0_0 = Abs32(x0_0);
+        x0_1 = Abs32(x0_1);
+        x0_2 = Abs32(x0_2);
+        x0_3 = Abs32(x0_3);
+        x1_0 = x1_0 + x4_0;
+        cmpA = x0_0; cmpB = x1_0;
+        if (cmpA > cmpB) return false;
+        // 00883aa2 cmp byte [tw+0xbd], 0
+        if (T8(0xbd) != 0) goto Lroot;
+        x0_0 = T(0x24);
+        x1_0 = T(0x28);
+        s_m26c = x0_0;
+        x0_0 = x0_0 * x3_0;
+        x7_0 = x1_0;
+        x7_1 = x1_1;
+        x7_2 = x1_2;
+        x7_3 = x1_3;
+        x7_0 = x7_0 * x6_0;
+        x0_0 = x0_0 - x7_0;
+        x0_0 = Abs32(x0_0);
+        x0_1 = Abs32(x0_1);
+        x0_2 = Abs32(x0_2);
+        x0_3 = Abs32(x0_3);
+        x6_0 = x2_0;
+        x6_1 = x2_1;
+        x6_2 = x2_2;
+        x6_3 = x2_3;
+        x6_0 = x6_0 * s_m260;
+        x7_0 = x5_0;
+        x7_1 = x5_1;
+        x7_2 = x5_2;
+        x7_3 = x5_3;
+        x7_0 = x7_0 * x4_0;
+        x6_0 = x6_0 + x7_0;
+        cmpA = x0_0; cmpB = x6_0;
+        if (cmpA > cmpB) return false;
+        x0_0 = T(0x20);
+        x1_0 = x1_0 * s_m250;
+        x7_0 = 0f /* the abs mask: only ever used as an andps mask */;
+        x2_0 = x2_0 * s_m264;
+        x6_0 = x0_0;
+        x6_1 = x0_1;
+        x6_2 = x0_2;
+        x6_3 = x0_3;
+        x6_0 = x6_0 * x3_0;
+        x3_0 = s_m274;
+        x1_0 = x1_0 - x6_0;
+        x6_0 = x3_0;
+        x6_1 = x3_1;
+        x6_2 = x3_2;
+        x6_3 = x3_3;
+        x6_0 = x6_0 * x4_0;
+        x1_0 = Abs32(x1_0);
+        x1_1 = Abs32(x1_1);
+        x1_2 = Abs32(x1_2);
+        x1_3 = Abs32(x1_3);
+        x2_0 = x2_0 + x6_0;
+        cmpA = x1_0; cmpB = x2_0;
+        if (cmpA > cmpB) return false;
+        x0_0 = x0_0 * s_m24c;
+        x1_0 = s_m26c;
+        x1_0 = x1_0 * s_m250;
+        x5_0 = x5_0 * s_m264;
+        x3_0 = x3_0 * s_m260;
+        x0_0 = x0_0 - x1_0;
+        x0_0 = Abs32(x0_0);
+        x0_1 = Abs32(x0_1);
+        x0_2 = Abs32(x0_2);
+        x0_3 = Abs32(x0_3);
+        x5_0 = x5_0 + x3_0;
+        cmpA = x0_0; cmpB = x5_0;
+        if (cmpA > cmpB) return false;
+
+    Lroot:;
+        return true;
+    }
+
+    // ===== t6mp 008839c0, the child test (the loop body at 00883c08): `end` is the child's address + 0x20 =====
+    bool AabbChildOverlap(Work tw, int index)
+    {
+        var tree = clip!.AabbTrees[index];
+        float N(int off) => NodeFloat(tree, off + 32);
+        float T(int off) => TwFloat(tw, off);
+        bool noCross = tw.AxialCullOnly;
+        int T8(int off) => noCross ? 1 : 0;
+        float s_m208 = 0f, s_m20c = 0f, s_m210 = 0f, s_m214 = 0f, s_m218 = 0f, s_m21c = 0f, s_m228 = 0f, s_m22c = 0f, s_m230 = 0f, s_m234 = 0f, s_m238 = 0f, s_m23c = 0f, s_m240 = 0f, s_m244 = 0f, s_m24c = 0f, s_m260 = 0f, s_m268 = 0f, s_m26c = 0f, s_m270 = 0f, s_m274 = 0f, x0_0 = 0f, x0_1 = 0f, x0_2 = 0f, x0_3 = 0f, x1_0 = 0f, x1_1 = 0f, x1_2 = 0f, x1_3 = 0f, x2_0 = 0f, x2_1 = 0f, x2_2 = 0f, x2_3 = 0f, x3_0 = 0f, x4_0 = 0f, x4_1 = 0f, x4_2 = 0f, x4_3 = 0f, x5_0 = 0f, x6_0 = 0f, x6_1 = 0f, x6_2 = 0f, x6_3 = 0f, x7_0 = 0f, x7_1 = 0f, x7_2 = 0f, x7_3 = 0f, cmpA = 0f, cmpB = 0f;
+        x0_0 = 0f;
+        s_m21c = T(0x10); s_m240 = T(0x14); s_m23c = T(0x18); s_m244 = T(0x40); s_m238 = T(0x44); s_m218 = T(0x48); s_m274 = T(0x30);   // 00883b9a..00883bf2
+        x0_1 = 0f;
+        x0_2 = 0f;
+        x0_3 = 0f;
+        x1_0 = N(-16);
+        x1_1 = N(-12);
+        x1_2 = N(-8);
+        x1_3 = N(-4);
+        x2_0 = s_m21c;
+        x4_0 = s_m23c;
+        x1_3 = 0f;
+        s_m214 = x1_0;
+        s_m210 = x1_1;
+        s_m20c = x1_2;
+        s_m208 = x1_3;
+        x1_0 = N(-32);
+        x1_1 = N(-28);
+        x1_2 = N(-24);
+        x1_3 = N(-20);
+        x3_0 = s_m214;
+        x3_0 = x3_0 + s_m244;
+        x5_0 = s_m20c;
+        x5_0 = x5_0 + s_m218;
+        x1_3 = 0f;
+        x0_0 = s_m240;
+        s_m234 = x1_0;
+        s_m230 = x1_1;
+        s_m22c = x1_2;
+        s_m228 = x1_3;
+        x2_0 = x2_0 - s_m234;
+        x1_0 = s_m210;
+        x0_0 = x0_0 - s_m230;
+        x1_0 = x1_0 + s_m238;
+        x4_0 = x4_0 - s_m22c;
+        x6_0 = x2_0;
+        x6_1 = x2_1;
+        x6_2 = x2_2;
+        x6_3 = x2_3;
+        x6_3 = 0f;
+        x7_0 = s_m274;
+        x7_0 = x7_0 + x3_0;
+        cmpA = x6_0; cmpB = x7_0;
+        s_m260 = x0_0;
+        s_m24c = x1_0;
+        if (cmpA > cmpB) goto Lskip;
+        x6_0 = T(0x34);
+        s_m270 = x6_0;
+        x7_0 = s_m270;
+        x6_0 = x0_0;
+        x6_1 = x0_1;
+        x6_2 = x0_2;
+        x6_3 = x0_3;
+        x6_0 = Abs32(x6_0);
+        x6_1 = Abs32(x6_1);
+        x6_2 = Abs32(x6_2);
+        x6_3 = Abs32(x6_3);
+        x7_0 = x7_0 + x1_0;
+        cmpA = x6_0; cmpB = x7_0;
+        if (cmpA > cmpB) goto Lskip;
+        x1_0 = T(0x38);
+        x7_0 = 0f /* the abs mask: only ever used as an andps mask */;
+        s_m268 = x1_0;
+        x6_0 = x4_0;
+        x6_1 = x4_1;
+        x6_2 = x4_2;
+        x6_3 = x4_3;
+        x6_0 = Abs32(x6_0);
+        x6_1 = Abs32(x6_1);
+        x6_2 = Abs32(x6_2);
+        x6_3 = Abs32(x6_3);
+        x1_0 = x1_0 + x5_0;
+        cmpA = x6_0; cmpB = x1_0;
+        if (cmpA > cmpB) goto Lskip;
+        // 00883ce4 cmp byte [tw+0xbd], 0
+        if (T8(0xbd) != 0) goto Lpush;
+        x6_0 = T(0x24);
+        x1_0 = T(0x28);
+        s_m26c = x6_0;
+        x6_0 = x6_0 * x4_0;
+        x7_0 = x1_0;
+        x7_1 = x1_1;
+        x7_2 = x1_2;
+        x7_3 = x1_3;
+        x7_0 = x7_0 * x0_0;
+        x0_0 = s_m268;
+        x0_0 = x0_0 * s_m24c;
+        x6_0 = x6_0 - x7_0;
+        x7_0 = s_m270;
+        x6_0 = Abs32(x6_0);
+        x6_1 = Abs32(x6_1);
+        x6_2 = Abs32(x6_2);
+        x6_3 = Abs32(x6_3);
+        x7_0 = x7_0 * x5_0;
+        x0_0 = x0_0 + x7_0;
+        cmpA = x6_0; cmpB = x0_0;
+        if (cmpA > cmpB) goto Lskip;
+        x0_0 = T(0x20);
+        x1_0 = x1_0 * x2_0;
+        x6_0 = x0_0;
+        x6_1 = x0_1;
+        x6_2 = x0_2;
+        x6_3 = x0_3;
+        x6_0 = x6_0 * x4_0;
+        x4_0 = s_m268;
+        x1_0 = x1_0 - x6_0;
+        x6_0 = s_m274;
+        x1_0 = Abs32(x1_0);
+        x1_1 = Abs32(x1_1);
+        x1_2 = Abs32(x1_2);
+        x1_3 = Abs32(x1_3);
+        x7_0 = x6_0;
+        x7_1 = x6_1;
+        x7_2 = x6_2;
+        x7_3 = x6_3;
+        x4_0 = x4_0 * x3_0;
+        x7_0 = x7_0 * x5_0;
+        x4_0 = x4_0 + x7_0;
+        cmpA = x1_0; cmpB = x4_0;
+        if (cmpA > cmpB) goto Lskip;
+        x0_0 = x0_0 * s_m260;
+        x1_0 = s_m26c;
+        x6_0 = x6_0 * s_m24c;
+        x1_0 = x1_0 * x2_0;
+        x0_0 = x0_0 - x1_0;
+        x1_0 = s_m270;
+        x0_0 = Abs32(x0_0);
+        x0_1 = Abs32(x0_1);
+        x0_2 = Abs32(x0_2);
+        x0_3 = Abs32(x0_3);
+        x1_0 = x1_0 * x3_0;
+        x1_0 = x1_0 + x6_0;
+        cmpA = x0_0; cmpB = x1_0;
+        if (cmpA > cmpB) goto Lskip;
+    L883da5:;
+
+    Lpush:;
+        return true;
+    Lskip:;
+        return false;
+    }
+
+}

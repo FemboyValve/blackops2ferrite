@@ -1,0 +1,58 @@
+until text SYSTEM LINK
+click SYSTEM LINK
+until text CREATE GAME
+click CREATE GAME
+until text SETUP GAME
+click SETUP GAME
+until text CHANGE GAME MODE
+click CHANGE GAME MODE
+until text PARTY
+click STANDARD#1
+until text FREE-FOR-ALL
+click HEADQUARTERS#1
+frames 30
+click CHANGE MAP
+until text STANDARD
+click STANDARD#1
+until text RAID
+click RAID
+frames 20
+key ESCAPE
+frames 20
+click SETUP BOTS
+until text ENEMY BOTS
+hover ENEMY BOTS
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+hover FRIENDLY BOTS
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key RIGHTARROW
+frames 5
+key ESCAPE
+frames 30
+dump
+click START MATCH
+until state 10 600000
+until text CHOOSE CLASS 60000
+click Mercenary
+wait 20000
+dump
+wait 60000
+dump
+wait 120000
+dump
+until state 0 1500000
+log match over
+until text START MATCH 60000
+dump

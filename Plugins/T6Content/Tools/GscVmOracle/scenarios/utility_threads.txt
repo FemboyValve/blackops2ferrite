@@ -1,0 +1,22 @@
+# Threads on level: wait timing (delay_notify), endon killing a waiting thread, waittill with notify parameters, a
+# notify reaching several waiters, self endon("death"), and threads started by threads (flag_wait on a later flag).
+load common_scripts/utility
+exec common_scripts/utility delay_notify s:ping f:0.1
+exec common_scripts/utility delay_notify s:pong f:0.25 s:stop
+exec common_scripts/utility delay_notify s:never f:0.2 s:stop2
+exec common_scripts/utility delay_notify s:now i:0
+exec common_scripts/utility waittill_string s:ping o:level
+exec common_scripts/utility waittill_string s:returned o:level
+exec common_scripts/utility waittill_string s:pong o:level
+exec common_scripts/utility waittill_string s:gone o:level
+frame 1
+notify stop2
+frame 2
+notify pong i:7 s:extra
+frame 4
+exec common_scripts/utility delay_notify s:late f:0.05
+exec common_scripts/utility waittill_string s:late o:level
+notify die
+frame 3
+notify death
+frame 2

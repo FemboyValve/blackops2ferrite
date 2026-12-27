@@ -1,0 +1,92 @@
+# The OnlineDemonware runtime plugin image: Binaries/OnlineDemonware.dll exporting ferrite_runtime_plugin_v2 (process scoped).
+# Modelled on OnlineSteam's buildscript. Sources are globbed so the port chunks (docs DemonwarePort.md) add files without
+# editing this script. Only chunk C1 (foundation) edits this file: Thirdparty sources (libtomcrypt, libtommath, tiger, zlib),
+# extra include directories and the Windows system libraries (ws2_32, iphlpapi, winhttp).
+#
+# PROJECT_PATH and ENGINE_PATH are defined by `ferrite generate` (sighmake -D).
+# Debug and Release both land in Binaries/ (single loader slot; last build wins).
+[project:OnlineDemonwareModule]
+platforms = !Android
+if(posix)
+{
+    cflags = -fvisibility=hidden -fvisibility-inlines-hidden
+}
+type = shared
+std = 20
+sources = {
+    src/**/*.cpp
+}
+includes = ${ENGINE_PATH}/FerriteEngine/include/FerriteRuntime, ${ENGINE_PATH}/FerriteEngine/include/FerriteRuntime/online, src, Thirdparty/libtomcrypt/src/headers, Thirdparty/libtommath, Thirdparty/zlib
+# Vendored third party: Thirdparty/online_demonware_thirdparty.buildscript (static library linked below); see Thirdparty/README.md.
+# LTM_DESC / USE_LTM / LTC_NO_FILE must match the library's defines so <tomcrypt.h> declares the same configuration.
+target_link_libraries(PRIVATE OnlineDemonwareThirdparty)
+warning_level = Level4
+multiprocessor = true
+exceptions = true
+rtti = false
+if(Windows)
+{
+    target_name = OnlineDemonware
+    defines = NOMINMAX, WIN32_LEAN_AND_MEAN, _CRT_SECURE_NO_WARNINGS, _WINSOCK_DEPRECATED_NO_WARNINGS, LTM_DESC, USE_LTM, LTC_NO_FILE
+    libs = ws2_32.lib, iphlpapi.lib, advapi32.lib, bcrypt.lib, winhttp.lib
+}
+if(macOS)
+{
+    target_name = libOnlineDemonware
+    defines = FERRITE_POSIX, LTM_DESC, USE_LTM, LTC_NO_FILE
+    ldflags = -Wl,-install_name,@loader_path/libOnlineDemonware.dylib
+}
+if(Linux)
+{
+    target_name = libOnlineDemonware
+    defines = FERRITE_POSIX, LTM_DESC, USE_LTM, LTC_NO_FILE
+    ldflags = -Wl,-soname,libOnlineDemonware.so
+}
+
+[config:Debug|x64]
+runtime_library = MultiThreadedDebug
+optimization = Disabled
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/x64/Debug/OnlineDemonwareModule
+
+[config:Release|x64]
+runtime_library = MultiThreaded
+optimization = MaxSpeed
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/x64/Release/OnlineDemonwareModule
+
+[config:Debug|macOS]
+runtime_library = MultiThreadedDebug
+optimization = Disabled
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Debug/OnlineDemonwareModule
+
+[config:Release|macOS]
+runtime_library = MultiThreaded
+optimization = MaxSpeed
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Release/OnlineDemonwareModule
+
+[config:Debug|Linux]
+runtime_library = MultiThreadedDebug
+optimization = Disabled
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Debug/OnlineDemonwareModule
+
+[config:Release|Linux]
+runtime_library = MultiThreaded
+optimization = MaxSpeed
+debug_info = ProgramDatabase
+generate_debug_info = true
+outdir = Binaries
+intdir = ../../build/obj/posix/Release/OnlineDemonwareModule

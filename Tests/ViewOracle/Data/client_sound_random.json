@@ -1,0 +1,399 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "hooks": [],
+  "patches": [],
+  "cases": [
+    {
+      "seed": 0,
+      "index": 1,
+      "minimum": 2000,
+      "maximum": 5000,
+      "nextTime": 3001,
+      "randomState": 2531011,
+      "chain": [
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "index": 2,
+      "minimum": 0,
+      "maximum": 0,
+      "nextTime": 1000,
+      "randomState": 505908858,
+      "chain": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 0,
+      "index": 3,
+      "minimum": 1000,
+      "maximum": 1000,
+      "nextTime": 2000,
+      "randomState": 3539360597,
+      "chain": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 0,
+      "index": 4,
+      "minimum": 2000,
+      "maximum": 2000,
+      "nextTime": 3000,
+      "randomState": 159719620,
+      "chain": [
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 0,
+      "index": 5,
+      "minimum": -3000,
+      "maximum": -1000,
+      "nextTime": 4294966566,
+      "randomState": 2727824503,
+      "chain": [
+        5,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 0,
+      "index": 6,
+      "minimum": 0,
+      "maximum": 10000,
+      "nextTime": 2799,
+      "randomState": 773150046,
+      "chain": [
+        5,
+        2,
+        6,
+        4,
+        1,
+        3
+      ],
+      "runChain": [
+        5,
+        2,
+        3,
+        1,
+        6,
+        4
+      ],
+      "runTimes": [
+        23767,
+        20000,
+        21000,
+        22000,
+        17255,
+        26594
+      ],
+      "runState": 3989110284
+    },
+    {
+      "seed": 1,
+      "index": 1,
+      "minimum": 2000,
+      "maximum": 5000,
+      "nextTime": 3001,
+      "randomState": 2745024,
+      "chain": [
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "index": 2,
+      "minimum": 0,
+      "maximum": 0,
+      "nextTime": 1000,
+      "randomState": 3357800067,
+      "chain": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 1,
+      "index": 3,
+      "minimum": 1000,
+      "maximum": 1000,
+      "nextTime": 2000,
+      "randomState": 415139642,
+      "chain": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 1,
+      "index": 4,
+      "minimum": 2000,
+      "maximum": 2000,
+      "nextTime": 3000,
+      "randomState": 3884216597,
+      "chain": [
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 1,
+      "index": 5,
+      "minimum": -3000,
+      "maximum": -1000,
+      "nextTime": 4294966880,
+      "randomState": 3403800452,
+      "chain": [
+        5,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 1,
+      "index": 6,
+      "minimum": 0,
+      "maximum": 10000,
+      "nextTime": 3399,
+      "randomState": 1030492215,
+      "chain": [
+        5,
+        2,
+        4,
+        1,
+        3,
+        6
+      ],
+      "runChain": [
+        5,
+        2,
+        3,
+        4,
+        1,
+        6
+      ],
+      "runTimes": [
+        24619,
+        20000,
+        21000,
+        22000,
+        17350,
+        24294
+      ],
+      "runState": 1844513277
+    },
+    {
+      "seed": 2309737967,
+      "index": 1,
+      "minimum": 2000,
+      "maximum": 5000,
+      "nextTime": 4308,
+      "randomState": 1872998646,
+      "chain": [
+        1
+      ]
+    },
+    {
+      "seed": 2309737967,
+      "index": 2,
+      "minimum": 0,
+      "maximum": 0,
+      "nextTime": 1000,
+      "randomState": 1058989025,
+      "chain": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 2309737967,
+      "index": 3,
+      "minimum": 1000,
+      "maximum": 1000,
+      "nextTime": 2000,
+      "randomState": 586463008,
+      "chain": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 2309737967,
+      "index": 4,
+      "minimum": 2000,
+      "maximum": 2000,
+      "nextTime": 3000,
+      "randomState": 3175938403,
+      "chain": [
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 2309737967,
+      "index": 5,
+      "minimum": -3000,
+      "maximum": -1000,
+      "nextTime": 4294965597,
+      "randomState": 648478362,
+      "chain": [
+        5,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 2309737967,
+      "index": 6,
+      "minimum": 0,
+      "maximum": 10000,
+      "nextTime": 9891,
+      "randomState": 3818949365,
+      "chain": [
+        5,
+        2,
+        4,
+        1,
+        3,
+        6
+      ],
+      "runChain": [
+        5,
+        2,
+        3,
+        4,
+        1,
+        6
+      ],
+      "runTimes": [
+        22442,
+        20000,
+        21000,
+        22000,
+        18211,
+        28102
+      ],
+      "runState": 3480166667
+    },
+    {
+      "seed": 4294967295,
+      "index": 1,
+      "minimum": 2000,
+      "maximum": 5000,
+      "nextTime": 3001,
+      "randomState": 2316998,
+      "chain": [
+        1
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "index": 2,
+      "minimum": 0,
+      "maximum": 0,
+      "nextTime": 1000,
+      "randomState": 1948984945,
+      "chain": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "index": 3,
+      "minimum": 1000,
+      "maximum": 1000,
+      "nextTime": 2000,
+      "randomState": 2368614256,
+      "chain": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "index": 4,
+      "minimum": 2000,
+      "maximum": 2000,
+      "nextTime": 3000,
+      "randomState": 730189939,
+      "chain": [
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "index": 5,
+      "minimum": -3000,
+      "maximum": -1000,
+      "nextTime": 4294966251,
+      "randomState": 2051848554,
+      "chain": [
+        5,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "index": 6,
+      "minimum": 0,
+      "maximum": 10000,
+      "nextTime": 2200,
+      "randomState": 515807877,
+      "chain": [
+        5,
+        2,
+        6,
+        4,
+        1,
+        3
+      ],
+      "runChain": [
+        5,
+        2,
+        3,
+        1,
+        6,
+        4
+      ],
+      "runTimes": [
+        22274,
+        20000,
+        21000,
+        22000,
+        17160,
+        29075
+      ],
+      "runState": 1838739995
+    }
+  ]
+}

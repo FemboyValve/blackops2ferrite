@@ -1,0 +1,25 @@
+# Actual retail button/confirmation flow. Run after integration tests, with English menus.
+# Cancel once before switching, then navigate options and switch back in the same process.
+until text SYSTEM LINK
+click ZOMBIES
+until text NO
+click NO
+until text SYSTEM LINK
+click ZOMBIES
+until text YES
+click YES
+frames 20
+dump
+until text SYSTEM LINK
+click OPTIONS
+frames 20
+dump
+key ESCAPE
+frames 20
+click MULTIPLAYER
+until text YES
+click YES
+until text SYSTEM LINK
+frames 20
+dump
+log frontend mode round trip complete

@@ -1,0 +1,130 @@
+{
+  "imageSha256": "7abd1a532487b68d86462caec7ee8bf8b5d3642882347ebfd2b300da771a8752",
+  "hooks": [],
+  "patches": [],
+  "serverVmUntouched": true,
+  "cases": [
+    {
+      "address": 4739216,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [],
+      "type": 0,
+      "bits": 0
+    },
+    {
+      "address": 5012192,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [],
+      "type": 0,
+      "bits": 0
+    },
+    {
+      "address": 6734960,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [],
+      "type": 0,
+      "bits": 0
+    },
+    {
+      "address": 8130480,
+      "arguments": [],
+      "nativeArgs": [],
+      "type": 7,
+      "bits": 1
+    },
+    {
+      "address": 8138720,
+      "arguments": [],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 0
+    },
+    {
+      "address": 8138720,
+      "arguments": [],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 7
+    },
+    {
+      "address": 8138720,
+      "arguments": [],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 17
+    },
+    {
+      "address": 8138720,
+      "arguments": [],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 1023
+    },
+    {
+      "address": 8174704,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 0
+    },
+    {
+      "address": 8174704,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 1
+    },
+    {
+      "address": 8174704,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 17
+    },
+    {
+      "address": 8174704,
+      "arguments": [
+        0
+      ],
+      "nativeArgs": [
+        5,
+        0
+      ],
+      "type": 7,
+      "bits": 4294967295
+    }
+  ]
+}

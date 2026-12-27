@@ -1,0 +1,31 @@
+# Task G2 D1 / C3: map rotation. The host moves to the next level on the same process and network (its `map mp_slums`: the level's zones load, SV_SpawnServer,
+# every client back to CS_CONNECTED, a NEW gamestate naming the new map). The remote client keeps its connection: its session ends without an error
+# (T6RemoteClientSession.LevelChange), the front end comes back, the same connection loads the new level (T6RemoteClientDriver.Resume ->
+# CL_MapLoadingRemote) and a second session joins it.
+#   BlackOps2CSharpTests server <install> mp_raid --net-listen=28961 --frames 30000 --script-after-join=1800:map mp_slums
+#   BlackOps2CSharpTests flow <install> Tests/Flow/remote_maprotate_mp.txt --connect=127.0.0.1:28961 --verbose
+until text SYSTEM LINK
+log connecting to {connect}
+cmd connect {connect}
+until state 10 240000
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+until probe remote.map mp_raid 1000
+log level 1 (mp_raid): remote player spawned; waiting for the rotation
+until probe remote.levelchanges 1 300000
+until probe remote.level mp_slums 120000
+log the remote client reloads: mp_slums on the open connection
+# the new level: the same menus, the same connection
+until state 10 300000
+until probe remote.map mp_slums 300000
+until text CHOOSE CLASS 120000
+click Mercenary
+until probe remote.spawned yes 120000
+pos
+log level 2 (mp_slums): remote player spawned
+move 1 0 60
+until probe remote.moved yes 30000
+cmd disconnect
+until state 0 60000
+log remote map rotation done

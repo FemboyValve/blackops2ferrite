@@ -1,0 +1,4 @@
+Retail-image oracle corpora (unicorn over t6mp.exe, sha256 7abd1a53...a8752) replayed by `BlackOps2CSharpTests projectile-oracle <file>`.
+Regenerate with ../proj_oracle.py, ../dobj_oracle.py, ../rocket_oracle.py (rockets, launches, launchers), ../staticmodel_oracle.py, ../pool_oracle.py (destructible pieces pool 0040f160 / 005ce710 / 0068d100), ../destructible_oracle.py (00556360 / 0057a490 / 00440a10).
+Verified replays (root, matching plugin build): grenade 1500 runs / 1200 angles bit-exact, dobj 400, rocket 900 / 300 angles bit-exact, staticmodel 400, all 0 failures.
+phys_collmap.json.gz: PhysCollmap kernels 008852d0 / 00884870 / 00885170 (../physcollmap_oracle.py), replayed by `BlackOps2CSharpTests physcollmap-oracle <file>`; 1500 cases, Python mirror matched native 1500/1500 (C# replay not yet run).

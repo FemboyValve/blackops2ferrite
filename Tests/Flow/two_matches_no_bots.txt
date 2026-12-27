@@ -1,0 +1,65 @@
+# As two_matches_tdm_raid.txt without bots: the lobby, the match and the return to the lobby, twice, with nothing but the host.
+until text SYSTEM LINK
+click SYSTEM LINK
+until text CREATE GAME
+click CREATE GAME
+until text SETUP GAME
+click SETUP GAME
+until text CHANGE MAP
+click CHANGE MAP
+until text STANDARD
+click STANDARD#1
+until text RAID
+click RAID
+frames 20
+click EDIT GAME RULES
+until text Time Limit
+hover Time Limit
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+key LEFTARROW
+frames 5
+dump
+key ESCAPE
+frames 20
+key ESCAPE
+frames 20
+click START MATCH
+until state 10 60000
+until text CHOOSE CLASS
+click Mercenary
+until state 0 900000
+log match one over
+until text START MATCH 60000
+frames 60
+dump
+click SETUP BOTS
+until text ENEMY BOTS
+dump
+key ESCAPE
+frames 30
+click START MATCH
+until state 10 60000
+until text CHOOSE CLASS
+click Mercenary
+until state 0 900000
+log match two over
+until text START MATCH 60000
+frames 30
+dump
+log two matches done
